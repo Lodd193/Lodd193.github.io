@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benefits calculator | Richard Lodder</title>
+  <meta name="description" content="Work out the staff time an AI agent could save, what that time is worth, and how much of it is actual cash." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="calculator/calculator.css" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/calculator.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Benefits calculator | Richard Lodder" />
+  <meta property="og:description" content="Work out the staff time an AI agent could save, what that time is worth, and how much of it is actual cash." />
+  <meta property="og:url" content="https://richardlodder.com/calculator.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="page p2">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="projects.html" class="nav__link is-active" aria-current="true">Projects</a>
+        <a href="explainers/index.html" class="nav__link">Guides</a>
+        <a href="posts.html" class="nav__link">Writing</a>
+        <a href="about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="blue">
+      <div class="container page-head calc-head">
+        <h1>What could an agent save?</h1>
+        <p>Enter a task as it is now, then with an AI agent.</p>
+      </div>
+    </section>
+
+    <noscript><p class="container calc-noscript">The calculator needs JavaScript, which is turned off in this browser.</p></noscript>
+
+    <div class="container calc">
+      <form id="calculator" novalidate autocomplete="off">
+        <div class="calc-start">
+          <label for="project">Start with</label>
+          <div class="calc-box"><select id="project"><option value="">My own figures</option></select></div>
+          <button type="button" id="reset">Clear</button>
+        </div>
+        <p id="project-note" class="calc-help"></p>
+
+        <fieldset>
+          <legend>The task now</legend>
+          <div class="calc-fields">
+            <div class="calc-field">
+              <label for="minutesNow">Time it takes to do once</label>
+              <div class="calc-box"><input id="minutesNow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="minutesNow-unit minutesNow-error"><span id="minutesNow-unit">minutes</span></div>
+              <div><p class="calc-error" id="minutesNow-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="people">Employees who do it</label>
+              <div class="calc-box"><input id="people" type="text" inputmode="decimal" autocomplete="off" aria-describedby="people-unit people-error"><span id="people-unit">people</span></div>
+              <div><p class="calc-error" id="people-error"></p></div>
+            </div>
+            <div class="calc-field calc-field--wide">
+              <label for="timesEach">How often each person does it</label>
+              <div class="calc-pair"><div class="calc-box"><input id="timesEach" type="text" inputmode="decimal" autocomplete="off" aria-describedby="timesEach-unit timesEach-help timesEach-error"><span id="timesEach-unit">times</span></div>
+                <div class="calc-box"><select id="period" aria-label="Times every">
+                  <option value="day">a day</option>
+                  <option value="week">a week</option>
+                  <option value="month">a month</option>
+                  <option value="year">a year</option>
+                </select></div></div>
+              <div><p class="calc-help" id="timesEach-help">A day counts as 5 a week, and a month as 12 a year.</p><p class="calc-error" id="timesEach-error"></p></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>With the agent</legend>
+          <div class="calc-fields">
+            <div class="calc-field">
+              <label for="minutesWithAgent">Time it takes a person</label>
+              <div class="calc-box"><input id="minutesWithAgent" type="text" inputmode="decimal" autocomplete="off" aria-describedby="minutesWithAgent-unit minutesWithAgent-help minutesWithAgent-error"><span id="minutesWithAgent-unit">minutes</span></div>
+              <div><p class="calc-help" id="minutesWithAgent-help">Include checking the agent’s work.</p><p class="calc-error" id="minutesWithAgent-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="sharePercent">Share the agent can handle</label>
+              <div class="calc-box"><input id="sharePercent" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sharePercent-unit sharePercent-help sharePercent-error"><span id="sharePercent-unit">%</span></div>
+              <div><p class="calc-help" id="sharePercent-help">Some work will always need a person.</p><p class="calc-error" id="sharePercent-error"></p></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Costs</legend>
+          <div class="calc-fields">
+            <div class="calc-field">
+              <label for="salary">Average salary without on-costs</label>
+              <div class="calc-box"><span aria-hidden="true">£</span><input id="salary" type="text" inputmode="decimal" autocomplete="off" aria-describedby="salary-unit salary-help salary-error"><span id="salary-unit">a year</span></div>
+              <div><p class="calc-help" id="salary-help">Gross pay for a full-time post.</p><p class="calc-error" id="salary-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="salaryWithOnCosts">Average salary with on-costs</label>
+              <div class="calc-box"><span aria-hidden="true">£</span><input id="salaryWithOnCosts" type="text" inputmode="decimal" autocomplete="off" aria-describedby="salaryWithOnCosts-unit salaryWithOnCosts-help salaryWithOnCosts-error"><span id="salaryWithOnCosts-unit">a year</span></div>
+              <div><p class="calc-help" id="salaryWithOnCosts-help">Adds employer costs, such as pension.</p><p class="calc-error" id="salaryWithOnCosts-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="runningCost">Running the agent</label>
+              <div class="calc-box"><span aria-hidden="true">£</span><input id="runningCost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="runningCost-unit runningCost-error"><span id="runningCost-unit">a year</span></div>
+              <div><p class="calc-error" id="runningCost-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="setUpCost">Setting it up</label>
+              <div class="calc-box"><span aria-hidden="true">£</span><input id="setUpCost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="setUpCost-unit setUpCost-error"><span id="setUpCost-unit">once</span></div>
+              <div><p class="calc-error" id="setUpCost-error"></p></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <details class="calc-more" id="more-options">
+          <summary>Advanced options</summary>
+          <p class="calc-help">These are filled in with starting figures. <a href="calculator-guide.html#advanced">What they mean</a></p>
+
+        <fieldset>
+          <legend>Working time and posts</legend>
+          <div class="calc-fields calc-fields--three">
+            <div class="calc-field">
+              <label for="fullTimeHours">Full-time hours</label>
+              <div class="calc-box"><input id="fullTimeHours" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fullTimeHours-unit fullTimeHours-error"><span id="fullTimeHours-unit">a week</span></div>
+              <div><p class="calc-error" id="fullTimeHours-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="weeksWorked">Weeks worked</label>
+              <div class="calc-box"><input id="weeksWorked" type="text" inputmode="decimal" autocomplete="off" aria-describedby="weeksWorked-unit weeksWorked-help weeksWorked-error"><span id="weeksWorked-unit">a year</span></div>
+              <div><p class="calc-help" id="weeksWorked-help">After leave and training.</p><p class="calc-error" id="weeksWorked-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="postsRemoved">Posts to be removed</label>
+              <div class="calc-box"><input id="postsRemoved" type="text" inputmode="decimal" autocomplete="off" aria-describedby="postsRemoved-unit postsRemoved-help postsRemoved-error"><span id="postsRemoved-unit">posts</span></div>
+              <div><p class="calc-help" id="postsRemoved-help">Only if already decided.</p><p class="calc-error" id="postsRemoved-error"></p></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Mistakes</legend>
+          <div class="calc-fields calc-fields--three">
+            <div class="calc-field">
+              <label for="redoPercentNow">Work redone now</label>
+              <div class="calc-box"><input id="redoPercentNow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="redoPercentNow-unit redoPercentNow-error"><span id="redoPercentNow-unit">%</span></div>
+              <div><p class="calc-error" id="redoPercentNow-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="redoPercentAfter">Redone with the agent</label>
+              <div class="calc-box"><input id="redoPercentAfter" type="text" inputmode="decimal" autocomplete="off" aria-describedby="redoPercentAfter-unit redoPercentAfter-help redoPercentAfter-error"><span id="redoPercentAfter-unit">%</span></div>
+              <div><p class="calc-help" id="redoPercentAfter-help">Only mistakes found later.</p><p class="calc-error" id="redoPercentAfter-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="redoMinutes">Time to fix one</label>
+              <div class="calc-box"><input id="redoMinutes" type="text" inputmode="decimal" autocomplete="off" aria-describedby="redoMinutes-unit redoMinutes-error"><span id="redoMinutes-unit">minutes</span></div>
+              <div><p class="calc-error" id="redoMinutes-error"></p></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Caution</legend>
+          <div class="calc-fields calc-fields--three">
+            <div class="calc-field">
+              <label for="cautionPercent">Take off time saved</label>
+              <div class="calc-box"><input id="cautionPercent" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cautionPercent-unit cautionPercent-error"><span id="cautionPercent-unit">%</span></div>
+              <div><p class="calc-error" id="cautionPercent-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="costUpliftPercent">Add to agent’s costs</label>
+              <div class="calc-box"><input id="costUpliftPercent" type="text" inputmode="decimal" autocomplete="off" aria-describedby="costUpliftPercent-unit costUpliftPercent-error"><span id="costUpliftPercent-unit">%</span></div>
+              <div><p class="calc-error" id="costUpliftPercent-error"></p></div>
+            </div>
+            <div class="calc-field">
+              <label for="rangePercent">Low and high range</label>
+              <div class="calc-box"><input id="rangePercent" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rangePercent-unit rangePercent-help rangePercent-error"><span id="rangePercent-unit">%</span></div>
+              <div><p class="calc-help" id="rangePercent-help">Either way.</p><p class="calc-error" id="rangePercent-error"></p></div>
+            </div>
+          </div>
+        </fieldset>
+        </details>
+      </form>
+
+      <section class="calc-results" id="results" aria-labelledby="saving-label" tabindex="-1">
+        <div class="calc-answer calc-answer--main">
+          <h2 id="saving-label">Potential saving, first year</h2>
+          <p class="calc-figure" id="saving-first">–</p>
+          <p id="saving-later"></p>
+          <p class="calc-small">Value of staff time saved, less the agent’s costs. <span id="saving-without"></span></p>
+        </div>
+        <div class="calc-answer calc-answer--cash">
+          <h2>Actual cash, first year</h2>
+          <p class="calc-figure" id="cash-first">–</p>
+          <p id="cash-note" class="calc-small">Only money that leaves the budget.</p>
+        </div>
+        <div class="calc-answer calc-answer--time">
+          <h2 id="hours-label">Time saved a year</h2>
+          <p class="calc-figure" id="hours">–</p>
+          <p id="posts" class="calc-small"></p>
+        </div>
+        <p id="time-warning" class="calc-warning" hidden></p>
+        <div id="still-needed" class="calc-needed"></div>
+      </section>
+    </div>
+    <a class="calc-bar" id="bar" href="#results" hidden><span id="bar-label">Potential saving, first year</span> <strong id="bar-figure"></strong></a>
+    <p id="announce" class="calc-hidden" aria-live="polite"></p>
+
+    <section class="container calc-detail" id="detail" hidden>
+      <h2 class="calc-hidden">More about your result</h2>
+      <details>
+        <summary>Low and high results</summary>
+        <p id="range-note"></p>
+        <table>
+          <caption class="calc-hidden">Low, expected and high results</caption>
+          <thead><tr><td></td><th scope="col">Low</th><th scope="col">Expected</th><th scope="col">High</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hours saved a year</th><td id="low-hours">–</td><td id="expected-hours">–</td><td id="high-hours">–</td></tr>
+            <tr><th scope="row">Potential saving, first year</th><td id="low-first">–</td><td id="expected-first">–</td><td id="high-first">–</td></tr>
+            <tr><th scope="row">Potential saving, later years</th><td id="low-later">–</td><td id="expected-later">–</td><td id="high-later">–</td></tr>
+            <tr><th scope="row">Months to pay back</th><td id="low-payback">–</td><td id="expected-payback">–</td><td id="high-payback">–</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details>
+        <summary>How it is worked out</summary>
+        <table>
+          <caption class="calc-hidden">Each step of the expected result</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Yours</th></tr></thead>
+          <tbody id="working"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <p class="container calc-foot">Nothing you type is saved or sent anywhere. <a href="calculator-guide.html">Read the guide</a> for how to measure and forecast well, and what has been measured so far.</p>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script type="module" src="calculator/page.js"></script>
+  <script src="visits.js"></script>
+</body>
+</html>

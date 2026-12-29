@@ -1,0 +1,32 @@
+/* The castles picture on ai-governance.html.
+   Each moving part rests in its final place: --x, --y and --turn say where that is.
+   Adding "is-playing" runs it from its starting place to there, so the finished picture
+   still shows without JavaScript or with reduced motion. */
+
+.beside { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.beside p { margin-top: 0.9rem; }
+.castles__frame { overflow: hidden; border-radius: 12px; background: var(--pale); }
+.castles svg { display: block; width: 100%; height: auto; }
+.castles__labels { display: grid; grid-template-columns: 1fr 1fr; margin-top: -1px; font-size: var(--small); line-height: 1.4; }
+.castles__labels p { margin: 0; padding: 0.4rem clamp(0.8rem, 2.5vw, 1.6rem) 1.1rem; }
+.castles__labels b { display: block; font-size: 1rem; }
+.castles__sand { background: #efcf94; }
+.castles__rock { background: #465874; color: #fff; }
+
+.castles .part { transform-box: fill-box; transform-origin: var(--pivot, 50% 50%); transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--turn, 0deg)); }
+.castles .dust { opacity: 0; }
+.is-playing .part { animation: castle-move var(--for, 1s) var(--ease, ease-in) var(--at, 0s) backwards; }
+.is-playing .dust { animation: castle-dust 1.3s ease-out var(--at) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.is-playing .sun { animation: castle-sun 9s linear backwards; }
+@keyframes castle-move { from { transform: none; } }
+@keyframes castle-dust { 0% { opacity: 0; transform: scale(0.3); } 25% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-14px) scale(1.5); } }
+@keyframes castle-sun { from { transform: translate(-480px, 60px); } 50% { transform: translate(-240px, -18px); } }
+
+.castles__replay { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; margin: 0.4rem 0 0 auto; padding: 0.3rem 0.6rem 0.15rem; border: 0; background: none; color: var(--blue); font: 700 var(--small)/1.4 'Overpass', sans-serif; cursor: pointer; }
+.castles__replay::before { content: ''; margin-top: -0.15rem; border: solid transparent; border-width: 0.4rem 0 0.4rem 0.65rem; border-left-color: currentColor; }
+.castles__replay:hover { text-decoration: underline; }
+
+@media (max-width: 960px) { .beside { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hold every part at its starting place until the picture is in view */
+.is-waiting * { animation-play-state: paused !important; }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PERT and Monte Carlo: why run them? | Richard Lodder</title>
+  <meta name="description" content="PERT gives each task a range, and Monte Carlo uses those ranges to test the whole plan. What each one does and why to run it, with pictures." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="forecast.css" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/pert-monte-carlo.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PERT and Monte Carlo: why run them? | Richard Lodder" />
+  <meta property="og:description" content="PERT gives each task a range, and Monte Carlo uses those ranges to test the whole plan. What each one does and why to run it, with pictures." />
+  <meta property="og:url" content="https://richardlodder.com/pert-monte-carlo.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="page p2">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="projects.html" class="nav__link is-active" aria-current="true">Projects</a>
+        <a href="explainers/index.html" class="nav__link">Guides</a>
+        <a href="posts.html" class="nav__link">Writing</a>
+        <a href="about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="blue">
+      <div class="container page-head forecast">
+        <h1>PERT and Monte Carlo: why run them?</h1>
+        <p>A plan with one finish date doesn't say how likely that date is. Together, these two do. PERT gives each task a range, and Monte Carlo uses those ranges to test the whole plan. The numbers here are made up.</p>
+        <div class="forecast__pair">
+          <div data-name="PERT">
+            <h2>PERT: one task, three guesses</h2>
+            <p>How long will it take to train a team? Make a best, likely and worst guess. PERT (programme evaluation and review technique) counts the likely one four times, then finds where they balance.</p>
+            <p><strong>Why run it:</strong> a single guess is often too hopeful. Here the worst case moves the forecast from 6 weeks to 7, so the plan allows for things going wrong.</p>
+            <svg viewBox="0 0 400 212" role="img" aria-label="A beam marked in weeks. One weight sits at 4 weeks, four at 6 weeks and one at 14 weeks. The beam balances at 7 weeks.">
+              <g class="beam">
+                <path class="rule" d="M20 122h360"/><path class="rule" d="M40 122v7M72 122v7M104 122v7M136 122v7M168 122v7M200 122v7M232 122v7M264 122v7M296 122v7M328 122v7M360 122v7"/>
+                <g class="weight" style="--at:0.1s"><path d="M25 100h30v21h-30z"/><text x="40" y="72" text-anchor="middle">Best</text><text x="40" y="92" text-anchor="middle">4 weeks</text></g>
+                <g class="weight" style="--at:0.5s"><path d="M89 100h30v21h-30z"/><path d="M89 77h30v21h-30z"/><path d="M89 54h30v21h-30z"/><path d="M89 31h30v21h-30z"/><text x="128" y="46">Likely</text><text x="128" y="66">6 weeks, counted 4 times</text></g>
+                <g class="weight" style="--at:1.3s"><path d="M345 100h30v21h-30z"/><text x="360" y="72" text-anchor="middle">Worst</text><text x="360" y="92" text-anchor="middle">14 weeks</text></g>
+              </g>
+              <path class="plan pivot" d="M136 124l15 26h-30z"/>
+              <text class="plan fade" x="136" y="176" text-anchor="middle">Forecast: 7 weeks</text>
+            </svg>
+          </div>
+          <div data-name="Monte Carlo">
+            <h2>Monte Carlo: the whole plan, 10,000 times</h2>
+            <p>Training is one of three tasks in this plan. A computer runs the plan 10,000 times, picking a random time for each task from its PERT range.</p>
+            <p><strong>Why run it:</strong> you see the risk of running late before you promise a date. The likely guesses add up to 11 weeks, but few runs are that quick. Week 15 is a date you can defend.</p>
+            <svg viewBox="0 0 400 212" role="img" aria-label="100 dots, each standing for 100 runs, piled up by the week the plan finished. Fewer than 2 in 10 finish within 11 weeks. About 8 in 10 finish within 15 weeks.">
+              <g class="dots"><circle class="late" cx="238" cy="150" r="5.6"/><circle class="late" cx="252" cy="150" r="5.6"/><circle cx="148" cy="150" r="5.6"/><circle class="late" cx="238" cy="136.5" r="5.6"/><circle class="late" cx="268" cy="150" r="5.6"/><circle cx="118" cy="150" r="5.6"/><circle cx="88" cy="150" r="5.6"/><circle cx="178" cy="150" r="5.6"/><circle cx="192" cy="150" r="5.6"/><circle cx="178" cy="136.5" r="5.6"/><circle cx="58" cy="150" r="5.6"/><circle cx="102" cy="150" r="5.6"/><circle cx="132" cy="150" r="5.6"/><circle class="late" cx="282" cy="150" r="5.6"/><circle cx="162" cy="150" r="5.6"/><circle class="late" cx="252" cy="136.5" r="5.6"/><circle cx="192" cy="136.5" r="5.6"/><circle cx="148" cy="136.5" r="5.6"/><circle class="late" cx="238" cy="123" r="5.6"/><circle class="late" cx="268" cy="136.5" r="5.6"/><circle cx="178" cy="123" r="5.6"/><circle cx="208" cy="150" r="5.6"/><circle cx="118" cy="136.5" r="5.6"/><circle cx="132" cy="136.5" r="5.6"/><circle cx="72" cy="150" r="5.6"/><circle cx="88" cy="136.5" r="5.6"/><circle cx="162" cy="136.5" r="5.6"/><circle cx="148" cy="123" r="5.6"/><circle cx="118" cy="123" r="5.6"/><circle cx="162" cy="123" r="5.6"/><circle cx="58" cy="136.5" r="5.6"/><circle cx="222" cy="150" r="5.6"/><circle cx="148" cy="109.5" r="5.6"/><circle cx="208" cy="136.5" r="5.6"/><circle cx="162" cy="109.5" r="5.6"/><circle cx="28" cy="150" r="5.6"/><circle cx="132" cy="123" r="5.6"/><circle cx="222" cy="136.5" r="5.6"/><circle cx="118" cy="109.5" r="5.6"/><circle cx="148" cy="96" r="5.6"/><circle cx="132" cy="109.5" r="5.6"/><circle cx="162" cy="96" r="5.6"/><circle cx="102" cy="136.5" r="5.6"/><circle cx="148" cy="82.5" r="5.6"/><circle cx="162" cy="82.5" r="5.6"/><circle cx="208" cy="123" r="5.6"/><circle cx="192" cy="123" r="5.6"/><circle cx="178" cy="109.5" r="5.6"/><circle cx="192" cy="109.5" r="5.6"/><circle cx="88" cy="123" r="5.6"/><circle cx="148" cy="69" r="5.6"/><circle cx="102" cy="123" r="5.6"/><circle cx="222" cy="123" r="5.6"/><circle cx="72" cy="136.5" r="5.6"/><circle cx="118" cy="96" r="5.6"/><circle cx="178" cy="96" r="5.6"/><circle cx="162" cy="69" r="5.6"/><circle cx="208" cy="109.5" r="5.6"/><circle cx="88" cy="109.5" r="5.6"/><circle cx="132" cy="96" r="5.6"/><circle cx="148" cy="55.5" r="5.6"/><circle cx="102" cy="109.5" r="5.6"/><circle cx="118" cy="82.5" r="5.6"/><circle class="late" cx="282" cy="136.5" r="5.6"/><circle cx="88" cy="96" r="5.6"/><circle cx="192" cy="96" r="5.6"/><circle cx="102" cy="96" r="5.6"/><circle class="late" cx="298" cy="150" r="5.6"/><circle cx="222" cy="109.5" r="5.6"/><circle cx="132" cy="82.5" r="5.6"/><circle cx="178" cy="82.5" r="5.6"/><circle cx="192" cy="82.5" r="5.6"/><circle cx="118" cy="69" r="5.6"/><circle class="late" cx="252" cy="123" r="5.6"/><circle cx="58" cy="123" r="5.6"/><circle cx="178" cy="69" r="5.6"/><circle class="late" cx="238" cy="109.5" r="5.6"/><circle cx="132" cy="69" r="5.6"/><circle cx="192" cy="69" r="5.6"/><circle cx="118" cy="55.5" r="5.6"/><circle cx="162" cy="55.5" r="5.6"/><circle cx="132" cy="55.5" r="5.6"/><circle cx="148" cy="42" r="5.6"/><circle class="late" cx="252" cy="109.5" r="5.6"/><circle cx="162" cy="42" r="5.6"/><circle cx="178" cy="55.5" r="5.6"/><circle class="late" cx="268" cy="123" r="5.6"/><circle class="late" cx="238" cy="96" r="5.6"/><circle cx="118" cy="42" r="5.6"/><circle cx="88" cy="82.5" r="5.6"/><circle cx="208" cy="96" r="5.6"/><circle cx="222" cy="96" r="5.6"/><circle cx="192" cy="55.5" r="5.6"/><circle class="late" cx="328" cy="150" r="5.6"/><circle cx="208" cy="82.5" r="5.6"/><circle class="late" cx="312" cy="150" r="5.6"/><circle cx="148" cy="28.5" r="5.6"/><circle cx="222" cy="82.5" r="5.6"/><circle class="late" cx="342" cy="150" r="5.6"/><circle cx="178" cy="42" r="5.6"/></g>
+              <path class="rule" d="M20 158h360M20 158v6M50 158v6M80 158v6M110 158v6M140 158v6M170 158v6M200 158v6M230 158v6M260 158v6M290 158v6M320 158v6M350 158v6M380 158v6"/>
+              <g class="fade"><path class="rule" d="M110 22v136"/><path class="rule rule--plan" d="M230 22v142"/>
+              <text x="103" y="34" text-anchor="end">Under 2 in 10</text><text x="103" y="54" text-anchor="end">by week 11</text>
+              <text class="plan" x="238" y="34">About 8 in 10</text><text class="plan" x="238" y="54">by week 15</text></g>
+              <text x="50" y="181" text-anchor="middle">9</text><text x="110" y="181" text-anchor="middle">11</text><text x="170" y="181" text-anchor="middle">13</text><text x="230" y="181" text-anchor="middle" class="plan">15</text><text x="290" y="181" text-anchor="middle">17</text><text x="350" y="181" text-anchor="middle">19</text>
+              <text x="200" y="206" text-anchor="middle">Weeks to finish. Each dot is 100 runs.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next p3" href="calculator.html">
+      <span class="container">
+        <span class="next__label">Forecast a saving</span>
+        <strong>Benefits calculator</strong>
+        <span>Work out the staff time an AI agent could save, what that time is worth, and how much of it is actual cash.</span>
+      </span>
+    </a>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="forecast.js"></script>
+  <script src="visits.js"></script>
+</body>
+</html>

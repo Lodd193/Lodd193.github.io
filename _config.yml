@@ -1,0 +1,16 @@
+# Files kept in the repo but not published on the site
+exclude:
+  - README.md
+  - BLOGGING-PLAN.md
+  - BLOG-WORKFLOW.md
+  - POST-IDEAS.md
+  - POST-TEMPLATE.txt
+  - SCHEDULED_POSTS.md
+  - post-template.html
+  - new-post.sh
+  - new-post.ps1
+  - scripts
+  - calculator/README.md
+  - calculator/package.json
+  - calculator/formulas.test.js
+  - drafts

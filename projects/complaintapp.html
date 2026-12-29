@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ComplaintApp | Richard Lodder</title>
+  <meta name="description" content="A case management app for complaints. It shows how AI and automation can improve several steps, from sorting each concern to chasing late replies." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/projects/complaintapp.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ComplaintApp | Richard Lodder" />
+  <meta property="og:description" content="A case management app for complaints. It shows how AI and automation can improve several steps, from sorting each concern to chasing late replies." />
+  <meta property="og:url" content="https://richardlodder.com/projects/complaintapp.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="page p2">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="../projects.html" class="nav__link is-active" aria-current="true">Projects</a>
+        <a href="../explainers/index.html" class="nav__link">Guides</a>
+        <a href="../posts.html" class="nav__link">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="opener p2">
+      <div class="container">
+        <div class="opener__grid">
+          <div>
+            <h1>ComplaintApp</h1>
+            <p class="opener__lead">A case management app for complaints. It shows how AI and automation can improve several steps, from sorting each concern to chasing late replies.</p>
+            <p class="opener__status">A proof of concept, with some features not finished yet</p>
+          </div>
+          <figure class="control-chart">
+            <svg viewBox="0 0 480 242" role="img" aria-label="Control chart of days to reply. The last week rises above the upper limit.">
+              <rect x="20" y="66" width="440" height="140" fill="#fff" opacity="0.55" />
+              <path class="limits" d="M20 66H460M20 206H460" />
+              <path class="average" d="M20 136H460" />
+              <path class="line" d="M40 150 L80 128 L120 160 L160 138 L200 152 L240 120 L280 146 L320 130 L360 112 L400 84 L440 40" />
+              <circle cx="40" cy="150" r="5" /><circle cx="80" cy="128" r="5" /><circle cx="120" cy="160" r="5" /><circle cx="160" cy="138" r="5" /><circle cx="200" cy="152" r="5" /><circle cx="240" cy="120" r="5" /><circle cx="280" cy="146" r="5" /><circle cx="320" cy="130" r="5" /><circle cx="360" cy="112" r="5" /><circle cx="400" cy="84" r="5" />
+              <circle class="signal" cx="440" cy="40" r="9" />
+              <text class="signal" x="418" y="34" text-anchor="end">Replies are slipping</text>
+              <text x="24" y="59">Upper limit</text>
+              <text x="24" y="232">Days to reply, week by week</text>
+            </svg>
+            <figcaption>Made-up figures. A delay shows as a signal, not a hunch.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <article class="project p2">
+      <div class="container">
+        <div class="project__body">
+          <ol class="stops">
+            <li class="person"><b>Person</b>Each issue is raised separately, on one form</li>
+            <li class="code"><b>Fixed rules</b>The options chosen help to pick a route</li>
+            <li class="ai"><b>AI</b>The text is read, one concern at a time</li>
+            <li class="person"><b>Staff</b>A case can be moved, and every move is recorded</li>
+          </ol>
+          <div>
+            <h2>The problem</h2>
+            <p>A concern arrives through the wrong form and sits in the wrong queue. A case that should have been resolved with a phone call becomes a formal complaint. Deadlines are tracked by hand.</p>
+            <p>I have spent much of my career inside that process, so I built the app I wanted to use.</p>
+            <h2>Where AI and automation can help</h2>
+            <ul>
+              <li><strong>Sorting:</strong> AI reads each concern to help pick the right route</li>
+              <li><strong>Coding:</strong> AI suggests the codes used in reports, and staff confirm them</li>
+              <li><strong>Chasing:</strong> late work is escalated from the case owner to their manager</li>
+              <li><strong>Reporting:</strong> charts show when replies start to slip</li>
+            </ul>
+            <h2>What is built</h2>
+            <p>A proof of concept, with some of these steps not finished yet. An audit log records when the AI was used and who confirmed the result.</p>
+          </div>
+          <div>
+            <h2>How it is designed</h2>
+            <p><strong>One front door.</strong> One form replaces several, and each case goes to one of three places: the Patient Advice and Liaison Service (PALS), local resolution or a formal complaint.</p>
+            <p><strong>Nothing hard-coded.</strong> Each organisation sets its own stages, owners and timescales.</p>
+            <p><strong>Work belongs to teams.</strong> Cases sit in team queues, so they survive leave, sickness and staff changes.</p>
+            <p><strong>What people report is kept.</strong> Reports show what the person raised alongside what the investigation upheld.</p>
+            <p><a class="go" href="../posts/2026/05-may/2026-05-11-building-complaintapp.html">Read how ComplaintApp was designed</a></p>
+            <h2>What comes next</h2>
+            <p>Finish the remaining features. Real use would also need a clinical safety officer to assess the hazards. The hazard log and data protection impact assessment (DPIA) are only drafts.</p>
+            <h2>Built with</h2>
+            <p>Python, TypeScript and language models. The code is private.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <a class="next p3" href="../projects.html#gym-bestie">
+      <span class="container">
+        <span class="next__label">Next project</span>
+        <strong>Gym Bestie</strong>
+        <span>A workout tracker that still works in a hotel gym with no signal.</span>
+      </span>
+    </a>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="../visits.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What is harness engineering? | Richard Lodder</title>
+  <meta name="description" content="Harness engineering explained from scratch, in pictures: what surrounds an AI model to make it reliable, how mistakes are caught, and how it improves over time." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="explainers.css" />
+  <link rel="stylesheet" href="harness.css" />
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/explainers/harness.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What is harness engineering? | Richard Lodder" />
+  <meta property="og:description" content="Harness engineering explained from scratch, in pictures: what surrounds an AI model to make it reliable, how mistakes are caught, and how it improves over time." />
+  <meta property="og:url" content="https://richardlodder.com/explainers/harness.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="sky-top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="../projects.html" class="nav__link">Projects</a>
+        <a href="index.html" class="nav__link is-active" aria-current="true">Guides</a>
+        <a href="../posts.html" class="nav__link">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Icons used more than once on the page -->
+    <svg class="icons" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="i-model" viewBox="0 0 96 96"><path d="M32 6v12M48 6v12M64 6v12M32 78v12M48 78v12M64 78v12M6 32h12M6 48h12M6 64h12M78 32h12M78 48h12M78 64h12" stroke="#8fb0da" stroke-width="5" stroke-linecap="round"/><rect x="16" y="16" width="64" height="64" rx="12" fill="#10233f" stroke="#8fb0da" stroke-width="3"/><path d="M48 28c3 13 7 17 20 20-13 3-17 7-20 20-3-13-7-17-20-20 13-3 17-7 20-20z" fill="#fff"/></symbol>
+        <symbol id="i-yes" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#174f97"/><path d="m11 21 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-no" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#10233f" stroke-width="3"/><path d="M13 20h14" stroke="#10233f" stroke-width="4" stroke-linecap="round"/></symbol>
+      </defs>
+    </svg>
+
+    <section class="sky">
+      <div class="container explainer-head">
+        <h1>What is harness engineering?</h1>
+        <p>A harness is everything built around an AI model so that it can do a job safely and reliably. Harness engineering is the work of designing it, then improving it each time something goes wrong.</p>
+        <nav class="jumps" aria-label="On this page">
+          <a href="#problem">The problem</a>
+          <a href="#steps">The steps</a>
+          <a href="#whole">Start to finish</a>
+          <a href="#when">When to use it</a>
+          <a href="#used">How I've used it</a>
+          <a href="#deeper">Go deeper</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band" id="problem">
+      <div class="container">
+        <h2>The problem it solves</h2>
+        <div class="problem">
+          <p>An AI model reads text and writes text. By itself it can't look anything up, remember the last job or tell anyone what it found. It can also be wrong and sound just as sure.</p>
+          <p>Think of a capable new starter. They still need a clear brief, the right access, someone to check their early work and a person to ask. A harness gives an AI model the same support.</p>
+        </div>
+        <p class="example">Say a hospital uses AI to read its complaints inbox, and this email arrives: "Dad's glasses have gone missing on Ward 7. He also had a fall last night, but he says he's fine."</p>
+        <div class="versus versus--harness">
+          <div>
+            <h3>An AI model on its own</h3>
+            <div class="chat">
+              <p class="chat__ask">Is anything in this email urgent?</p>
+              <p class="chat__reply">No. He had a fall last night, but he says he's fine.</p>
+              <p class="chat__source chat__source--none">This hospital checks every patient who falls, but nobody told the AI model. Its answer isn't connected to the ward either, so nobody goes to see him.</p>
+            </div>
+          </div>
+          <div>
+            <h3>The same model in a harness</h3>
+            <p class="versus__how">Read it from top to bottom. The blue line is the harness, and it holds five parts around the AI model.</p>
+            <p class="wrap__when">Before the model answers</p>
+            <div class="wrap">
+              <ul class="wrap__parts wrap__parts--before">
+                <li><b>Brief</b> <span>Gives the model the <strong>organisational rules</strong>, such as checking every fall, and a list of the hospital's wards</span></li>
+                <li><b>Limit</b> It can read the inbox. It can't reply to or delete an email.</li>
+              </ul>
+              <div class="chat">
+                <p class="chat__ask">Is anything in this email urgent?</p>
+                <p class="chat__reply">Yes. He had a fall last night on Ward 7, and every fall needs checking.</p>
+              </div>
+              <div class="wrap__parts wrap__parts--after">
+                <div>
+                  <p class="wrap__when">After the model answers</p>
+                  <ul>
+                    <li><b>Check</b> Compares the answer with the rules. The answer treats the fall as urgent, so it passes.</li>
+                    <li><b>Recover</b> If the answer kept failing, a person would be alerted to read the email.</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="wrap__when">Over time</p>
+                  <ul>
+                    <li><b>Improve</b> If the model got this email wrong, a person would fix the cause and keep the email as a test.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wrap__end">
+              <p class="topology"><b>Topology: how the parts are connected</b> This is the route the work takes: brief, AI model, check, then an alert to the ward. An answer that fails the check goes back to the AI model. After three failed tries, a person is alerted instead.</p>
+              <p class="versus__result"><svg aria-hidden="true"><use href="#i-yes"/></svg>Ward 7 has been alerted, so a nurse will check on him</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pale band" id="steps">
+      <div class="container">
+        <h2>What goes into a harness</h2>
+        <p class="lead">There are five parts. Two come before the model answers, two come after, and the last makes the whole thing better over time.</p>
+
+        <div class="stage">
+          <h3>Before the model answers</h3>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">1</span>Brief</h4>
+              <p>The model only knows what it is given for this job. So the harness puts together a short folder: what to do, what to read and any facts it needs.</p>
+              <p>Those extra facts, shown in yellow, make the answer better. With the list of wards, the model can say who to ring as well as what is wrong.</p>
+              <p>Only include what the job needs. Extra pages cost more to read and can distract it.</p>
+              <p class="step__term">You may hear this called <b>context engineering</b>.</p>
+            </div>
+            <div class="picture picture--brief" data-scene role="img" aria-label="A folder given to the AI model, holding the instructions, the email and a list of wards with phone numbers. Without the list, the answer is: someone should check on him. With the list, the answer is: ring Ward 7 on 207 and ask a nurse to check on him. Emails about other patients are not included.">
+              <div class="picture__in" aria-hidden="true">
+                <div class="folder">
+                  <div class="sheet pop on" data-from="1"><b>Instructions</b>Find every problem in the email. Treat every fall as urgent.</div>
+                  <div class="sheet pop on" data-from="1"><b>The email</b>Dad's glasses have gone missing on Ward 7. He also had a fall last night, but he says he's fine.</div>
+                  <div class="sheet fact pop on" data-from="2"><b>List of wards</b>Ward 5: ring 205<br>Ward 6: ring 206<br>Ward 7: ring 207</div>
+                </div>
+                <div class="gain">
+                  <p class="pop on" data-from="3"><b>Answer without the list</b>Someone should check on him.</p>
+                  <p class="gain__with pop on" data-from="4"><b>Answer with the list</b>Ring Ward 7 on 207 and ask a nurse to check on him.</p>
+                </div>
+                <p class="not-included pop on" data-from="5"><b>Not included</b>Emails about other patients, because this job doesn't need them</p>
+              </div>
+              <div class="key" aria-hidden="true"><ul><li class="fact">Extra facts added by the harness</li></ul></div>
+            </div>
+          </div>
+          <p class="handover">The model knows what to do. Next, decide what it is able to do.</p>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">2</span>Limit</h4>
+              <p>The harness decides what the model can reach. Here it can read the inbox and nothing else. If an alert is needed, the harness sends it.</p>
+              <p>This is safer than asking it to behave. If sending is switched off, a mistake or a trick in an email can't send anything.</p>
+              <p class="step__term">You may hear this called <b>permissions, or guardrails</b>.</p>
+            </div>
+            <div class="picture picture--limit" data-scene role="img" aria-label="A list of switches. Reading the inbox is on. Sending an email, deleting an email and closing a concern are off.">
+              <div class="picture__in" aria-hidden="true">
+                <ul class="switches"><li><span><b>Read the inbox</b>It needs this to do the job</span><i class="toggle toggle--on colour on" data-from="1">On</i></li><li><span><b>Send an email</b>A person replies to families</span><i class="toggle  colour on" data-from="2">Off</i></li><li><span><b>Delete an email</b>Nothing should disappear</span><i class="toggle  colour on" data-from="3">Off</i></li><li><span><b>Close a concern</b>A person decides when it is finished</span><i class="toggle  colour on" data-from="4">Off</i></li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="handover">The model reads its folder and writes an answer. Even with clear instructions, it can still get something wrong.</p>
+        <div class="stage">
+          <h3>After the model answers</h3>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">3</span>Check</h4>
+              <p>Before anyone acts on the answer, ordinary code compares it with the facts and the hospital's rules.</p>
+              <p>Here the model believed "he's fine" and got the last part wrong. So the harness sends the answer back with the reason, and checks the new one too.</p>
+              <p>Going round like this until the answer passes is called a <b>loop</b>.</p>
+            </div>
+            <div class="picture picture--check" data-scene role="img" aria-label="A loop. The AI model's first answer says a patient on Ward 7 fell last night, that it is not urgent, and that his glasses are missing. Code checks it. The fall and the ward pass. Not urgent fails, because every fall is urgent. The answer goes back round to the AI model with the reason. The second answer says the fall is urgent and his glasses are missing, and passes every check.">
+              <div class="picture__in" aria-hidden="true">
+                <div class="round-again">
+                  <div>
+                    <div class="answer-card wrote pop on" data-from="1"><b>The AI model's first answer</b>A patient on Ward 7 fell last night. Not urgent, he says he's fine. His glasses are missing.</div>
+                    <table class="checks"><caption>Checked by ordinary code</caption><tr class="pass pop on" data-from="2"><td><b>Fell last night</b></td><td>It's in the email</td><td>Passed</td></tr><tr class="pass pop on" data-from="2"><td><b>Ward 7</b></td><td>It's in the email</td><td>Passed</td></tr><tr class="fail pop on" data-from="3"><td><b>Not urgent</b></td><td>Every fall is urgent</td><td>Failed</td></tr></table>
+                  </div>
+                  <p class="round-again__back pop on" data-from="4"><span><b>Loop</b>Sent back with the reason</span></p>
+                </div>
+                <p class="link link--down pop on" data-from="5">second time round</p>
+                <div class="second">
+                  <p class="wrote pop on" data-from="5"><b>The AI model's second answer</b>A patient on Ward 7 fell last night. Urgent. His glasses are missing.</p>
+                  <p class="pass pop on" data-from="5"><b>Checked again</b>Passed everything</p>
+                </div>
+              </div>
+              <div class="key" aria-hidden="true"><ul><li class="wrote">Written by the AI model</li><li class="pass">Passed a check</li><li class="fail">Failed a check</li></ul></div>
+            </div>
+          </div>
+          <p class="handover">The loop fixed this answer. It won't always, and the patient still needs help.</p>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">4</span>Recover</h4>
+              <p>A loop needs a way out. After three failed tries, the harness stops asking the AI model and sends an alert to the phone of the person on duty.</p>
+              <p>The AI could also stop working without anyone noticing. So a separate timer watches every email. If one hasn't been dealt with in five minutes, the timer sends the alert.</p>
+              <p class="step__term">You may hear this called <b>escalation</b>.</p>
+            </div>
+            <div class="picture picture--recover" data-scene role="img" aria-label="Two ways a person gets told. When three tries have failed, the harness sends an alert to the phone of the person on duty. When an email has waited five minutes, a separate timer sends the alert. Each alert says why it was sent and has a button that opens the email. If nobody opens it, the next person is alerted.">
+              <div class="picture__in" aria-hidden="true">
+                <div class="alerts">
+                  <p class="alerts__why fail pop on" data-from="1"><b>Three tries have failed</b>The AI model can't get it right.</p>
+                  <p class="alerts__why alerts__why--quiet pop on" data-from="3"><b>Five minutes, no answer</b>The AI may have stopped.</p>
+                  <p class="link link--down pop on" data-from="2">the harness alerts the person on duty</p>
+                  <p class="link link--down pop on" data-from="4">a timer alerts the person on duty</p>
+                  <div class="phone pop on" data-from="2"><p class="person"><b>Please read this email</b>The AI tried three times and couldn't give a safe answer.<span>Open the email</span></p></div>
+                  <div class="phone pop on" data-from="4"><p class="person"><b>Please read this email</b>It has waited five minutes and the AI hasn't answered.<span>Open the email</span></p></div>
+                </div>
+                <p class="alerts__next pop on" data-from="5">If nobody opens it, the next person is alerted.</p>
+              </div>
+              <div class="key" aria-hidden="true"><ul><li class="fail">Failed a check</li><li class="person">A person steps in</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <p class="handover">This email has been dealt with. Next, make sure the same mistake can't catch you out again.</p>
+        <div class="stage">
+          <h3>Over time</h3>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">5</span>Improve</h4>
+              <p>Putting one answer right helps one patient. To help the next one, a person finds out why it went wrong and changes the harness.</p>
+              <p>The email that caused the mistake is then kept as a test. Every new version must pass every test before it is used, so an old mistake is caught before it reaches a patient.</p>
+              <p class="step__term">You may hear this called <b>evals, short for evaluations</b>.</p>
+            </div>
+            <div class="picture picture--improve" data-scene role="img" aria-label="Version 1 fails one of three test emails: a fall where the patient says he's fine. A person finds the cause, fixes the harness and keeps the email as a test. Version 2 passes all three, so it can be used.">
+              <div class="picture__in" aria-hidden="true">
+                <table class="scores"><thead><tr><th>Test email</th><th>Version 1</th><th>Version 2</th></tr></thead><tbody><tr><td>A fall, but "he's fine"</td><td><span class="fail pop on" data-from="1">Failed</span></td><td><span class="pass pop on" data-from="5">Passed</span></td></tr><tr><td>Nothing urgent in it</td><td><span class="pass pop on" data-from="1">Passed</span></td><td><span class="pass pop on" data-from="5">Passed</span></td></tr><tr><td>A trick hidden in the email</td><td><span class="pass pop on" data-from="1">Passed</span></td><td><span class="pass pop on" data-from="5">Passed</span></td></tr></tbody></table>
+                <p class="between">Between versions, a person</p>
+                <ol class="fixes">
+                  <li class="person pop on" data-from="2"><b>Finds the cause</b>The AI model believed "he's fine".</li>
+                  <li class="person pop on" data-from="3"><b>Fixes the harness</b>The brief now says to ignore "he's fine" after a fall.</li>
+                  <li class="person pop on" data-from="4"><b>Stops it coming back</b>No version is used unless it passes this email too.</li>
+                </ol>
+              </div>
+              <div class="key" aria-hidden="true"><ul><li class="pass">Passed a check</li><li class="fail">Failed a check</li><li class="person">A person steps in</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blue band" id="whole">
+      <div class="container">
+        <div class="whole__head">
+          <h2>The whole process, start to finish</h2>
+          <button type="button" class="cta-button" data-play hidden>Play the animation</button>
+        </div>
+        <div class="film" role="img" aria-label="An email goes into the harness, which gives the AI model a brief and sets its limits. The model's first answer says a fall is not urgent, fails the check and goes back round the loop with the reason. Its second answer says it is urgent and passes, so Ward 7 is alerted. A person fixes the cause and keeps the email as a test.">
+          <div class="frame" aria-hidden="true">
+            <div class="frame__in letter pop on" data-from="1"><b>An email arrives</b>Dad's glasses have gone missing on Ward 7. He also had a fall last night, but he says he's fine.</div>
+            <p class="link link--down pop on" data-from="2">goes into</p>
+            <div class="harness">
+              <p class="harness__title">The harness</p>
+              <div class="harness__row">
+                <div class="harness__brief pop on" data-from="2"><b>Brief</b><p>Instructions</p><p>The email</p><p class="fact">List of wards</p></div>
+                <p class="link pop on" data-from="3">given to</p>
+                <div class="model pop on" data-from="3"><svg aria-hidden="true"><use href="#i-model"/></svg><b>AI model</b></div>
+                <p class="link pop on" data-from="4">answers</p>
+                <div class="tries">
+                  <div class="try pop on" data-from="4"><p class="wrote"><b>Try 1</b>A fall, not urgent</p><p class="fail"><b>Check</b>Every fall is urgent</p></div>
+                  <p class="try__again pop on" data-from="5">Loop: sent back with the reason</p>
+                  <div class="try pop on" data-from="5"><p class="wrote"><b>Try 2</b>A fall, urgent</p><p class="pass"><b>Check</b>Passed everything</p></div>
+                </div>
+              </div>
+              <p class="harness__limits pop on" data-from="3"><b>Limits</b>It can read the inbox. It can't send or delete an email, or close a concern.</p>
+            </div>
+            <div class="frame__out">
+              <div><p class="link link--down pop on" data-from="6">passed, so</p><div class="result pass pop on" data-from="6"><b>Ward 7 is alerted now</b>A nurse checks on him.</div></div>
+              <div><p class="link link--down pop on" data-from="7">recorded, so</p><div class="result person pop on" data-from="7"><b>A person fixes the cause</b>This email becomes a test for every new version.</div></div>
+            </div>
+          </div>
+          <div class="key" aria-hidden="true"><b>Colours</b><ul><li class="fact">Extra facts added by the harness</li><li class="wrote">Written by the AI model</li><li class="pass">Passed a check</li><li class="fail">Failed a check</li><li class="person">A person steps in</li></ul></div>
+        </div>
+        <ol class="parts parts--five">
+          <li data-beats="1 2">
+            <h3><span class="step__number">1</span>Brief</h3>
+            <p>Give the model what this job needs, and nothing else.</p>
+            <details>
+              <summary>More info<span class="hide"> about brief</span></summary>
+              <div>
+                <p>A model starts each job with no memory of the last one. If it needs to know something, the harness has to supply it.</p>
+                <p>More isn't always better. Long, cluttered instructions make it easier to miss the part that matters.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="3">
+            <h3><span class="step__number">2</span>Limit</h3>
+            <p>Decide what it can use, change and see.</p>
+            <details>
+              <summary>More info<span class="hide"> about limit</span></summary>
+              <div>
+                <p>Set limits in the system, not only in the instructions. If the harness never gives it a way to delete emails, no clever wording can make it.</p>
+                <p>Start with as little access as possible. Add more when you have a reason to.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="4">
+            <h3><span class="step__number">3</span>Check</h3>
+            <p>Compare its answer with the facts. If it fails, send it back round the loop.</p>
+            <details>
+              <summary>More info<span class="hide"> about check</span></summary>
+              <div>
+                <p>Use ordinary code for anything with a clear right answer: is the ward real, is the quote in the email, is anything missing?</p>
+                <p>Say what was wrong when you send an answer back. "Every fall is urgent" helps more than "try again".</p>
+                <p>Some things need judgement, such as whether a summary is fair. A second AI model can check those, but test the checker too.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="5 6">
+            <h3><span class="step__number">4</span>Recover</h3>
+            <p>If the loop doesn't fix it, alert a person.</p>
+            <details>
+              <summary>More info<span class="hide"> about recover</span></summary>
+              <div>
+                <p>Always set a limit on how many times the loop can run. Without one, it could go round for ever while you pay for it.</p>
+                <p>Keep the timer apart from the AI. If they run together, one fault can stop both.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="7">
+            <h3><span class="step__number">5</span>Improve</h3>
+            <p>Fix the cause, then keep a test so it can't come back unnoticed.</p>
+            <details>
+              <summary>More info<span class="hide"> about improve</span></summary>
+              <div>
+                <p>Keep a record of what went in, what came out and which checks failed. Without it, you are guessing at the cause.</p>
+                <p>Change one thing at a time, then run every test again. A fix for one problem can cause another.</p>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="when">
+      <div class="container fit">
+        <div>
+          <h2>Build a harness when</h2>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-yes"/></svg><p><b>Nobody reads every answer.</b> The checks have to do what a person would.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-yes"/></svg><p><b>The AI can change something.</b> It sends, saves, books or pays.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-yes"/></svg><p><b>The same job runs again and again.</b> Small mistakes repeat, and so do the fixes.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Keep it simple when</h2>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-no"/></svg><p><b>You are asking a one-off question.</b> Read the answer and check it yourself.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-no"/></svg><p><b>A simple rule would do the job.</b> You may not need AI at all.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-no"/></svg><p><b>You haven't seen it fail yet.</b> Add a part when there is a problem for it to fix.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pale band" id="used">
+      <div class="container in-use">
+        <div class="in-use__about">
+          <h2>How I've used it</h2>
+          <p>In my <a href="../projects/shared-inbox-agent.html">shared-inbox agent</a>, built for a made-up NHS trust and run on a test inbox, the AI has one job: looking for every concern in an email. The harness does the rest.</p>
+          <p>I'm still building it, and I can't say how accurate it is yet. I plan to measure that on 50 made-up emails, some of them malicious.</p>
+        </div>
+        <ol class="in-use__parts">
+          <li>
+            <h3><span class="step__number" aria-hidden="true">1</span>Brief</h3>
+            <p>The instructions include the trust's list of wards.</p>
+          </li>
+          <li>
+            <h3><span class="step__number" aria-hidden="true">2</span>Limit</h3>
+            <p>The AI can only pick a ward from a fixed list, or say it isn't sure. Fixed rules then use its answers to work out which job roles to alert, and show the alert on a staff screen. The AI can't choose a person or contact anyone itself.</p>
+          </li>
+          <li>
+            <h3><span class="step__number" aria-hidden="true">3</span>Check</h3>
+            <p>Ordinary code refuses any answer that isn't in the fixed format, and only keeps a quote if those words are in the email. Some types of concern are always urgent, whatever the AI says.</p>
+          </li>
+          <li>
+            <h3><span class="step__number" aria-hidden="true">4</span>Recover</h3>
+            <p>After three unusable answers the app stops asking the AI about that email. If any email is still unread five minutes after the app collects it, an alert on the staff screen asks staff to read it. If nobody accepts an alert within 10 minutes, the on-call director is added to it.</p>
+          </li>
+          <li>
+            <h3><span class="step__number" aria-hidden="true">5</span>Improve</h3>
+            <p>One of my first three test emails landed in the Junk folder, so nobody was told. The app now reads both folders, and a test checks that it does.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band deeper" id="deeper">
+      <div class="container">
+        <h2>Go deeper</h2>
+        <p class="lead">What to think about when planning or building one.</p>
+        <details>
+          <summary>How much difference it makes</summary>
+          <div class="deeper__body">
+            <p>The harness can matter as much as the choice of model. LangChain, which makes tools for building agents, improved its coding agent by changing only the harness. The AI model stayed the same.</p>
+            <figure class="bars">
+              <figcaption><b>Test tasks finished correctly, using the same AI model</b> More is better. From <a href="https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering">LangChain's results on Terminal-Bench 2.0</a>, a set of computer tasks.</figcaption>
+              <dl>
+                <div><dt>Before the harness changes</dt><dd style="--w:52.8%">52.8 in 100</dd></div>
+                <div><dt>After the harness changes</dt><dd style="--w:66.5%">66.5 in 100</dd></div>
+              </dl>
+            </figure>
+            <p>The changes included making it check its work before finishing, and spotting when it was going round in circles.</p>
+            <p>So be careful with league tables of AI models. <a href="https://arxiv.org/abs/2605.23950">In one small 2026 study</a>, six out of nine head-to-head comparisons between models changed winner when the harness changed.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Getting reliable answers</summary>
+          <div class="deeper__body">
+            <ul class="tips">
+              <li><b>Ask for a fixed format.</b> A form with set choices is easier to check than a paragraph. The model can only pick a ward that exists.</li>
+              <li><b>Ask for the evidence.</b> Have it quote the words it relied on, then check that they really are in the document.</li>
+              <li><b>Don't let it mark its own work.</b> Models tend to be generous about their own answers. Use code, a separate checker or a person.</li>
+              <li><b>Help it through long jobs.</b> Keep a written list of what is done and what is left. <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic found</a> that without one, its agents tried to do too much at once or stopped too early.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Keeping it safe</summary>
+          <div class="deeper__body">
+            <p>Cyber security agencies in five countries, including the UK, have written <a href="https://www.ncsc.govt.nz/assets/guidance/Documents/Careful-adoption-of-agentic-AI-services.pdf">joint advice on AI agents</a>. It came out in May 2026 and describes the harness as the control layer. It says to start with low-risk tasks, give an agent the least access it needs, and have a person approve anything high-impact.</p>
+            <figure class="requests">
+              <figcaption><b>Which requests wait for a person?</b> People decide this in advance. The harness enforces it, so it isn't left to the AI model.</figcaption>
+              <div class="request">
+                <p class="wrote"><b>Low impact</b>The AI model asks to read an email</p>
+                <p class="link">allowed by the harness</p>
+                <p class="request__done request__done--wide"><b>It goes ahead</b>Nobody needs to step in</p>
+              </div>
+              <div class="request">
+                <p class="wrote"><b>High impact</b>The AI model asks to delete a record</p>
+                <p class="link">held by the harness for</p>
+                <p class="person"><b>A person to decide</b>They see what will be deleted, and why</p>
+                <p class="link">if they approve</p>
+                <p class="request__done"><b>It goes ahead</b>If not, nothing is deleted</p>
+              </div>
+              <div class="key"><ul><li class="wrote">Written by the AI model</li><li class="person">A person steps in</li></ul></div>
+            </figure>
+            <ul class="tips">
+              <li><b>Treat everything it reads as information, not orders.</b> An email can contain hidden instructions. The <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">National Cyber Security Centre</a> says this risk may never be fully removed, so rely on limits and not only on wording.</li>
+              <li><b>Give each job its own access.</b> If one part goes wrong, it can't reach everything else.</li>
+              <li><b>Choose which way to fail.</b> For a patient at risk, a false alarm is better than silence. For a payment, stopping is better than guessing.</li>
+              <li><b>Keep private details out of the records.</b> You need enough to find the cause of a mistake, not a second copy of everyone's emails.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Speed and cost</summary>
+          <div class="deeper__body">
+            <ul class="tips">
+              <li><b>Do the cheap checks first.</b> A check in ordinary code is almost instant and costs next to nothing. Save AI checkers for what code can't judge.</li>
+              <li><b>Count the loops.</b> Each time round is another request to pay for and wait for. If it happens a lot, fix the brief.</li>
+              <li><b>Cap the time and the length of each answer.</b> One stuck job shouldn't hold up the rest or run up a bill.</li>
+              <li><b>Reuse the parts that don't change.</b> Many AI providers charge less when the same instructions are sent again.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Coping as it grows</summary>
+          <div class="deeper__body">
+            <ul class="tips">
+              <li><b>Queue the work and limit how much runs at once.</b> AI providers cap how many requests you can send each minute.</li>
+              <li><b>Watch a few simple numbers.</b> How many answers fail a check, how many need a person, and how long the oldest one has waited.</li>
+              <li><b>Test before changing the model.</b> A new model can break checks that the old one passed. Run every test before you switch.</li>
+              <li><b>Remove parts you no longer need.</b> Each part makes up for something the model couldn't do. <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">As models improve</a>, some of them stop earning their place.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div class="share container" hidden>
+      <button type="button" class="cta-button cta-button--line">Share this page</button>
+      <p role="status"></p>
+    </div>
+    <a class="next p2" href="rag.html">
+      <span class="container">
+        <span class="next__label">Read next</span>
+        <strong>What is RAG?</strong>
+        <span>How an AI model can look things up in your documents before it answers.</span>
+      </span>
+    </a>
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="explainers.js"></script>
+  <script src="../share.js"></script>
+  <script src="../visits.js"></script>
+</body>
+</html>

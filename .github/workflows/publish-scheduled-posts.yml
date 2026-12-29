@@ -1,0 +1,48 @@
+name: Publish Scheduled Posts
+
+on:
+  schedule:
+    # Run once a day at 07:05 UTC
+    - cron: '5 7 * * *'
+  workflow_dispatch: # Allow manual triggering
+
+permissions:
+  contents: write # Lets the job save the published posts
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check for posts ready to publish
+        id: check_posts
+        run: |
+          echo "Checking for scheduled posts ready to publish..."
+          node scripts/check-scheduled-posts.js
+
+      - name: Update the sitemap and the search and sharing tags
+        run: node scripts/update-seo.js
+
+      - name: Commit and push if anything changed
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          if [[ -n $(git status -s) ]]; then
+            git add -A
+            git commit -m "Publish scheduled posts and update search details" -m "Published by GitHub Actions scheduled workflow"
+            git push
+            echo "✅ Changes published successfully"
+          else
+            echo "ℹ️ Nothing to publish"
+          fi

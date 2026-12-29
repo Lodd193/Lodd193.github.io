@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CouncilLens | Richard Lodder</title>
+  <meta name="description" content="Uses retrieval-augmented generation (RAG) to answer questions about what a council decided, with the meeting, date and minute each answer came from." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/projects/councillens.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CouncilLens | Richard Lodder" />
+  <meta property="og:description" content="Uses retrieval-augmented generation (RAG) to answer questions about what a council decided, with the meeting, date and minute each answer came from." />
+  <meta property="og:url" content="https://richardlodder.com/projects/councillens.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="page p2">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="../projects.html" class="nav__link is-active" aria-current="true">Projects</a>
+        <a href="../explainers/index.html" class="nav__link">Guides</a>
+        <a href="../posts.html" class="nav__link">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="opener p2">
+      <div class="container">
+        <div class="opener__grid">
+          <div>
+            <h1>CouncilLens</h1>
+            <p class="opener__lead">Uses retrieval-augmented generation (RAG) to answer questions about what a council decided, with the meeting, date and minute each answer came from.</p>
+            <p class="opener__status">In progress: it answers questions, but gets meeting dates wrong</p>
+          </div>
+          <div><div role="img" aria-label="A question about the Towns Fund, a short answer of £63.6m, and the minute it came from." class="scene s-council">
+<div class="ask">How much Towns Fund money did Cabinet approve?</div>
+<div class="sheet answer"><strong>£63.6m</strong> for 2022 to 2026, with £26.8m of it in 2022/23.</div>
+<div class="sheet minute"><b>Where this came from</b><span>Sandwell Council Cabinet, 22 June 2022</span><mark>Minute 125, Towns Fund</mark></div>
+</div><p class="scene__note">The answer I'm aiming for, laid out by hand from <a href="https://sandwell.moderngov.co.uk/mgWebService.asmx/GetMeeting?lMeetingId=6231">a real decision</a>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="project p2">
+      <div class="container">
+        <div class="project__body">
+          <ol class="stops">
+            <li class="code"><b>Fixed rules</b>Minutes are downloaded from a council's website</li>
+            <li class="code"><b>Fixed rules</b>The text is split up and made searchable</li>
+            <li class="code"><b>Fixed rules</b>A question is matched to the closest passages</li>
+            <li class="ai"><b>AI</b>An answer is written from those passages</li>
+            <li class="person"><b>Person</b>The reader checks the sources shown under it</li>
+          </ol>
+          <div>
+            <h2>The problem</h2>
+            <p>Councils publish their minutes as long documents. Finding what was decided, and when, means reading them one at a time.</p>
+            <h2>What is built</h2>
+            <p>The app downloads the minutes, searches them and answers questions. A second mode lists the decisions and actions from one meeting. It still needs testing from end to end.</p>
+            <p>So far it has only used one council's minutes. The approach could be used for a range of councils, and the new version of the download step is designed so that others using the same publishing system, ModernGov, can be added.</p>
+            <h2>What comes next</h2>
+            <p>Rebuild the app's search, so it shows the right dates that the new download step now saves. Then fix the second mode, which stops early on long meetings. After that, write a set of test questions with known answers, try a second council and put it online.</p>
+          </div>
+          <div>
+            <h2>What went wrong</h2>
+            <p>A check of five sample files found the wrong meeting date on every one. Minutes are approved at the next meeting, so the app was labelling each file with the date it was approved.</p>
+            <table>
+              <caption>Five files, five wrong dates</caption>
+              <thead><tr><th scope="col">Date the app gave</th><th scope="col">Date of the meeting</th></tr></thead>
+              <tbody>
+                <tr><td>4 November 2025</td><td>22 July 2025</td></tr>
+                <tr><td>9 December 2025</td><td>4 November 2025</td></tr>
+                <tr><td>24 February 2026</td><td>9 December 2025</td></tr>
+                <tr><td>17 March 2026</td><td>24 February 2026</td></tr>
+                <tr><td>26 May 2026</td><td>17 March 2026</td></tr>
+              </tbody>
+            </table>
+            <h2>Built with</h2>
+            <p>Streamlit, ChromaDB, Voyage AI, the Anthropic API and pdfplumber.</p>
+            <p><a class="go" href="https://github.com/Lodd193/CouncilLens">CouncilLens code on GitHub</a></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <a class="next p3" href="complaintapp.html">
+      <span class="container">
+        <span class="next__label">Next project</span>
+        <strong>ComplaintApp</strong>
+        <span>A case management app for complaints. It shows how AI and automation can improve several steps, from sorting each concern to chasing late replies.</span>
+      </span>
+    </a>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="../visits.js"></script>
+</body>
+</html>

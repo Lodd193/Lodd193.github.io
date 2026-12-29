@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "project": "Shared-inbox agent",
+  "page": "projects/shared-inbox-agent.html",
+  "task": "Reading an email sent to a shared inbox, picking out each concern and sending it to the right team.",
+  "starts": "Someone opens a new email.",
+  "ends": "Every concern in it has been sent to the right team.",
+  "versions": [
+    {
+      "version": 1,
+      "status": "draft",
+      "frozen_on": null,
+      "reason": "First version. It will be frozen once the task has been timed.",
+      "baseline": {
+        "minutes_now": { "value": 15, "type": "example", "source": "Made up" },
+        "people": { "value": 6, "type": "example", "source": "Made up" },
+        "times_each": { "value": 8, "type": "example", "source": "Made up" },
+        "period": "day",
+        "weeks_worked": { "value": 42, "type": "example", "source": "Made up" }
+      },
+      "forecast": {
+        "minutes_with_agent": { "value": 9, "type": "example", "source": "Made up, including a person checking the agent's work" },
+        "share_percent": { "value": 80, "type": "example", "source": "Made up" },
+        "caution_percent": { "value": 20, "type": "example", "source": "Made up" },
+        "running_cost_per_year": { "value": 1200, "type": "example", "source": "Made up" },
+        "set_up_cost": { "value": 8000, "type": "example", "source": "Made up" }
+      }
+    }
+  ],
+  "results": [],
+  "not_in_pounds": [
+    "Urgent concerns missed",
+    "How long an urgent concern waits before someone reads it",
+    "Concerns sent to the wrong team"
+  ]
+}

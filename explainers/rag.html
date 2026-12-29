@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What is RAG? | Richard Lodder</title>
+  <meta name="description" content="Retrieval-augmented generation (RAG) explained from scratch, in pictures: the problem it solves, how it finds the right page, and how to keep it accurate and fast." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="explainers.css" />
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/explainers/rag.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What is RAG? | Richard Lodder" />
+  <meta property="og:description" content="Retrieval-augmented generation (RAG) explained from scratch, in pictures: the problem it solves, how it finds the right page, and how to keep it accurate and fast." />
+  <meta property="og:url" content="https://richardlodder.com/explainers/rag.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="sky-top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="../projects.html" class="nav__link">Projects</a>
+        <a href="index.html" class="nav__link is-active" aria-current="true">Guides</a>
+        <a href="../posts.html" class="nav__link">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Icons used more than once on the page -->
+    <svg class="icons" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="i-model" viewBox="0 0 96 96"><path d="M32 6v12M48 6v12M64 6v12M32 78v12M48 78v12M64 78v12M6 32h12M6 48h12M6 64h12M78 32h12M78 48h12M78 64h12" stroke="#8fb0da" stroke-width="5" stroke-linecap="round"/><rect x="16" y="16" width="64" height="64" rx="12" fill="#10233f" stroke="#8fb0da" stroke-width="3"/><path d="M48 28c3 13 7 17 20 20-13 3-17 7-20 20-3-13-7-17-20-20 13-3 17-7 20-20z" fill="#fff"/></symbol>
+        <symbol id="i-yes" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#174f97"/><path d="m11 21 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-no" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#10233f" stroke-width="3"/><path d="M13 20h14" stroke="#10233f" stroke-width="4" stroke-linecap="round"/></symbol>
+      </defs>
+    </svg>
+
+    <section class="sky">
+      <div class="container explainer-head">
+        <h1>What is RAG?</h1>
+        <p>RAG is a way of letting an AI model look things up in your documents before it answers. It stands for retrieval-augmented generation: retrieval means finding, and generation means writing.</p>
+        <nav class="jumps" aria-label="On this page">
+          <a href="#problem">The problem</a>
+          <a href="#steps">The steps</a>
+          <a href="#whole">Start to finish</a>
+          <a href="#when">When to use it</a>
+          <a href="#used">How I've used it</a>
+          <a href="#deeper">Go deeper</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band" id="problem">
+      <div class="container">
+        <h2>The problem it solves</h2>
+        <div class="problem">
+          <p>An AI model, such as the one behind ChatGPT, has learned from a huge amount of text. It hasn't read your organisation's own documents, so it can only answer in general terms, or guess.</p>
+          <p>Think of a capable new colleague on their first day. They can't tell you what was agreed last month until someone hands them the right page. RAG finds the page and hands it over.</p>
+        </div>
+        <p class="example">Say a resident asks their council why there are still weeds on their street. The answer is in the minutes, the written record of council meetings, but there are 192 pages of them.</p>
+        <div class="versus">
+          <div class="chat">
+            <h3>An AI model on its own</h3>
+            <p class="chat__ask">Why are there still weeds on my street?</p>
+            <p class="chat__reply">Weeds grow back when roots survive treatment, or when streets aren't treated often enough.</p>
+            <p class="chat__source chat__source--none">General knowledge. It hasn't seen the minutes.</p>
+          </div>
+          <div class="chat">
+            <h3>The same model with RAG</h3>
+            <p class="chat__ask">Why are there still weeds on my street?</p>
+            <p class="chat__reply">Weed control had not worked in some areas, so the council's contractor was changing its method.</p>
+            <p class="chat__source"><svg aria-hidden="true"><use href="#i-yes"/></svg>From the council meeting on 22 July 2025</p>
+          </div>
+        </div>
+        <p class="note--light">Both replies are written as examples. The facts in the second come from <a href="https://github.com/Lodd193/CouncilLens/tree/main/sample_data">real council minutes</a>.</p>
+      </div>
+    </section>
+
+    <section class="pale band" id="steps">
+      <div class="container">
+        <h2>How it finds the right page</h2>
+        <p class="lead">There are two stages. The first gets the documents ready, before anyone asks anything. The second happens each time someone asks a question.</p>
+
+        <div class="stage">
+          <h3>Stage 1: get the documents ready</h3>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">1</span>Split</h4>
+              <p>A page of minutes covers many subjects, one after another. Only one line of this page helps with the question about weeds.</p><p>So the page is cut into short passages. Each one can then be found without the rest.</p><p>In the picture, each colour is one area of the council's work. Weeds, litter and parks are all green because they are all about looking after streets and parks.</p>
+              <p class="step__term">You may hear this called <b>chunking</b>.</p>
+            </div>
+            <div class="picture picture--split" data-scene role="img" aria-label="A page of council minutes with five subjects running together. It is cut wherever the subject changes, which leaves five separate passages about weeds, schools, litter, grants and parks.">
+              <div class="picture__in" aria-hidden="true">
+                <div class="page"><b>Council minutes</b><p><span class="street colour on" data-from="1">Weed control had not worked in some areas.</span> <span class="school colour on" data-from="1">A councillor asked about a fixed two-week Easter break.</span> <span class="street colour on" data-from="1">Residents reported drug-related litter.</span> <span class="money colour on" data-from="1">Voluntary sector grants were cut by £250,000.</span> <span class="street colour on" data-from="1">Parks won a record 15 Green Flag awards.</span></p></div>
+                <p class="turns pop on" data-from="2">becomes</p>
+                <div class="cards"><div class="card street slide on" data-from="2"><b>Weeds</b>Weed control had not worked in some areas.</div>
+                  <div class="card school slide on" data-from="2"><b>Schools</b>A councillor asked about a fixed two-week Easter break.</div>
+                  <div class="card street slide on" data-from="3"><b>Litter</b>Residents reported drug-related litter.</div>
+                  <div class="card money slide on" data-from="3"><b>Grants</b>Voluntary sector grants were cut by £250,000.</div>
+                  <div class="card street slide on" data-from="4"><b>Parks</b>Parks won a record 15 Green Flag awards.</div></div>
+              </div>
+              <div class="key" aria-hidden="true"><b>Area of the council's work</b><ul><li class="street">Streets and parks</li><li class="school">Education</li><li class="money">Money</li></ul></div>
+            </div>
+          </div>
+          <p class="handover">Now there are lots of loose passages. To find the right ones later, the computer needs to know which are about similar things.</p>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">2</span>Sort</h4>
+              <p>The passages are arranged by what they are about, like goods in a supermarket. Weeds, litter and parks end up close together. Grants end up somewhere else.</p><p>The computer does this by turning each passage into a list of numbers that stands for its meaning. Similar meanings get similar numbers.</p>
+              <p class="step__term">You may hear this called <b>embedding</b>.</p>
+            </div>
+            <div class="picture picture--sort" data-scene role="img" aria-label="The five passages move onto a map. Weeds, litter and parks go to an area for streets and parks, schools to education, and grants to money.">
+              <div class="picture__in" aria-hidden="true">
+                <b class="map-title pop on" data-from="4">Map of meaning</b>
+                <div class="area area--street"><b>Streets and parks</b></div><div class="area area--school"><b>Education</b></div><div class="area area--money"><b>Money</b></div>
+                <div class="chip chip--weeds street travel on" data-from="1" style="--n:0">Weeds</div>
+                <div class="chip chip--schools school travel on" data-from="1" style="--n:1">Schools</div>
+                <div class="chip chip--litter street travel on" data-from="2" style="--n:2">Litter</div>
+                <div class="chip chip--grants money travel on" data-from="2" style="--n:3">Grants</div>
+                <div class="chip chip--parks street travel on" data-from="3" style="--n:4">Parks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="handover">The documents are ready. Nothing else happens until someone asks a question.</p>
+        <div class="stage">
+          <h3>Stage 2: answer a question</h3>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">3</span>Search</h4>
+              <p>The question is turned into numbers in the same way, which gives it a place on the same map.</p><p>The computer measures how far the question is from each passage and picks out the nearest. Here that is weeds, litter and parks. The circle shows which they are.</p>
+              <p class="step__term">You may hear this called <b>retrieval</b>.</p>
+            </div>
+            <div class="picture picture--search" data-scene role="img" aria-label="The question, why are there still weeds on my street, lands on the same map. The three nearest passages are weeds, litter and parks.">
+              <div class="picture__in" aria-hidden="true">
+                <div class="area area--street"><b>Streets and parks</b></div><div class="area area--school"><b>Education</b></div><div class="area area--money"><b>Money</b></div>
+                <div class="chip chip--weeds street on" data-from="4">Weeds</div>
+                <div class="chip chip--schools school far on" data-from="4">Schools</div>
+                <div class="chip chip--litter street on" data-from="4">Litter</div>
+                <div class="chip chip--grants money far on" data-from="4">Grants</div>
+                <div class="chip chip--parks street on" data-from="4">Parks</div>
+                <div class="reach ring grow on" data-from="3"></div>
+                <div class="pin drop on" data-from="2"></div>
+                <div class="question pop on" data-from="1">Why are there still weeds on my street?</div>
+              </div>
+              <div class="key" aria-hidden="true"><ul><li class="asked">The question</li><li class="nearest">The three nearest passages</li></ul></div>
+            </div>
+          </div>
+          <p class="handover">The three nearest passages have been found, but nobody has answered the question yet. That is the AI model's job.</p>
+          <div class="step">
+            <div class="step__words">
+              <h4><span class="step__number">4</span>Answer</h4>
+              <p>The AI model is given the question and those three passages, and told to answer from them and nothing else.</p><p>It writes the reply in plain words and says which meeting it came from, so you can check.</p>
+              <p class="step__term">You may hear this called <b>generation</b>.</p>
+            </div>
+            <div class="picture picture--answer" data-scene role="img" aria-label="The question and the three passages go to the AI model. It answers that weed control had not worked in some areas, so the council's contractor was changing its method, and names the council meeting on 22 July 2025.">
+              <div class="picture__in" aria-hidden="true">
+                <div class="inputs"><div class="question pop on" data-from="1">Why are there still weeds on my street?</div><div class="chip street pop on" data-from="1">Weeds</div><div class="chip street pop on" data-from="1">Litter</div><div class="chip street pop on" data-from="1">Parks</div></div>
+                <div class="model pop on" data-from="2"><svg aria-hidden="true"><use href="#i-model"/></svg><b>AI model</b></div>
+                <div class="reply pop on" data-from="3"><p>Weed control had not worked in some areas, so the council's contractor was changing its method.</p><p class="source pop on" data-from="4">Council meeting, 22&nbsp;July&nbsp;2025</p></div>
+              </div>
+              <div class="key" aria-hidden="true"><ul><li class="asked">The question</li><li class="street">Passages about streets and parks</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <p class="note--light">The passages are shortened from two council meetings. Their places on the map are drawn to show the idea.</p>
+      </div>
+    </section>
+
+    <section class="blue band" id="whole">
+      <div class="container">
+        <div class="whole__head">
+          <h2>The whole process, start to finish</h2>
+          <button type="button" class="cta-button" data-play hidden>Play the animation</button>
+        </div>
+        <div class="film" role="img" aria-label="Council minutes are cut into five passages, which are placed on a map of meaning. A question about weeds is placed on the same map. The three nearest passages are read by the AI model, which writes an answer with its source.">
+          <div class="film__in" aria-hidden="true">
+            <p class="when when--one">Once, to get ready</p>
+            <p class="when when--two">Each time someone asks</p>
+            <div class="film__doc page pop on" data-from="1"><b>Council minutes</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="link link--cut pop on" data-from="2">cut into</p>
+            <div class="film__card street travel on" data-from="2" style="--n:0">Weeds</div>
+            <div class="film__card school travel on" data-from="2" style="--n:1">Schools</div>
+            <div class="film__card street travel on" data-from="2" style="--n:2">Litter</div>
+            <div class="film__card money travel on" data-from="2" style="--n:3">Grants</div>
+            <div class="film__card street travel on" data-from="2" style="--n:4">Parks</div>
+            <div class="film__map"><b>Map of meaning</b></div>
+            <p class="link link--place pop on" data-from="3">placed on</p>
+            <div class="film__spot spot--weeds street travel on" data-from="3" style="--n:0">Weeds</div>
+            <div class="film__spot spot--schools school travel on" data-from="3" style="--n:1">Schools</div>
+            <div class="film__spot spot--litter street travel on" data-from="3" style="--n:2">Litter</div>
+            <div class="film__spot spot--grants money travel on" data-from="3" style="--n:3">Grants</div>
+            <div class="film__spot spot--parks street travel on" data-from="3" style="--n:4">Parks</div>
+            <div class="film__ask question pop on" data-from="4">Why are there still weeds on my street?</div>
+            <p class="link link--match pop on" data-from="5">placed on</p>
+            <div class="film__pin pin travel on" data-from="5"></div>
+            <div class="film__ring ring grow on" data-from="6"></div>
+            <p class="link link--near pop on" data-from="6">nearest three</p>
+            <div class="film__pick street travel on" data-from="6" style="--n:0">Weeds</div>
+            <div class="film__pick street travel on" data-from="6" style="--n:1">Litter</div>
+            <div class="film__pick street travel on" data-from="6" style="--n:2">Parks</div>
+            <p class="link link--read pop on" data-from="7">read by</p>
+            <div class="film__model model pop on" data-from="7"><svg aria-hidden="true"><use href="#i-model"/></svg><b>AI model</b></div>
+            <p class="link link--write pop on" data-from="8">writes</p>
+            <div class="film__reply reply travel on" data-from="8"><p>Weed control had not worked in some areas, so the council's contractor was changing its method.</p><p class="source">Council meeting, 22 July 2025</p></div>
+          </div>
+          <div class="key" aria-hidden="true"><b>Colours</b><ul><li class="street">Streets and parks</li><li class="school">Education</li><li class="money">Money</li><li class="asked">The question</li><li class="nearest">The three nearest passages</li></ul></div>
+        </div>
+        <ol class="parts">
+          <li data-beats="1 2">
+            <h3><span class="step__number">1</span>Split</h3>
+            <p>Your documents are cut into short passages.</p>
+            <details>
+              <summary>More info<span class="hide"> about split</span></summary>
+              <div>
+                <p>Ordinary code does the cutting, not the AI model.</p>
+                <p>The simplest way is to count words. My app, <a href="../projects/councillens.html">CouncilLens</a>, takes 800 words at a time. It repeats the last 100 in the next passage, so a point isn't lost at the join.</p>
+                <p>A better way is to cut at headings and paragraphs, so each passage covers one subject, as in the pictures here.</p>
+                <p>Size matters. Too short, and a passage stops making sense. Too long, and the useful part gets buried.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="3">
+            <h3><span class="step__number">2</span>Sort</h3>
+            <p>Each passage is placed near others about similar things.</p>
+            <details>
+              <summary>More info<span class="hide"> about sort</span></summary>
+              <div>
+                <p>A separate AI model, called an embedding model, reads each passage and gives it a long list of numbers, often several hundred.</p>
+                <p>Nobody names the areas of the map. They are labelled here to make the idea easier to see.</p>
+                <p>CouncilLens uses a model from Voyage AI. It keeps the numbers in ChromaDB, a database made for this kind of search.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="4 5 6">
+            <h3><span class="step__number">3</span>Search</h3>
+            <p>The question goes on the same map, and the nearest passages are picked out.</p>
+            <details>
+              <summary>More info<span class="hide"> about search</span></summary>
+              <div>
+                <p>The database compares the question's numbers with the numbers for each passage. The closest match comes first.</p>
+                <p>You choose how many to fetch. Too few can miss part of the answer. Too many can bury it. CouncilLens fetches six.</p>
+              </div>
+            </details>
+          </li>
+          <li data-beats="7 8">
+            <h3><span class="step__number">4</span>Answer</h3>
+            <p>The AI model reads the question and those passages, writes a reply and names its source.</p>
+            <details>
+              <summary>More info<span class="hide"> about answer</span></summary>
+              <div>
+                <p>The app sends the model written instructions with the passages.</p>
+                <p>CouncilLens tells it to use only what it has been given, to say so if the answer isn't there, and to name the meeting behind each point.</p>
+                <p>A model can still get this wrong, so the app shows the passages it used as well.</p>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="when">
+      <div class="container fit">
+        <div>
+          <h2>Use it when</h2>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-yes"/></svg><p><b>You have a lot of documents.</b> Too many to read, or to give the model all at once.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-yes"/></svg><p><b>They keep changing.</b> Update the documents and the answers follow.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-yes"/></svg><p><b>People need to check.</b> Every answer can point to its source.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Try something else when</h2>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-no"/></svg><p><b>You only have a few.</b> Under <a href="https://www.anthropic.com/news/contextual-retrieval">about 500 pages</a>, you can often give the model the lot.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-no"/></svg><p><b>You need totals.</b> Use a spreadsheet or a database.</p></li>
+            <li><svg aria-hidden="true"><use href="#i-no"/></svg><p><b>You want a certain style.</b> Give the model instructions and examples.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pale band" id="used">
+      <div class="container in-use">
+        <div class="in-use__about">
+          <h2>How I've used it</h2>
+          <p>I built <a href="../projects/councillens.html">CouncilLens</a> to answer questions about what a council decided.</p>
+        </div>
+        <ul class="in-use__parts">
+          <li>
+            <h3>How it works</h3>
+            <p>It splits five sets of minutes into 76 passages, and fetches the closest six for each question.</p>
+          </li>
+          <li>
+            <h3>What broke</h3>
+            <p>The dates went wrong. Minutes are approved at the next meeting, and my app labels each file with that later date. So it can find the right passage and still show the wrong date.</p>
+          </li>
+          <li>
+            <h3>What's next</h3>
+            <p>The new collector now saves the right dates, and CouncilLens will show them once its search is rebuilt. A set of test questions and an exact-word search are still to come.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band deeper" id="deeper">
+      <div class="container">
+        <h2>Go deeper</h2>
+        <p class="lead">What to think about when planning or building one.</p>
+        <details>
+          <summary>Getting accurate answers</summary>
+          <div class="deeper__body">
+            <p>If the search brings back the wrong passages, the answer will probably be wrong, however good the AI model is. So most of the work goes into the search.</p>
+            <figure class="bars">
+              <figcaption><b>How often the search missed the right passage</b> Fewer is better. From <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic's tests in 2024</a>.</figcaption>
+              <dl>
+                <div><dt>Search by meaning only</dt><dd style="--w:100%">5.7 in 100</dd></div>
+                <div><dt>Add a line of context to each passage</dt><dd style="--w:65%">3.7 in 100</dd></div>
+                <div><dt>Search by exact words as well</dt><dd style="--w:51%">2.9 in 100</dd></div>
+                <div><dt>Check and re-order the results</dt><dd style="--w:33%">1.9 in 100</dd></div>
+              </dl>
+              <p>Each row adds to the one above it.</p>
+            </figure>
+            <ul class="tips">
+              <li><b>Cut documents in sensible places.</b> Split at headings and paragraphs, so a passage doesn't stop halfway through a point. Keep the document title and date with it.</li>
+              <li><b>Search by exact words too.</b> Searching by meaning can overlook names, codes and case numbers.</li>
+              <li><b>Send a few good passages, not dozens.</b> <a href="https://arxiv.org/abs/2307.03172">Researchers found</a> that models can miss facts buried in the middle of a long text.</li>
+              <li><b>Test with real questions.</b> Write a set with known answers, then run it again after every change. Check whether the right passage was found separately from whether the answer was right.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Staying fast with a lot of documents</summary>
+          <div class="deeper__body">
+            <ul class="tips">
+              <li><b>Use a shortcut index.</b> Comparing a question with every passage gets slow as the collection grows. An index checks only the likely areas of the map. It is much quicker, but it <a href="https://github.com/pgvector/pgvector">can miss the odd match</a>, so test the setting.</li>
+              <li><b>Narrow the search first.</b> Filter by date, department or type of document, so there is less to look through.</li>
+              <li><b>Leave out what nobody needs.</b> Duplicates and old versions slow the search and compete with the right answer.</li>
+              <li><b>Split a very large index across machines.</b> Each one searches its own share <a href="https://learn.microsoft.com/azure/search/search-performance-tips">at the same time</a>.</li>
+              <li><b>Find the slow part before fixing it.</b> Time the search and the writing separately. Showing the answer as it is written also makes the wait feel shorter.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Coping with a lot of people at once</summary>
+          <div class="deeper__body">
+            <ul class="tips">
+              <li><b>Run more copies of the search.</b> Extra copies share the questions between them. That helps with volume, but <a href="https://learn.microsoft.com/azure/search/search-performance-tips">won't speed up one slow search</a>.</li>
+              <li><b>Reuse answers to common questions.</b> A saved answer skips the search and the AI model. <a href="https://qdrant.tech/documentation/tutorials-build-essentials/semantic-cache/">Clear it when the document changes</a>, and take care with questions that look alike but need different answers.</li>
+              <li><b>Plan for limits.</b> AI providers cap how many requests you can send each minute. Queue the extra ones, try again after a pause, and tell people what is happening.</li>
+              <li><b>Watch the cost.</b> You usually pay for the text the model reads and writes, so shorter, better-chosen passages cost less.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Keeping it safe and up to date</summary>
+          <div class="deeper__body">
+            <ul class="tips">
+              <li><b>Update the map when a document changes.</b> Remove the old passages as well as adding the new ones, or it may quote a policy you have replaced.</li>
+              <li><b>Respect who can see what.</b> Check the person's access <a href="https://learn.microsoft.com/azure/search/search-document-level-access-overview">before a passage reaches the model</a>, not after the answer is written.</li>
+              <li><b>Let it say it doesn't know.</b> If nothing relevant is found, it should say so and point to a person who can help.</li>
+              <li><b>Watch for hidden instructions.</b> Text inside a document can try to give the model orders. The <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">National Cyber Security Centre</a> says this risk may never be fully removed, so limit what the tool can do.</li>
+              <li><b>Keep people checking.</b> <a href="https://arxiv.org/abs/2405.20362">In tests of legal research tools that use RAG</a>, between 17 and 33 in every 100 answers were wrong, or cited a source that didn't support them.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div class="share container" hidden>
+      <button type="button" class="cta-button cta-button--line">Share this page</button>
+      <p role="status"></p>
+    </div>
+    <a class="next p2" href="agents.html">
+      <span class="container">
+        <span class="next__label">Read next</span>
+        <strong>What is agentic AI?</strong>
+        <span>How an AI agent works towards a goal one step at a time, and where people stay in charge.</span>
+      </span>
+    </a>
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="explainers.js"></script>
+  <script src="../share.js"></script>
+  <script src="../visits.js"></script>
+</body>
+</html>

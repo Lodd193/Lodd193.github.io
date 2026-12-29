@@ -1,0 +1,39 @@
+/* The PERT and Monte Carlo pictures on pert-monte-carlo.html.
+   Everything rests in its final place, and "is-playing" runs it from the start,
+   so the finished pictures still show without JavaScript or with reduced motion. */
+
+.forecast__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.25rem clamp(2rem, 5vw, 4rem); margin-top: 2.75rem; }
+.forecast__pair p { margin-top: 0; font-size: 1rem; }
+.forecast__pair > div { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 0.5rem; }
+.forecast h2 { font-size: 1.7rem; }
+.forecast svg { display: block; width: min(100%, 25rem); height: auto; margin-top: 0.5rem; overflow: visible; fill: #fff; font-size: 17px; }
+.forecast .plan { fill: var(--sky); font-weight: 700; }
+.forecast .rule { fill: none; stroke: #fff; stroke-width: 1.5; }
+.forecast .rule--plan { stroke: var(--sky); stroke-width: 2.5; }
+.forecast .dots { fill: var(--sky); }
+.forecast .late { fill: none; stroke: #fff; stroke-width: 1.5; }
+
+.forecast__replay { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; justify-self: start; padding: 0.3rem 0.6rem 0.15rem 0; border: 0; background: none; color: #fff; font: 700 var(--small)/1.4 'Overpass', sans-serif; cursor: pointer; }
+.forecast__replay::before { content: ''; margin-top: -0.15rem; border: solid transparent; border-width: 0.4rem 0 0.4rem 0.65rem; border-left-color: currentColor; }
+.forecast__replay:hover { text-decoration: underline; }
+
+/* PERT: the guesses land, the beam tips towards the worst one, and the balance point moves until it is level */
+.is-playing .weight { animation: weight-land 0.45s ease-in var(--at) backwards; }
+.is-playing .beam { animation: beam-tip 4s ease-in-out backwards; }
+.is-playing .pivot { animation: pivot-slide 1.2s ease-in-out 2.6s backwards; }
+.is-playing .fade { animation: forecast-fade 0.5s 3.8s backwards; }
+@keyframes weight-land { from { opacity: 0; transform: translateY(-50px); } 40% { opacity: 1; } }
+@keyframes beam-tip {
+  0%, 45% { transform: none; transform-origin: 104px 122px; }
+  53%, 65% { transform: rotate(5deg); transform-origin: 104px 122px; }
+  95%, 100% { transform: none; transform-origin: 136px 122px; }
+}
+@keyframes pivot-slide { from { transform: translateX(-32px); } }
+@keyframes forecast-fade { from { opacity: 0; } }
+
+/* Monte Carlo: the runs land one after another and pile up */
+.is-playing .dots circle { animation: dot-land 0.4s ease-in var(--at) backwards; }
+@keyframes dot-land { from { opacity: 0; transform: translateY(-60px); } 30% { opacity: 1; } }
+
+/* Hold everything at the start until the picture is in view */
+.is-waiting * { animation-play-state: paused !important; }

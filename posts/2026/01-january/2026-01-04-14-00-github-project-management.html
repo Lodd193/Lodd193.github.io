@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Managing projects with GitHub: lessons from building a workout tracker | Richard Lodder</title>
+  <meta name="description" content="How I used GitHub for version control, collaboration, and DevOps workflows while building a full-stack application" />
+  <link rel="stylesheet" href="../../../styles.css" />
+  <link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../favicon.png">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/posts/2026/01-january/2026-01-04-14-00-github-project-management.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Managing projects with GitHub: lessons from building a workout tracker" />
+  <meta property="og:description" content="How I used GitHub for version control, collaboration, and DevOps workflows while building a full-stack application" />
+  <meta property="og:url" content="https://richardlodder.com/posts/2026/01-january/2026-01-04-14-00-github-project-management.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Managing projects with GitHub: lessons from building a workout tracker",
+        "description": "How I used GitHub for version control, collaboration, and DevOps workflows while building a full-stack application",
+        "url": "https://richardlodder.com/posts/2026/01-january/2026-01-04-14-00-github-project-management.html",
+        "mainEntityOfPage": "https://richardlodder.com/posts/2026/01-january/2026-01-04-14-00-github-project-management.html",
+        "image": "https://richardlodder.com/images/share-card.jpg",
+        "datePublished": "2026-01-04",
+        "dateModified": "2026-01-04",
+        "inLanguage": "en-GB",
+        "author": {
+          "@type": "Person",
+          "@id": "https://richardlodder.com/#richard-lodder",
+          "name": "Richard Lodder",
+          "url": "https://richardlodder.com/about.html"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO -->
+</head>
+<body class="sky-top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../../../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html" class="nav__link">Home</a>
+        <a href="../../../projects.html" class="nav__link">Projects</a>
+        <a href="../../../explainers/index.html" class="nav__link">Guides</a>
+        <a href="../../../posts.html" class="nav__link is-active" aria-current="true">Writing</a>
+        <a href="../../../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress">
+    <div class="reading-progress__bar" id="progress-bar"></div>
+  </div>
+
+  <main id="content">
+    <article class="article">
+      <header class="sky article__header">
+        <div class="container page-head">
+          <h1>Managing projects with GitHub: lessons from building a workout tracker</h1>
+          <p class="article__meta"><span><time datetime="2026-01-04">4 Jan 2026</time></span> <span>5 min read</span> <span>Learning</span></p>
+          <p class="article__lead">
+            GitHub has a lot of 'hidden' features, it's way more than what I first thought it was: a place to stash my code. While building my workout tracker, I looked into these features a lot and discovered DevOps! I quickly learned how powerful GitHub's project management and DevOps features are. Here's what worked, what I made a huge mess of, and what I'd do differently next time.
+          </p>
+        </div>
+      </header>
+
+      <div class="container article__body">
+        <!-- Contents and post details: beside the post on a wide screen, under the introduction on a phone -->
+        <aside class="sidebar">
+          <div class="sidebar__inner">
+            <!-- Table of Contents -->
+            <div class="sidebar__section">
+              <h2 class="sidebar__title">Contents</h2>
+              <nav class="toc">
+                <ul>
+                  <li class="toc__item"><a href="#why-github-for-project-management" class="toc__link">Why GitHub for project management?</a></li>
+                  <li class="toc__item"><a href="#version-control-the-foundation" class="toc__link">Version control: the foundation</a></li>
+                  <li class="toc__item"><a href="#pull-requests" class="toc__link">Pull requests</a></li>
+                  <li class="toc__item"><a href="#issues" class="toc__link">Issues</a></li>
+                  <li class="toc__item"><a href="#github-projects" class="toc__link">GitHub Projects</a></li>
+                  <li class="toc__item"><a href="#github-actions" class="toc__link">GitHub Actions</a></li>
+                  <li class="toc__item"><a href="#what-i-learned" class="toc__link">What I learned</a></li>
+                  <li class="toc__item"><a href="#what-id-do-differently" class="toc__link">What I'd do differently</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <!-- Post Meta -->
+            <div class="sidebar__section">
+              <h2 class="sidebar__title">Post details</h2>
+              <div class="post-meta">
+                <div class="post-meta__item">Published 4 Jan 2026</div>
+                <div class="post-meta__item">5 minute read</div>
+                <div class="post-meta__item">Category: Learning</div>
+                <div class="post-meta__item">Tags: GitHub, DevOps, Project Management, Git</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="article__content">
+          <h2 id="why-github-for-project-management">Why GitHub for project management?</h2>
+          <p>
+            When I started the workout tracker project, I knew I needed version control. I constantly made small iterative changes/improvements based on my own feedback from testing my app at the gym. What I didn't realise was how much GitHub could help me stay organised, track progress, and maintain the quality of my code throughout development.
+          </p>
+          <p>
+            Coming from a business background with my MBA, I am very familiar with project management principles, but applying them to software development was new to me. GitHub's tools really helped to bridge that gap.
+          </p>
+
+          <h2 id="version-control-the-foundation">Version control: the foundation</h2>
+
+          <h3>Commits as documentation</h3>
+          <p>
+            Early on, I made the mistake of writing vague commit messages like "fixed stuff" or "updates". This came back to haunt me when I needed to track down when a bug was introduced, similar to my early Python days when I didn't comment on my code and when I created monolithic blocks of code which I couldn't understand when I revisited them weeks or months later.
+          </p>
+          <p>
+            I learned to write super descriptive commit messages that explain the "why", not just the "what":
+          </p>
+          <ul>
+            <li><strong>Before:</strong> "update auth"</li>
+            <li><strong>After:</strong> "Add email confirmation to prevent spam signups"</li>
+          </ul>
+          <p>
+            This newfound discipline made it a lot easier to understand my project's history and debug issues weeks later.
+          </p>
+
+          <h3>Branching strategy</h3>
+          <p>
+            I adopted a simple branching strategy:
+          </p>
+          <ul>
+            <li><code>main</code>: Production-ready code only</li>
+            <li><code>dev</code>: Integration branch for features</li>
+            <li><code>feature/*</code>: Individual features (e.g., <code>feature/workout-templates</code>)</li>
+            <li><code>fix/*</code>: Bug fixes (e.g., <code>fix/pr-calculation</code>)</li>
+          </ul>
+          <p>
+            This kept my main branch stable and allowed me to experiment with new features without breaking my working code (I used to break my working code constantly. Honestly, version control is a life saver and something I wish I had learnt on day 1 of my data science journey). When a feature was ready, I'd merge it to <code>dev</code> for testing, then to <code>main</code> for deployment.
+          </p>
+
+          <h2 id="pull-requests">Pull requests: code review for solo developers</h2>
+          <p>
+            Even though I was working solo, I still used pull requests. This might seem excessive, but it helped me learn and feel comfortable using these commands and it forced me to:
+          </p>
+          <ol>
+            <li>Review my own code with fresh eyes before merging</li>
+            <li>Write a summary of what I'd changed and why</li>
+            <li>Check that tests still passed</li>
+            <li>Catch bugs I'd missed during development</li>
+          </ol>
+          <p>
+            The act of writing a PR description made me think critically about whether my implementation was actually solving the problem correctly (the MBA came into play here).
+          </p>
+
+          <h2 id="issues">Issues: tracking features and bugs</h2>
+          <p>
+            I used GitHub Issues as my personal backlog:
+          </p>
+          <ul>
+            <li><strong>Feature requests:</strong> "Add workout templates for common routines"</li>
+            <li><strong>Bugs:</strong> "Personal records not calculating for cardio exercises"</li>
+            <li><strong>Enhancements:</strong> "Improve mobile performance on exercise selection"</li>
+          </ul>
+          <p>
+            I labelled issues by type (bug, enhancement, feature) and priority (high, medium, low). This helped me focus on what mattered most and avoid scope creep.
+          </p>
+          <p>
+            When I fixed an issue, I'd reference it in my commit message (<code>Fixes #12</code>), which automatically closed the issue and created a link between the commit and the problem it solved.
+          </p>
+
+          <h2 id="github-projects">GitHub Projects: visual progress tracking</h2>
+          <p>
+            I created a GitHub Project board with three columns:
+          </p>
+          <ul>
+            <li><strong>To Do:</strong> Features and fixes I planned to work on</li>
+            <li><strong>In Progress:</strong> What I was actively developing</li>
+            <li><strong>Done:</strong> Completed and merged work</li>
+          </ul>
+          <p>
+            Dragging cards across the board gave me a visual sense of progress and helped me avoid taking on too many tasks at once, something I used to do a lot. It also made it easy to see what I'd accomplished over time, which helped me stay motivated.
+          </p>
+
+          <h2 id="github-actions">GitHub Actions: automated workflows</h2>
+          <p>
+            This is where things got really interesting. I began learning about GitHub Actions and using it to automate repetitive tasks:
+          </p>
+
+          <h3>Continuous integration</h3>
+          <p>
+            I created a workflow that ran on every push to check:
+          </p>
+          <ul>
+            <li>TypeScript compilation (no type errors)</li>
+            <li>Linting (code style consistency)</li>
+            <li>Tests (all passing)</li>
+          </ul>
+          <p>
+            This caught errors before they reached production and gave me confidence that my code was solid. I can't begin to tell you how much of a game-changer this is! Everyone who is setting out on their coding journey should learn this asap. It'll change your life.
+          </p>
+
+          <h3>Automated deployments</h3>
+          <p>
+            I also connected my GitHub repository to Vercel for automatic deployments. Every commit to <code>main</code> triggered a production deploy, and every PR created a preview deployment with a unique URL.
+          </p>
+          <p>
+            This was game-changing. I could test features in a production-like environment before merging, and I always knew the live site matched what was in my <code>main</code> branch.
+          </p>
+
+          <h2 id="what-i-learned">What I learned</h2>
+
+          <h3>Git tidiness matters</h3>
+          <p>
+            Small, focused commits are easier to understand and revert if needed. Large commits that change 20 files across multiple features are a pain to debug later. Work in small steps instead. It's what GitHub is best at.
+          </p>
+
+          <h3>Documentation through process</h3>
+          <p>
+            Good commit messages, PR descriptions, and issue tracking created automatic documentation of my decision-making process. When I returned to the project after a break, I could quickly get back up to speed, and, crucially, if I were to collaborate with anyone, they could pick up where I left off. Imagine working with someone in a different timezone, you go to bed, and they wake up. The project you're working on starts seeing progress over a much longer window. The possibilities are endless.
+          </p>
+
+          <h3>Automation saves time</h3>
+          <p>
+            Setting up GitHub Actions took a few hours and mainly consisted of watching YouTube videos ("Techworld with Nana" was super helpful). Still, it saved me countless hours of manual testing and deployment. The initial investment paid off right away.
+          </p>
+
+          <h3>Solo doesn't mean sloppy</h3>
+          <p>
+            Using professional workflows (branches, PRs, code review), even as a solo developer, prepared me for collaborative work and kept my codebase maintainable.
+          </p>
+
+          <h2 id="what-id-do-differently">What I'd do differently</h2>
+          <ul>
+            <li><strong>Start with issues earlier:</strong> I wrote a lot of code before creating issues to track it. Starting with issues would have helped me plan better.</li>
+            <li><strong>Use templates:</strong> GitHub lets you create templates for issues and PRs. This would have saved time and ensured consistency.</li>
+            <li><strong>Set up branch protection:</strong> I could have required PR reviews (even self-reviews) and passing tests before merging to <code>main</code>.</li>
+            <li><strong>Tag releases:</strong> I should have used Git tags to mark significant versions (v1.0, v1.1, etc.) for easier rollback if needed.</li>
+          </ul>
+
+          <h2 id="tools-i-used">Tools I used</h2>
+          <ul>
+            <li><strong>Git CLI:</strong> For commits, branches, and merges</li>
+            <li><strong>GitHub Web UI:</strong> For PRs, issues, and project boards</li>
+            <li><strong>GitHub Desktop:</strong> Occasionally, for visualising complex merge conflicts</li>
+            <li><strong>VS Code Git integration:</strong> For quick staging and committing during development</li>
+          </ul>
+
+          <p>
+            GitHub transformed from "just a code host" into my complete DevOps platform. Whether you're building a personal project or working on a team, these workflows will keep you organised and productive.
+          </p>
+
+          <p>
+            If you're new to GitHub project management, start simple: write better commit messages, create a few issues, and try using a project board. You'll be surprised how much clearer your development process becomes.
+          </p>
+        </div>
+
+        <div class="share" hidden>
+          <button type="button" class="cta-button cta-button--line">Share this page</button>
+          <p role="status"></p>
+        </div>
+        <a href="../../../posts.html" class="back-link">Back to Writing</a>
+      </div>
+    </article>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../../../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script>
+    // Update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const article = document.querySelector('.article__content');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (article && progressBar) {
+        const articleTop = article.offsetTop;
+        const articleHeight = article.offsetHeight;
+        const windowHeight = window.innerHeight;
+        const scrollY = window.scrollY;
+
+        const progress = ((scrollY - articleTop + windowHeight) / articleHeight) * 100;
+        const boundedProgress = Math.min(Math.max(progress, 0), 100);
+
+        progressBar.style.width = boundedProgress + '%';
+      }
+    });
+  </script>
+  <script src="../../../share.js"></script>
+  <script src="../../../visits.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Pictures in the drop-downs on calculator-guide.html.
+   They are made of HTML, so the words stay readable at any size. */
+.calc-guide details h3 { font-size: 1.05rem; line-height: 1.3; }
+.calc-guide details p, .calc-guide details ul { max-width: none; }
+.calc-guide details ul, .g-track { padding: 0; list-style: none; }
+.g-icons { position: absolute; }
+.g-icons + details { margin-top: 1.5rem; }
+.calc-guide details svg:not(.g-dots) { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-block: 0.5rem 1.25rem; }
+.g-panel { display: grid; gap: 1rem; align-content: start; padding: 1.25rem 1.4rem; background: var(--pale); border-radius: 12px; }
+.g-panel--sky { background: var(--sky-soft); }
+.g-dark { background: var(--ink); color: #fff; }
+.g-dark a { color: var(--sky); }
+.g-wide { grid-column: 1 / -1; }
+.g-line { padding-bottom: 1.5rem; }
+
+/* Measure: one task, three things to record */
+.g-task { display: flex; align-items: center; line-height: 1.3; }
+.g-task span { flex: none; padding: 0.6rem 0.9rem 0.45rem; background: var(--ink); color: #fff; border-radius: 99px; font-weight: 700; }
+.g-task b { flex: 1; padding: 0.4rem 0.5rem 0.25rem; border-block: 3px solid var(--ink); text-align: center; }
+.g-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.calc-guide .g-three li { margin: 0; font-size: var(--small); line-height: 1.35; }
+.g-three svg, .g-three b { display: block; }
+.g-three b { margin-top: 0.35rem; font-size: 1.05rem; }
+.g-weeks { display: flex; gap: 4px; align-items: stretch; }
+.g-weeks i { flex: 1; padding: 0.95rem 0 0.75rem; background: var(--blue); color: #fff; border-radius: 4px; font-style: normal; font-weight: 700; line-height: 1; text-align: center; }
+.g-weeks i:nth-child(n+5) { background: var(--sky); color: var(--ink); }
+.g-weeks b { flex: none; display: flex; align-items: center; margin-left: 0.5rem; padding-left: 0.75rem; border-left: 4px solid var(--ink); line-height: 1.2; width: 5.5rem; }
+.g-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; line-height: 1.4; }
+.g-big { display: block; margin-bottom: 0.3rem; font-size: 1.5rem; line-height: 1.2; }
+.g-dots { display: block; width: 100%; max-width: 15rem; margin-bottom: 0.5rem; fill: none; stroke: #4d6485; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 10; }
+.g-dots .on { stroke: var(--sky); }
+.g-source { font-size: var(--small); }
+
+/* Fix: a locked version, compared with the result */
+.g-lock { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; padding-block: 0.5rem 1rem; }
+.g-lock > p { font-weight: 700; text-align: center; }
+.g-card { display: grid; grid-template-columns: auto 1fr; gap: 0 0.8rem; align-content: center; height: 100%; padding: 1rem 1.1rem; background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 12px; line-height: 1.35; }
+.g-card svg { grid-row: span 2; align-self: center; }
+.g-card span { font-size: var(--small); }
+.g-card--sky { background: var(--sky-soft); color: var(--ink); border-color: var(--sky-soft); }
+.g-card--copy { background: none; color: var(--ink); border: 2px dashed var(--ink); }
+.g-sort > div { overflow: hidden; border: 2px solid var(--ink); border-radius: 12px; }
+.g-sort h3 { padding: 0.7rem 1.1rem 0.5rem; background: var(--ink); color: #fff; }
+.g-sort > :last-child { border-color: var(--sky); }
+.g-sort > :last-child h3 { background: var(--sky); color: var(--ink); }
+.g-sort li { margin: 0 1.1rem !important; padding-block: 0.65rem 0.5rem; line-height: 1.35; }
+.g-sort li + li { border-top: 1px solid var(--rule); }
+.g-sort small { display: block; font-size: var(--small); color: var(--ink-soft); }
+
+/* Forecast: costs taken off, then a range */
+.g-bars { display: grid; gap: 0.6rem; }
+.calc-guide .g-bars li { margin: 0; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; line-height: 1.4; }
+.g-bars b { font-variant-numeric: tabular-nums; }
+.g-bars i { grid-column: 1 / -1; height: 1rem; background: var(--blue); border-radius: 3px; }
+.g-bars .off i { background: var(--sky); }
+.g-bars .left { font-weight: 700; }
+.g-bars .left i { background: var(--ink); }
+.g-range { position: relative; height: 5rem; margin-top: 1rem; }
+.g-range i { position: absolute; inset: 0 0 auto; height: 1rem; border-radius: 99px; background: linear-gradient(90deg, #fff 15.6%, var(--sky) 15.6%); border: 2px solid var(--ink); }
+.g-range p { position: absolute; left: var(--at); top: -0.4rem; padding-top: 2.3rem; line-height: 1.35; transform: translateX(-50%); text-align: center; }
+.g-range p::before { content: ''; position: absolute; top: 0; left: calc(50% - 3px); width: 6px; height: 1.8rem; background: var(--ink); border-radius: 3px; }
+.g-range p:nth-of-type(1) { transform: none; text-align: left; }
+.g-range p:nth-of-type(1)::before { left: 0; }
+.g-range p:nth-of-type(3) { left: auto; right: 0; transform: none; text-align: right; }
+.g-range p:nth-of-type(3)::before { left: auto; right: 0; }
+.g-range b { display: block; font-size: 1.2rem; }
+.g-once p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+.g-once em { font-style: normal; }
+.g-once span, .g-once strong { padding: 0.55rem 1.1rem 0.4rem; border-radius: 99px; line-height: 1.3; }
+.g-once span { background: #fff; border: 2px solid var(--ink); font-weight: 700; }
+.g-once strong { background: var(--ink); color: #fff; border: 2px solid var(--ink); }
+
+/* Time and cash */
+.g-people { display: flex; gap: 0.6rem; height: 5rem; align-items: center; }
+.calc-guide details .g-people svg { flex: 0 1 4.2rem; width: 0; height: auto; aspect-ratio: 1; padding: 0.8rem; border-radius: 50%; background: radial-gradient(#fff 58%, transparent 60%), conic-gradient(var(--blue) 12%, var(--sky-soft) 0); }
+.g-budget { display: grid; gap: 0.4rem; height: 5rem; }
+.g-budget i { display: flex; align-items: center; padding: 0.2rem 0.9rem 0; background: var(--ink); color: #fff; border-radius: 4px; font-style: normal; font-weight: 700; }
+.g-budget i:last-child { width: 70%; background: var(--blue); }
+
+/* Track: reviews along a line, then three questions */
+.g-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 0.75rem 1.5rem; }
+.calc-guide .g-track li { position: relative; margin: 0; padding: 2.2rem 1.25rem 0 0; line-height: 1.4; }
+.g-track li::before { content: ''; position: absolute; top: 0.6rem; left: 0; right: 0; height: 4px; background: var(--sky); }
+.g-track li:last-child::before { right: auto; width: 1rem; }
+.g-track li::after { content: ''; position: absolute; top: 0; left: 0; width: 1.45rem; height: 1.45rem; background: #fff; border: 5px solid var(--blue); border-radius: 50%; }
+.g-track li:first-child::after { background: var(--blue); }
+.g-track b { display: block; font-size: 1.2rem; }
+.g-claim { margin-bottom: 1.5rem; padding: 1.25rem 1.4rem; background: var(--pale); border-radius: 12px; }
+.g-claim ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 2rem; margin-block: 0.9rem; }
+.calc-guide .g-claim li { position: relative; margin: 0; padding-left: 2.2rem; line-height: 1.4; }
+.g-claim li::before { content: '?'; position: absolute; left: 0; top: -0.1rem; width: 1.55rem; height: 1.55rem; padding-top: 0.1rem; background: var(--ink); color: #fff; border-radius: 50%; font-weight: 700; line-height: 1.55rem; text-align: center; }
+.g-claim p { font-weight: 700; }
+
+@media (max-width: 800px) {
+  .g-grid, .g-facts, .g-claim ul, .g-lock { grid-template-columns: minmax(0, 1fr); }
+  .g-lock > p { text-align: left; padding-left: 1.1rem; }
+  .g-track { grid-template-columns: minmax(0, 1fr); }
+  .calc-guide .g-track li { padding: 0 0 1.3rem 2.4rem; }
+  .calc-guide .g-track li:last-child { padding-bottom: 0; }
+  .g-track li::before, .g-track li:last-child::before { top: 0.5rem; bottom: -0.5rem; left: 0.6rem; right: auto; width: 4px; height: auto; }
+  .g-track li:last-child::before { display: none; }
+}
+@media (max-width: 480px) {
+  .g-panel, .g-claim { padding: 1.1rem 1rem; }
+  .g-three { gap: 0.7rem; }
+  .g-weeks { gap: 3px; }
+  .g-weeks b { width: 4.6rem; padding-left: 0.5rem; }
+}

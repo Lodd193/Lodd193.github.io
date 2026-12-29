@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shared-inbox agent | Richard Lodder</title>
+  <meta name="description" content="Prototype for a busy NHS complaints inbox. AI looks for every concern, fixed rules suggest a team for each, and an alert shows if someone may be at risk." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/projects/shared-inbox-agent.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shared-inbox agent | Richard Lodder" />
+  <meta property="og:description" content="Prototype for a busy NHS complaints inbox. AI looks for every concern, fixed rules suggest a team for each, and an alert shows if someone may be at risk." />
+  <meta property="og:url" content="https://richardlodder.com/projects/shared-inbox-agent.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="page p2">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="../projects.html" class="nav__link is-active" aria-current="true">Projects</a>
+        <a href="../explainers/index.html" class="nav__link">Guides</a>
+        <a href="../posts.html" class="nav__link">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="opener p2">
+      <div class="container">
+        <div class="opener__intro">
+          <h1>Shared-inbox agent</h1>
+          <p class="opener__lead">Designed for a busy NHS complaints inbox, where one email can hold several concerns. AI looks for every concern in an email, and fixed rules suggest which team should deal with each one. If someone may be at risk, an alert appears on the staff screen. The hospital trust and every message are made up.</p>
+          <p class="opener__status">In progress: the AI reads emails from a test inbox, and its accuracy hasn't been measured yet</p>
+        </div>
+        <div class="demo">
+          <div class="demo__head">
+            <h2>Four concerns in one message, and the urgent one comes last</h2>
+            <div class="switch switch--case" role="group" aria-label="Example" hidden>
+              <button type="button" aria-pressed="true">Hospital complaint</button>
+              <button type="button" aria-pressed="false">Lettings agency email</button>
+            </div>
+          </div>
+          <div class="case" id="hospital">
+            <div class="switch switch--view" role="group" aria-label="See it as" hidden>
+              <span>See it as</span>
+              <button type="button" aria-pressed="true">Complaints team</button>
+              <button type="button" aria-pressed="false">Ward 4 nurse</button>
+            </div>
+            <div class="case__grid">
+              <article class="paper" aria-label="A made-up message">
+                <p class="paper__meta"><span>Web form, Saturday at 19:42</span><span>Office closed until Monday, 8am</span></p>
+                <div class="paper__text"><p>I came to see my mum today and <mark data-n="1">the car park machine was broken<sup>1</sup></mark> again. Now I have a fine.</p><p>When I got to the ward she was not there. She had been moved to Ward 4 and <mark data-n="2">nobody told us<sup>2</sup></mark>. We spent an hour looking for her, and I want a proper answer about why.</p><p><mark data-n="3">I am writing this for her<sup>3</sup></mark> as she finds forms hard.</p><p>She also says <mark data-n="4">she still has not had her heart tablets<sup>4</sup></mark>.</p></div>
+                <p class="paper__foot" aria-live="polite"></p>
+              </article>
+              <ol class="finds">
+                <li class="find find--urgent" data-n="4">
+                  <b class="find__no">4</b>
+                  <div><strong>Missed medicine</strong><p>To the Ward 4 nurse in charge and the on-call site manager</p>
+                  <p class="find__state" data-done="Accepted by you, so nobody else is alerted."><span>Alert raised at 19:43. If nobody accepts it in 10 minutes, the on-call director is added.</span> <button type="button" hidden>Accept</button></p></div>
+                </li>
+                <li class="find" data-n="1">
+                  <b class="find__no">1</b>
+                  <div><strong>Parking fine</strong><p>To the Patient Advice and Liaison Service</p>
+                  <p class="find__state" data-done="Confirmed by you."><span>Suggested. A person confirms it.</span> <button type="button" hidden>Confirm</button></p></div>
+                </li>
+                <li class="find" data-n="2">
+                  <b class="find__no">2</b>
+                  <div><strong>Not told about a ward move</strong><p>To the complaints manager, as a formal complaint</p>
+                  <p class="find__state" data-done="Confirmed by you."><span>Suggested. A person confirms it.</span> <button type="button" hidden>Confirm</button></p></div>
+                </li>
+                <li class="find" data-n="3">
+                  <b class="find__no">3</b>
+                  <div><strong>Writing for someone else</strong><p>To the complaints administrator, to check consent</p>
+                  <p class="find__state" data-done="Confirmed by you."><span>Suggested. A person confirms it.</span> <button type="button" hidden>Confirm</button></p></div>
+                </li>
+              </ol>
+              <div class="alert" hidden>
+                <p class="alert__title">Please check on this patient now</p>
+                <dl><div><dt>Patient</dt><dd>Jean Carter</dd></div><div><dt>Where</dt><dd>Ward 4, Riverside Hospital</dd></div><div><dt>Reported problem</dt><dd>Missed medicine</dd></div></dl>
+                <p class="alert__state"><span></span> <button type="button">Accept</button></p>
+                <p class="alert__why">The alert says what the patient needs. It does not say who wrote in, or that there is a complaint.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case" id="lettings" hidden>
+            <div class="switch switch--view" role="group" aria-label="See it as" hidden>
+              <span>See it as</span>
+              <button type="button" aria-pressed="true">Lettings office</button>
+              <button type="button" aria-pressed="false">On-call manager</button>
+            </div>
+            <div class="case__grid">
+              <article class="paper" aria-label="A made-up message">
+                <p class="paper__meta"><span>Email, Friday at 18:20</span><span>Office closed until Monday, 9am</span></p>
+                <div class="paper__text"><p>Hi, can you confirm <mark data-n="1">when my rent goes up<sup>1</sup></mark>? I thought it was March.</p><p><mark data-n="2">The hall light has gone<sup>2</sup></mark> again as well, no rush on that.</p><p>I am still waiting to hear about <mark data-n="3">my complaint from October<sup>3</sup></mark>. Nobody has rung me back.</p><p>Oh, and <mark data-n="4">water is coming through the ceiling near the sockets<sup>4</sup></mark>.</p></div>
+                <p class="paper__foot" aria-live="polite"></p>
+              </article>
+              <ol class="finds">
+                <li class="find find--urgent" data-n="4">
+                  <b class="find__no">4</b>
+                  <div><strong>Water near electrics</strong><p>To the on-call property manager</p>
+                  <p class="find__state" data-done="Accepted by you, so nobody else is alerted."><span>Alert raised at 18:21. If nobody accepts it in 10 minutes, another manager is added.</span> <button type="button" hidden>Accept</button></p></div>
+                </li>
+                <li class="find" data-n="1">
+                  <b class="find__no">1</b>
+                  <div><strong>Rent question</strong><p>To accounts</p>
+                  <p class="find__state" data-done="Confirmed by you."><span>Suggested. A person confirms it.</span> <button type="button" hidden>Confirm</button></p></div>
+                </li>
+                <li class="find" data-n="2">
+                  <b class="find__no">2</b>
+                  <div><strong>Routine repair</strong><p>To the maintenance team</p>
+                  <p class="find__state" data-done="Confirmed by you."><span>Suggested. A person confirms it.</span> <button type="button" hidden>Confirm</button></p></div>
+                </li>
+                <li class="find" data-n="3">
+                  <b class="find__no">3</b>
+                  <div><strong>Complaint with no reply</strong><p>To the branch manager</p>
+                  <p class="find__state" data-done="Confirmed by you."><span>Suggested. A person confirms it.</span> <button type="button" hidden>Confirm</button></p></div>
+                </li>
+              </ol>
+              <div class="alert" hidden>
+                <p class="alert__title">Please ring this tenant now</p>
+                <dl><div><dt>Tenant</dt><dd>Sam Ellis</dd></div><div><dt>Where</dt><dd>Flat 3, 18 Mill Lane</dd></div><div><dt>Reported problem</dt><dd>Water leaking near sockets</dd></div></dl>
+                <p class="alert__state"><span></span> <button type="button">Accept</button></p>
+                <p class="alert__why">The alert only covers the emergency. The office deals with the rent question and the complaint.</p>
+              </div>
+            </div>
+          </div>
+          <p class="note">I made these messages up and sorted them by hand to show the aim. The app itself has read three other made-up hospital emails so far.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="project p2">
+      <div class="container">
+        <div class="project__body">
+          <ol class="stops">
+            <li class="code"><b>Fixed rules</b>A new email is collected from the inbox</li>
+            <li class="ai"><b>AI</b>It looks for every concern, and gives each a type and a ward from fixed lists</li>
+            <li class="code"><b>Fixed rules</b>The type of concern decides the suggested team, and which job roles to alert if it's urgent</li>
+            <li class="code"><b>Fixed rules</b>If someone is at risk, an alert shows on the staff screen at once</li>
+            <li class="person"><b>Person</b>Staff see the suggested teams and accept alerts. Confirming a team is planned</li>
+          </ol>
+          <div>
+            <h2>The problem</h2>
+            <p>If a patient safety concern arrives behind 60 routine messages, it waits until someone has time to find it. A team that closes at 4pm on Friday and opens at 8am on Monday leaves 64 hours when nobody is reading.</p>
+            <h2>What works now</h2>
+            <p>The app collects emails from a test inbox and the AI looks for each concern and gives it one of eight types. It can only pick a ward from a fixed list, or say that the patient isn't on a ward or that it isn't sure.</p>
+            <p>Fixed rules turn each type into a suggested team, which staff see on screen. Nothing is passed to that team yet. If a concern is urgent, the rules also work out which job roles to alert, and show the alert on the staff screen. The AI can't choose a person or contact anyone itself, and the app doesn't email, text or call anyone.</p>
+            <p>The alert gives the patient's name, where they are and the type of risk. It leaves out the complaint itself. If nobody accepts it within 10 minutes, the on-call director is added to the alert. If there is still no answer, the staff screen asks staff to call the people on the list.</p>
+            <p>A web form works as a second way in. I've also built staff sign-in with Microsoft, and an emergency stop for the AI. If someone stops it, an alert tells staff to read every new email themselves.</p>
+            <p>It all runs on my own computer and isn't online yet. The automatic tests passed on 28 December 2026. They use a made-up AI, so they don't show how accurate the agent is.</p>
+            <h2>What went wrong</h2>
+            <p>One of the three test emails, about a patient who may not be safe, landed in the Junk folder. The app only read the inbox, so nobody was told. It now reads both.</p>
+            <h2>What comes next</h2>
+            <p>Moving it to Azure and trying the sign-in there, and a way for staff to confirm or change each suggested team. Then I'll measure its accuracy on 50 made-up emails, some of them malicious, and publish the results, including what fails.</p>
+          </div>
+          <div>
+            <figure>
+              <img src="../images/shared-inbox-agent/web-form.png" width="1280" height="900" alt="The web form asks if anyone is at risk of harm right now. Yes and Missed medicine are selected, and a red notice says to call 999 or tell a member of staff now.">
+              <figcaption>An early version of the web form, which asks about risk before anything else.</figcaption>
+            </figure>
+            <figure>
+              <img src="../images/shared-inbox-agent/alert-result.png" width="1280" height="1010" loading="lazy" alt="The page after sending. It says the Ward 4 nurse in charge and the on-call site manager are alerted, then the on-call director if nobody accepts.">
+              <figcaption>The result. The hospital, the ward and the patient are all made up.</figcaption>
+            </figure>
+            <h2>What it could save</h2>
+            <p>Nothing has been measured yet. <a href="../calculator.html">Try the benefits calculator</a> with your own figures.</p>
+            <h2>What it must never do</h2>
+            <ul>
+              <li>Close a concern, or decide that something is not serious</li>
+              <li>Hold back an urgent alert while it waits for consent</li>
+              <li>Reply to a patient or their family</li>
+              <li>Act on instructions hidden inside a message</li>
+            </ul>
+            <h2>Built with</h2>
+            <p>FastAPI, Pydantic, SQLAlchemy, SQLite, the OpenAI API, Docker, GitHub Actions and pytest. Terraform and Azure come later. I'll compare AI models by testing them.</p>
+            <p>The code is private for now.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="pale band">
+      <div class="container">
+        <h2>How I'd roll it out</h2>
+        <ol class="steps">
+          <li>
+            <h3>Map</h3>
+            <p>Follow messages from arrival to reply, and find where the urgent ones wait.</p>
+          </li>
+          <li>
+            <h3>Take a baseline</h3>
+            <p>Record how long an urgent concern waits today, and how much time goes on sorting.</p>
+          </li>
+          <li>
+            <h3>Pilot</h3>
+            <p>Run it alongside the current process with one team, who check every route it suggests.</p>
+          </li>
+          <li>
+            <h3>Train</h3>
+            <p>Show staff what it does, what it can't do and how to overrule it.</p>
+          </li>
+          <li>
+            <h3>Measure</h3>
+            <p>Compare the pilot with the baseline, including anything it missed. If it isn't better, fix it or stop.</p>
+          </li>
+          <li>
+            <h3>Hand over</h3>
+            <p>Name an owner, write down how it works and agree what happens when it fails.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <a class="next p2" href="councillens.html">
+      <span class="container">
+        <span class="next__label">Next project</span>
+        <strong>CouncilLens</strong>
+        <span>Ask what a council decided and get a short answer, with the meeting, date and minute it came from.</span>
+      </span>
+    </a>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="../visits.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+/* Styles for the "AI in plain English" pages. Colours come from ../styles.css
+
+   Lettering has one rule, inside the pictures as well as outside them:
+   headings are Newsreader; everything else is Overpass, in one of three sizes.
+     --large 1.25rem   introductions
+     1rem              ordinary text
+     --small 0.9375rem labels, pictures and notes
+   The pictures are built from HTML, so their words stay the same size on every screen. */
+
+.explainer-head { padding-block: clamp(1rem, 2.5vw, 2rem) clamp(2rem, 4vw, 3rem); }
+.explainer-head p { margin-top: 0.8rem; max-width: 44rem; }
+.explainer-head .jumps { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.25rem; }
+.jumps a { padding-block: 0.6rem; font-weight: 700; }
+.icons { position: absolute; }
+.lead, .example, .handover, .explainer-head p { font-size: var(--large); line-height: 1.45; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Moving parts. explainers.js adds "on" when it is each part's turn; these rules say what "not yet" looks like */
+.pop, .slide, .travel, .drop, .grow { transition: opacity 0.6s ease, translate 1s cubic-bezier(0.3, 0, 0.1, 1), scale 0.8s ease, background-color 0.5s ease; }
+.colour, .far { transition: background-color 0.6s ease, opacity 0.6s ease, translate 1s cubic-bezier(0.3, 0, 0.1, 1); }
+.pop:not(.on) { opacity: 0; scale: 0.9; }
+.grow:not(.on) { opacity: 0; scale: 0.1; }
+.drop:not(.on) { opacity: 0; translate: 0 -6rem; }
+.slide:not(.on) { opacity: 0; translate: -70% 0; }
+.travel:not(.on) { opacity: 0; translate: var(--from-x, 0) var(--from-y, 0); }
+
+/* A colour for each subject, the same in every picture. Light blue only ever means the question */
+.street { background: #d6edc8; }
+.school { background: #f3b4b4; }
+.money { background: #dcd3f1; }
+
+/* The problem */
+.problem { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem clamp(1.4rem, 4vw, 3rem); margin-top: 1.5rem; }
+.example { margin-top: 2rem; max-width: 46rem; }
+.lead { margin-top: 1rem; }
+.versus, .fit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.4rem clamp(1.4rem, 4vw, 3rem); }
+.versus { margin-top: 1.5rem; }
+.chat { display: flex; flex-direction: column; padding: clamp(1.25rem, 3vw, 2rem); background: var(--pale); border-radius: 12px; }
+.chat h3, .stage > h3, .parts h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.015em; }
+.chat__ask { align-self: flex-end; margin-top: 1.25rem; padding: 0.7rem 1rem 0.55rem; background: var(--sky); border-radius: 14px 14px 4px 14px; }
+.chat__reply { margin-top: 1rem; }
+.chat__source { display: flex; align-items: center; gap: 0.6rem; margin-top: auto; padding-top: 1.25rem; font-size: var(--small); font-weight: 700; }
+.chat__source svg { flex: none; width: 1.6rem; height: 1.6rem; }
+.chat__source--none { color: var(--ink-soft); font-weight: 400; }
+
+/* The two stages and four steps */
+.stage { margin-top: 2.25rem; padding: clamp(1rem, 3.5vw, 2.75rem); background: #fff; border-radius: 12px; }
+.stage > h3 { margin-bottom: 1.75rem; }
+.step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.5rem clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
+.step h4 { display: flex; align-items: center; gap: 0.8rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 3.6vw, 2.5rem); letter-spacing: -0.015em; line-height: 1.1; }
+.step__number { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; padding-top: 0.2rem; border-radius: 50%; background: var(--blue); color: #fff; font: 700 1.25rem/1 'Overpass', sans-serif; }
+.step__words p { margin-top: 0.9rem; }
+.step .step__term { font-size: var(--small); color: var(--ink-soft); }
+.handover { position: relative; max-width: 42rem; margin: 2rem auto; padding-top: 3.4rem; text-align: center; text-wrap: balance; }
+.handover::before { content: ''; position: absolute; top: 0; left: 50%; width: 3px; height: 2.4rem; margin-left: -1.5px; background: var(--blue); }
+.handover::after { content: ''; position: absolute; top: 1.55rem; left: 50%; width: 0.8rem; height: 0.8rem; border: solid var(--blue); border-width: 0 3px 3px 0; transform: translateX(-50%) rotate(45deg); }
+.stage + .handover + .stage { margin-top: 0; }
+
+/* Pieces shared by the pictures */
+.picture, .film { font-size: var(--small); line-height: 1.4; color: var(--ink); overflow: hidden; border-radius: 12px; }
+.picture p, .film p { max-width: none; }
+.page { background: #fff; box-shadow: 6px 6px 0 #c5d3e6, 12px 12px 0 #a9bedb; }
+.question { background: var(--sky); font-weight: 700; border-radius: 14px 14px 14px 4px; padding: 0.65rem 0.9rem 0.5rem; }
+.model { text-align: center; }
+.model svg { display: block; width: 5.5rem; height: 5.5rem; margin: 0 auto 0.4rem; }
+.model b { white-space: nowrap; }
+.reply { padding: 1rem; background: #fff; border-radius: 4px; }
+.source { width: fit-content; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 2px solid var(--ink); font-weight: 700; }
+/* The circle round the nearest passages */
+.ring { border: 3px solid currentColor; border-radius: 50%; }
+.pin { width: 1.6rem; height: 1.6rem; border: 4px solid var(--ink); border-radius: 50%; background: var(--sky); }
+
+/* The Play or Replay button under each picture, added by explainers.js */
+.replay { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; margin: 0.4rem 0 0 auto; padding: 0.3rem 0.6rem 0.15rem; border: 0; background: none; color: var(--blue); font: 700 var(--small)/1.4 'Overpass', sans-serif; cursor: pointer; }
+.replay::before { content: ''; margin-top: -0.15rem; border: solid transparent; border-width: 0.4rem 0 0.4rem 0.65rem; border-left-color: currentColor; }
+.replay:hover { text-decoration: underline; }
+
+/* What the colours mean, along the bottom of a picture */
+.key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding: 0.9rem clamp(1.1rem, 3vw, 2rem) 0.75rem; background: #fff; }
+/* The title gets its own line where the key is too long for one */
+.picture--split .key b { flex-basis: 100%; }
+.key ul { display: contents; list-style: none; }
+.key li { display: flex; align-items: center; gap: 0.5rem; background: none; }
+.key li::before { content: ''; flex: none; width: 1.1rem; height: 1.1rem; margin-top: -0.2rem; border-radius: 4px; background: var(--swatch); }
+.key .street { --swatch: #d6edc8; }
+.key .school { --swatch: #f3b4b4; }
+.key .money { --swatch: #dcd3f1; }
+.key .asked { --swatch: var(--sky); }
+.key .nearest::before { background: none; border: 3px solid var(--ink); border-radius: 50%; }
+
+/* One arrow, used in every picture: across, or down */
+.turns::after, :is(.picture--answer .model, .picture--answer .reply)::before, .link::after {
+  --head: 0.65rem;
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1.1rem;
+  background: currentColor;
+  clip-path: polygon(0 40%, calc(100% - var(--head)) 40%, calc(100% - var(--head)) 0, 100% 50%, calc(100% - var(--head)) 100%, calc(100% - var(--head)) 60%, 0 60%);
+}
+
+/* 1. Split: a full page of running text, then separate cards */
+.picture--split { background: var(--blue); }
+.picture--split .picture__in { display: grid; grid-template-columns: minmax(0, 10fr) auto minmax(0, 12fr); gap: 1.4rem; align-items: center; padding: clamp(1.1rem, 3vw, 2rem); }
+.picture--split .page { padding: 1.3rem 1.1rem 1.6rem; }
+.picture--split .page p { margin-top: 0.6rem; line-height: 1.75; text-wrap: wrap; }
+.colour { -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0.15em 0; }
+.colour:not(.on) { background: transparent; }
+.turns { color: #fff; text-align: center; font-weight: 700; }
+.turns::after { margin: 0.3rem auto 0; }
+.cards { display: grid; gap: 0.8rem; }
+.card { padding: 0.65rem 0.8rem 0.5rem; border-radius: 6px; }
+.card b { display: block; }
+
+/* 2 and 3. The map. Both pictures use the same places */
+.picture--sort { background: #edf3f9; }
+.picture--search { background: var(--ink); }
+:is(.picture--sort, .picture--search) .picture__in { position: relative; height: 25rem; container-type: size; }
+.map-title { position: absolute; left: 3%; top: 6%; }
+.area { position: absolute; border-radius: 2rem; text-align: center; }
+.area b { display: block; margin-top: 1rem; }
+.picture--sort .area { background: #fff; box-shadow: inset 0 0 0 2px #b9cbe0; }
+/* Each area's outline is the colour of the passages that belong there */
+.picture--sort .area--street { box-shadow: inset 0 0 0 4px #d6edc8; }
+.picture--sort .area--school { box-shadow: inset 0 0 0 4px #f3b4b4; }
+.picture--sort .area--money { box-shadow: inset 0 0 0 4px #dcd3f1; }
+.picture--search .area { background: #24416b; color: #fff; }
+.area--street { left: 3%; top: 20%; width: 54%; height: 77%; }
+.area--school { left: 60%; top: 20%; width: 37%; height: 36%; }
+.area--money { left: 60%; top: 60%; width: 37%; height: 36%; }
+.chip { padding: 0.55rem 0.7rem 0.4rem; border-radius: 6px; font-weight: 700; text-align: center; }
+:is(.picture--sort, .picture--search) .chip { position: absolute; left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); transform: translate(-50%, -50%); }
+.chip--weeds { --l: 30; --t: 48; }
+.chip--litter { --l: 19; --t: 75; }
+.chip--parks { --l: 41; --t: 75; }
+.chip--schools { --l: 78.5; --t: 41; }
+.chip--grants { --l: 78.5; --t: 81; }
+.picture--sort .travel { --from-x: calc((14 + 18 * var(--n) - var(--l)) * 1cqw); --from-y: calc((9 - var(--t)) * 1cqh); }
+.picture--sort .travel:not(.on) { opacity: 1; }
+.far.on { opacity: 0.7; }
+.picture--search .question { position: absolute; left: 3%; top: 3%; max-width: 94%; }
+.picture--search .pin { position: absolute; left: calc(30% - 0.8rem); top: calc(63% - 0.8rem); }
+.reach { color: #fff; background: rgb(255 255 255 / 12%); position: absolute; left: 5%; top: 34%; width: 50%; height: 58%; }
+
+/* 4. Answer */
+.picture--answer { background: #dcebf8; }
+.picture--answer .picture__in { display: grid; grid-template-columns: minmax(0, 9fr) auto minmax(0, 11fr); gap: 3.2rem; align-items: center; padding: clamp(1.1rem, 3vw, 2rem); min-height: 22rem; }
+.inputs { display: grid; gap: 0.6rem; }
+.picture--answer .model, .picture--answer .reply { position: relative; }
+:is(.picture--answer .model, .picture--answer .reply)::before { position: absolute; right: calc(100% + 0.6rem); top: calc(50% - 0.55rem); }
+.picture--answer .model::before { top: 2.2rem; }
+.picture--answer .reply::before { top: calc(50% - 1.4rem); }
+
+/* The whole process. Everything has a fixed place; the moving parts travel in from the item before */
+.whole__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.whole__head button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.whole__head button[hidden] { display: none; }
+.film { margin-top: 1.75rem; background: #edf3f9; }
+.film__in { position: relative; height: 31rem; container-type: size; }
+.film__in > * { position: absolute; }
+.when { left: 2.5%; font-weight: 700; color: var(--blue); }
+.when--one { top: 4%; }
+.when--two { top: 65%; }
+.film__doc { left: 2.5%; top: 11.5%; width: 11.5%; height: 36%; padding: 0.7rem; }
+.film__doc b { display: block; margin-bottom: 0.6rem; line-height: 1.2; }
+.film__doc i { display: block; height: 5px; margin-top: 0.5rem; background: #c5d3e6; }
+:is(.film__card, .film__spot, .film__pick) { padding: 0.45rem 0; border-radius: 6px; font-weight: 700; text-align: center; line-height: 1.2; }
+.film__card { left: 21.5%; top: calc(4% + var(--n) * 11%); width: 9%; }
+.film__card.travel { --from-x: -16cqw; --from-y: calc((2 - var(--n)) * 5cqh); }
+.film__map { left: 38%; top: 4%; width: 26%; height: 92%; padding-top: 0.9rem; text-align: center; background: #fff; border-radius: 12px; box-shadow: inset 0 0 0 2px #b9cbe0; }
+.film__spot { left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: 8.5%; }
+.spot--schools { --l: 53.5; --t: 17; }
+.spot--grants { --l: 40; --t: 24; }
+.spot--weeds { --l: 46.8; --t: 47; }
+.spot--litter { --l: 41.5; --t: 73; }
+.spot--parks { --l: 52; --t: 73; }
+.film__spot.travel { --from-x: calc((21.5 - var(--l)) * 1cqw); --from-y: calc((4 + var(--n) * 11 - var(--t)) * 1cqh); }
+.film__ask { left: 2.5%; top: 72%; width: 24%; }
+.film__ring { left: 38.6%; top: 40%; width: 24.8%; height: 50%; }
+.film__pin { left: calc(51% - 0.8rem); top: calc(65% - 0.8rem); }
+.film__pin.travel { --from-x: -27cqw; --from-y: 12cqh; }
+.film__pick { left: 70.5%; top: calc(14% + var(--n) * 11%); width: 9%; }
+.film__pick.travel { --from-x: -20cqw; --from-y: 34cqh; }
+.film__model { left: 85.5%; top: 20%; width: 12%; }
+.model svg { max-width: 100%; }
+.film__reply { left: 70.5%; top: 63%; width: 27%; }
+.film__reply.travel { --from-y: -20cqh; }
+/* The words between two items, over an arrow */
+.link { --at: 29%; top: var(--at); transform: translateY(calc(-100% + 0.55rem)); text-align: center; line-height: 1.2; color: var(--ink); }
+.link::after { margin: 0.3rem auto 0; }
+.link--cut { left: 15.5%; width: 5.5%; }
+.link--place { left: 31%; width: 6.5%; }
+.link--match { left: 28%; width: 8.5%; --at: 77.5%; }
+.link--near { left: 64.5%; width: 5.5%; --at: 28.5%; }
+.link--read { left: 80%; width: 5.5%; --at: 28.5%; }
+.link--write { left: 85.5%; width: 12%; --at: 58%; }
+.link--write::after { width: 1.1rem; height: 1.6rem; clip-path: polygon(40% 0, 60% 0, 60% calc(100% - var(--head)), 100% calc(100% - var(--head)), 50% 100%, 0 calc(100% - var(--head)), 40% calc(100% - var(--head))); }
+
+/* What happens in each part, with more for those who want it */
+.parts { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; align-items: start; margin-top: 1.25rem; }
+.parts--five { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.parts > li { padding: 1.25rem; border-radius: 12px; background: #1d3a63; transition: background-color 0.4s; }
+.parts > li.is-now { background: var(--ink); box-shadow: 0 0 0 3px var(--sky); }
+.parts h3 { display: flex; align-items: center; gap: 0.7rem; }
+.parts .step__number { background: #fff; color: var(--ink); }
+.parts p { margin-top: 0.7rem; }
+.parts summary { width: fit-content; min-height: 44px; margin-top: 0.9rem; padding: 0.55rem 0.9rem 0.4rem; border: 2px solid #fff; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.parts summary:hover { background: #fff; color: var(--ink); }
+
+/* When to use it */
+.fit ul { list-style: none; display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.fit li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.fit svg { width: 2.5rem; height: 2.5rem; }
+.fit b { display: block; }
+
+/* Extra detail, closed until someone wants it */
+.deeper .lead { margin-bottom: 1.5rem; }
+.deeper details { border-top: 1px solid var(--rule); }
+.deeper details:last-child { border-bottom: 1px solid var(--rule); }
+.deeper summary { padding-block: 1.1rem 0.95rem; font-size: var(--large); font-weight: 700; cursor: pointer; }
+.deeper summary:hover { text-decoration: underline; }
+.deeper__body { padding-bottom: 2rem; }
+:is(.deeper__body, .used) p + p { margin-top: 0.8rem; }
+.tips { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.4rem 3rem; }
+.tips b { display: block; }
+:is(.deeper__body, .used) :is(p + .tips, .tips + p) { margin-top: 1.4rem; }
+.bars { max-width: 46rem; margin-block: 1.5rem 2rem; padding: clamp(1.1rem, 3vw, 1.75rem); background: var(--pale); border-radius: 12px; }
+.bars figcaption { margin: 0 0 1rem; color: var(--ink); max-width: none; }
+.bars figcaption b { display: block; }
+.bars dl div + div { margin-top: 0.7rem; }
+.bars dd { position: relative; isolation: isolate; margin-top: 0.15rem; padding: 0.35rem 0.6rem 0.2rem; font-weight: 700; color: #fff; }
+.bars dd::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--w); background: var(--blue); border-radius: 3px; }
+.bars > p { margin-top: 1rem; font-size: var(--small); }
+
+@media (max-width: 960px) {
+  .step { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* On narrower screens the whole process runs down the page instead of across */
+@media (max-width: 900px) {
+  .film__in { height: 67rem; max-width: 30rem; margin-inline: auto; }
+  .film .key b { flex-basis: 100%; }
+  .when { left: 4%; }
+  .when--one { top: 1.5%; }
+  .when--two { top: 31.5%; }
+  .film__doc { left: 4%; top: 5.5%; width: 33%; height: 20%; }
+  .film__card { left: 63%; top: calc(4.5% + var(--n) * 4.4%); width: 33%; }
+  .film__card.travel { --from-x: -55cqw; --from-y: 0px; }
+  .film__ask { left: 4%; top: 34.5%; width: 60%; }
+  .film__map { left: 4%; top: 45%; width: 92%; height: 24%; }
+  .film__spot { width: 24%; }
+  .spot--grants { --l: 8; --t: 48.5; }
+  .spot--schools { --l: 68; --t: 48.5; }
+  .spot--weeds { --l: 38; --t: 53.5; }
+  .spot--litter { --l: 22; --t: 62.7; }
+  .spot--parks { --l: 54; --t: 62.7; }
+  .film__spot.travel { --from-x: calc((67 - var(--l)) * 1cqw); --from-y: calc((4.5 + var(--n) * 4.4 - var(--t)) * 1cqh); }
+  .film__ring { left: 8%; top: 51.2%; width: 84%; height: 17.2%; }
+  .film__pin { left: calc(50% - 0.8rem); top: calc(60% - 0.8rem); }
+  .film__pin.travel { --from-x: -20cqw; --from-y: -22cqh; }
+  .film__pick { left: 4%; top: calc(73.5% + var(--n) * 4.2%); width: 33%; }
+  .film__pick.travel { --from-x: 28cqw; --from-y: -14cqh; }
+  .film__model { left: 64%; top: 72.5%; width: 32%; }
+  .film__reply { left: 4%; top: 87%; width: 92%; padding: 0.7rem 0.9rem; }
+  .film__reply .source { margin-top: 0.4rem; }
+  .film__reply.travel { --from-y: -6cqh; }
+  .link--cut { left: 40%; width: 20%; --at: 15.5%; }
+  .link--place { left: 68%; top: 27%; width: 28%; transform: none; }
+  .link--match { left: 4%; top: 41%; width: 50%; }
+  .link--near { left: 4%; top: 69.7%; width: 50%; }
+  .link--read { left: 40%; width: 22%; --at: 79%; }
+  .link--write { left: 64%; top: 83.3%; width: 32%; }
+  .link:is(.link--place, .link--match, .link--near)::after { width: 1.1rem; height: 1.6rem; clip-path: polygon(40% 0, 60% 0, 60% calc(100% - var(--head)), 100% calc(100% - var(--head)), 50% 100%, 0 calc(100% - var(--head)), 40% calc(100% - var(--head))); }
+  .link.link--place::after { height: 9.5rem; }
+  .link:is(.link--match, .link--near, .link--write) { display: flex; align-items: center; justify-content: center; gap: 0.5rem; transform: none; }
+  .link:is(.link--match, .link--near, .link--write)::after { margin: 0; }
+}
+@media (max-width: 560px) {
+  .picture--split .picture__in, .picture--answer .picture__in { grid-template-columns: minmax(0, 1fr); }
+  .slide:not(.on) { translate: 0 -40%; }
+  .picture--answer .picture__in { gap: 2.6rem; }
+  .inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inputs .question { grid-column: 1 / -1; }
+  .turns::after, :is(.picture--answer .model, .picture--answer .reply)::before { width: 1.1rem; height: 1.6rem; clip-path: polygon(40% 0, 60% 0, 60% calc(100% - var(--head)), 100% calc(100% - var(--head)), 50% 100%, 0 calc(100% - var(--head)), 40% calc(100% - var(--head))); }
+  :is(.picture--answer .model, .picture--answer .reply)::before, .picture--answer .model::before, .picture--answer .reply::before { right: auto; left: calc(50% - 0.55rem); top: -2.1rem; }
+  :is(.picture--sort, .picture--search) .picture__in { height: 22rem; }
+  .picture--search .picture__in { height: 25rem; }
+  .chip { padding-inline: 0.5rem; }
+  .area b { margin-top: 1rem; line-height: 1.15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* "is-chosen" is added when someone presses Play, so they do get the movement */
+  .picture:not(.is-chosen) *, .film:not(.is-chosen) * { transition: none !important; }
+}
+
+/* On a phone the steps have just been shown in full, so these cards keep only the name and "More info" */
+@media (max-width: 680px) {
+  .parts, .parts--five { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }   /* one card per row */
+  /* The button drops below the name if there isn't room beside it, so the two can't overlap */
+  .parts > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem; }
+  .parts > li > p { display: none; }
+  .parts h3 { flex: 1 0 auto; max-width: 100%; font-size: 1.4rem; }
+  .parts summary { margin-top: 0; }
+  .parts details[open] { flex: 1 0 100%; margin-top: 0.3rem; }
+}
+
+/* How I've used it: the project on the left, and one row for each point on the right */
+.in-use { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2rem clamp(1.4rem, 4vw, 3rem); align-items: start; }
+.in-use__about p { margin-top: 1.1rem; }
+.in-use__parts { list-style: none; padding-inline: clamp(1.25rem, 3vw, 2rem); background: #fff; border-radius: 12px; }
+.in-use__parts li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0.6rem 1.25rem; padding-block: 1.4rem 1.25rem; }
+.in-use__parts li + li { border-top: 1px solid var(--rule); }
+.in-use__parts h3 { display: flex; align-items: center; align-self: start; gap: 0.7rem; font-family: var(--serif); font-weight: 600; font-size: 1.8rem; line-height: 1.1; letter-spacing: -0.01em; }
+.in-use__parts .step__number { width: 2.2rem; height: 2.2rem; font-size: 1.1rem; }
+.in-use__parts p { padding-top: 0.3rem; }
+@media (max-width: 1080px) {
+  .in-use { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .in-use__parts li { grid-template-columns: minmax(0, 1fr); }
+}

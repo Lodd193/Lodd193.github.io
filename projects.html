@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects | Richard Lodder</title>
+  <meta name="description" content="AI projects by Richard Lodder, including agents and retrieval-augmented generation (RAG), with why each was built and how far it has got." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/projects.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Projects | Richard Lodder" />
+  <meta property="og:description" content="AI projects by Richard Lodder, including agents and retrieval-augmented generation (RAG), with why each was built and how far it has got." />
+  <meta property="og:url" content="https://richardlodder.com/projects.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
+</head>
+<body class="sky-top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="projects.html" class="nav__link is-active" aria-current="page">Projects</a>
+        <a href="explainers/index.html" class="nav__link">Guides</a>
+        <a href="posts.html" class="nav__link">Writing</a>
+        <a href="about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="sky">
+      <div class="container page-head">
+        <h1>Projects</h1>
+        <p>Each one started with something that wasn't working well enough. Here's what I'm building and what works so far.</p>
+        <p><a class="go" href="calculator.html">Try the benefits calculator</a></p>
+      </div>
+    </section>
+
+    <section class="band pale" id="shared-inbox-agent">
+      <div class="container feature">
+          <div>
+            <div class="named"><h2>Shared-inbox agent</h2><p class="check__state">In progress</p></div>
+            <p>Built around a common problem in a busy NHS complaints inbox: a parking complaint and a missed dose of medicine can arrive in the same email.</p>
+            <p>AI reads each email and looks for every concern. Fixed rules then suggest which team should deal with each one. If someone may be at risk, an alert appears on the staff screen. The hospital trust and every message are made up.</p>
+            <p><strong>Where it's up to:</strong> staff can see the concerns and suggested teams, and accept an alert. They can't confirm or change a team yet. It has only been tried on a few test emails, so I haven't measured how accurate it is.</p>
+            <p><a class="go" href="projects/shared-inbox-agent.html">See how the shared-inbox agent works</a></p>
+          </div>
+          <figure>
+            <img src="images/shared-inbox-agent/web-form.png" width="1280" height="900" alt="The web form asks if anyone is at risk of harm right now. Yes and Missed medicine are selected, and a red notice says to call 999 or tell a member of staff now.">
+            <figcaption>An early version of the web form, which asks about risk before anything else.</figcaption>
+          </figure>
+      </div>
+    </section>
+    <section class="band" id="councillens">
+      <div class="container feature">
+          <div>
+            <div class="named"><h2>CouncilLens</h2><p class="check__state">In progress</p></div>
+            <p>Councils record their decisions in long sets of minutes. Ask CouncilLens a question and it finds the right passages, then writes a short answer that names the meeting. It uses retrieval-augmented generation (RAG), and the approach could be used for a range of councils.</p>
+            <p><strong>Where it's up to:</strong> it answers questions from one council's minutes, but it still gets meeting dates wrong. The new collector now saves the right dates, and the app will show them once its search is rebuilt.</p>
+            <p class="facts">Python, Streamlit, Claude, Voyage AI embeddings and ChromaDB.</p>
+            <p><a class="go" href="projects/councillens.html">About CouncilLens</a></p>
+          </div>
+          <figure class="council-answer">
+            <p class="council-answer__ask">How much Towns Fund money did Cabinet approve?</p>
+            <p class="council-answer__sum">£63.6m</p>
+            <figcaption>for 2022 to 2026<br><span>Sandwell Council Cabinet, 22 June 2022</span>, minute 125</figcaption>
+          </figure>
+      </div>
+    </section>
+    <section class="band sky" id="complaintapp">
+      <div class="container feature">
+          <div>
+            <div class="named"><h2>ComplaintApp</h2><p class="check__state">Proof of concept</p></div>
+            <p>Handling a complaint takes many steps, and a lot of them still rely on spreadsheets, shared inboxes and chasing. ComplaintApp shows how AI and automation can improve several of them:</p>
+            <ul class="does">
+              <li>AI reads each concern to help pick the right route</li>
+              <li>AI suggests how to code the complaint, and staff confirm it</li>
+              <li>Late work is escalated from the case owner to their manager</li>
+              <li>Charts show when replies start to slip</li>
+            </ul>
+            <p><strong>Where it's up to:</strong> a proof of concept, with some of these steps not finished yet.</p>
+            <p class="facts">Python, TypeScript and language models. The code is private.</p>
+            <p><a class="go" href="projects/complaintapp.html">About ComplaintApp</a></p>
+          </div>
+          <figure class="control-chart">
+            <svg viewBox="0 0 480 242" role="img" aria-label="Control chart of days to reply. The last week rises above the upper limit.">
+              <rect x="20" y="66" width="440" height="140" fill="#fff" opacity="0.55" />
+              <path class="limits" d="M20 66H460M20 206H460" />
+              <path class="average" d="M20 136H460" />
+              <path class="line" d="M40 150 L80 128 L120 160 L160 138 L200 152 L240 120 L280 146 L320 130 L360 112 L400 84 L440 40" />
+              <circle cx="40" cy="150" r="5" /><circle cx="80" cy="128" r="5" /><circle cx="120" cy="160" r="5" /><circle cx="160" cy="138" r="5" /><circle cx="200" cy="152" r="5" /><circle cx="240" cy="120" r="5" /><circle cx="280" cy="146" r="5" /><circle cx="320" cy="130" r="5" /><circle cx="360" cy="112" r="5" /><circle cx="400" cy="84" r="5" />
+              <circle class="signal" cx="440" cy="40" r="9" />
+              <text class="signal" x="418" y="34" text-anchor="end">Replies are slipping</text>
+              <text x="24" y="59">Upper limit</text>
+              <text x="24" y="232">Days to reply, week by week</text>
+            </svg>
+            <figcaption>Made-up figures. A delay shows as a signal, not a hunch.</figcaption>
+          </figure>
+      </div>
+    </section>
+    <section class="band ink" id="gym-bestie">
+      <div class="container feature">
+          <div>
+            <div class="named"><h2>Gym Bestie</h2><p class="check__state">In use</p></div>
+            <p>The workout apps I tried were too complicated, missed things I wanted or charged for the basics. Mine works in a hotel gym with no signal. I built it mainly using Claude.</p>
+            <p><strong>Where it's up to:</strong> finished enough that I use it myself.</p>
+            <p class="facts">Next.js, React, TypeScript, Tailwind CSS and Supabase.</p>
+            <p><a class="go" href="https://github.com/Lodd193/workout-tracker">See the Gym Bestie code</a></p>
+          </div>
+          <img class="phone" src="images/gym-bestie-progress.jpg" width="780" height="847" loading="lazy" alt="Gym Bestie on a phone, showing a line chart of bench press volume over the last 60 days">
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section__head"><h2>Planned next</h2></div>
+      <article class="other" id="tender-scout">
+        <h3>Tender scout</h3>
+        <div>
+          <p>A learning project using the government's free contract notices. Each weekday it will compare new ones with a made-up company, filter out poor matches and explain why the others could fit.</p>
+        </div>
+      </article>
+      <article class="other" id="back-office-agent">
+        <h3>Back-office agent</h3>
+        <div>
+          <p>A learning project in letting AI carry out several steps safely, using made-up records. When a quote is accepted, it will update the record, book the job and draft an invoice for a person to approve.</p>
+        </div>
+      </article>
+      <article class="other" id="codebase-agent">
+        <h3>Codebase Intelligence Agent</h3>
+        <div>
+          <p>Will answer questions about how a codebase fits together, with file and line references, and check pull requests against its existing patterns. The plan and the command line are in place, but the features aren't built yet.</p>
+          <p><a class="go" href="https://github.com/Lodd193/codebase-intelligent-agent">Codebase agent plan on GitHub</a></p>
+        </div>
+      </article>
+      <article class="other" id="portfolio-website">
+        <h3>New version of this site</h3>
+        <div>
+          <p>The same site rebuilt in TypeScript, with demos you can try.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section container" id="other-work">
+      <div class="section__head"><h2>Smaller builds</h2></div>
+      <article class="other" id="hcat-classifier">
+        <h3>HCAT complaints classifier</h3>
+        <div>
+          <p>Complaints are coded by hand against the Healthcare Complaints Analysis Tool (HCAT), which is slow and varies between coders. For my MSc dissertation I built a model that does it from the text. It reached a macro F1 score of 0.68, where 1 is perfect.</p>
+          <p class="facts">DeBERTa. Completed in 2025. The code is private.</p>
+        </div>
+      </article>
+      <article class="other" id="pii-redactor">
+        <h3>PII redactor</h3>
+        <div>
+          <p>Removes personal data from Word documents and PDFs before they are analysed or shared. I added UK patterns, including patient and hospital numbers, National Insurance numbers and postcodes.</p>
+          <p class="facts">Microsoft Presidio, spaCy, PyMuPDF and python-docx. A working tool. The code is private.</p>
+        </div>
+      </article>
+      <article class="other" id="grocery-remix">
+        <h3>Grocery Remix</h3>
+        <div>
+          <p>Suggests recipes from what is already in the cupboard. It runs on a local model, so nothing leaves the computer.</p>
+          <p class="facts">LM Studio and Llama 3.1 8B. Prototype.</p>
+          <p><a class="go" href="https://github.com/Lodd193/Grocery_Remix">Grocery Remix code on GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="visits.js"></script>
+</body>
+</html>

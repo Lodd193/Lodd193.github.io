@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building a full-stack workout tracker | Richard Lodder</title>
+  <meta name="description" content="How I built a workout tracking app, mainly using Claude, with Next.js, React, TypeScript and Supabase" />
+  <link rel="stylesheet" href="../../../styles.css" />
+  <link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../favicon.png">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/posts/2026/01-january/2026-01-04-building-gym-bestie-workout-tracker.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Building a full-stack workout tracker" />
+  <meta property="og:description" content="How I built a workout tracking app, mainly using Claude, with Next.js, React, TypeScript and Supabase" />
+  <meta property="og:url" content="https://richardlodder.com/posts/2026/01-january/2026-01-04-building-gym-bestie-workout-tracker.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Building a full-stack workout tracker",
+        "description": "How I built a workout tracking app, mainly using Claude, with Next.js, React, TypeScript and Supabase",
+        "url": "https://richardlodder.com/posts/2026/01-january/2026-01-04-building-gym-bestie-workout-tracker.html",
+        "mainEntityOfPage": "https://richardlodder.com/posts/2026/01-january/2026-01-04-building-gym-bestie-workout-tracker.html",
+        "image": "https://richardlodder.com/images/share-card.jpg",
+        "datePublished": "2026-01-04",
+        "dateModified": "2026-01-04",
+        "inLanguage": "en-GB",
+        "author": {
+          "@type": "Person",
+          "@id": "https://richardlodder.com/#richard-lodder",
+          "name": "Richard Lodder",
+          "url": "https://richardlodder.com/about.html"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO -->
+</head>
+<body class="sky-top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../../../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html" class="nav__link">Home</a>
+        <a href="../../../projects.html" class="nav__link">Projects</a>
+        <a href="../../../explainers/index.html" class="nav__link">Guides</a>
+        <a href="../../../posts.html" class="nav__link is-active" aria-current="true">Writing</a>
+        <a href="../../../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress">
+    <div class="reading-progress__bar" id="progress-bar"></div>
+  </div>
+
+  <main id="content">
+    <article class="article">
+      <header class="sky article__header">
+        <div class="container page-head">
+          <h1>Building a full-stack workout tracker</h1>
+          <p class="article__meta"><span><time datetime="2026-01-04">4 Jan 2026</time></span> <span>8 min read</span> <span>Building</span></p>
+          <p class="article__lead">
+            I built a workout tracking Progressive Web App with Next.js, React, TypeScript and Supabase. I built it mainly using Claude. Here's how it went from an idea to an app I use, with offline support, analytics and 70+ exercises.
+          </p>
+        </div>
+      </header>
+
+      <div class="container article__body">
+        <!-- Contents and post details: beside the post on a wide screen, under the introduction on a phone -->
+        <aside class="sidebar">
+          <div class="sidebar__inner">
+            <!-- Table of Contents -->
+            <div class="sidebar__section">
+              <h2 class="sidebar__title">Contents</h2>
+              <nav class="toc">
+                <ul>
+                  <li class="toc__item"><a href="#context" class="toc__link">Context</a></li>
+                  <li class="toc__item"><a href="#the-problem" class="toc__link">The problem</a></li>
+                  <li class="toc__item"><a href="#investigation-and-planning" class="toc__link">Investigation and planning</a></li>
+                  <li class="toc__item"><a href="#implementation" class="toc__link">Implementation</a></li>
+                  <li class="toc__item"><a href="#challenges-and-solutions" class="toc__link">Challenges and solutions</a></li>
+                  <li class="toc__item"><a href="#what-i-learned" class="toc__link">What I learned</a></li>
+                  <li class="toc__item"><a href="#results" class="toc__link">Results</a></li>
+                  <li class="toc__item"><a href="#next-steps" class="toc__link">Next steps</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <!-- Post Meta -->
+            <div class="sidebar__section">
+              <h2 class="sidebar__title">Post details</h2>
+              <div class="post-meta">
+                <div class="post-meta__item">Published 4 Jan 2026</div>
+                <div class="post-meta__item">8 min read</div>
+                <div class="post-meta__item">Category: Building</div>
+                <div class="post-meta__item">Tags: Next.js, React, TypeScript, Supabase, PWA</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="article__content">
+          <h2 id="context">Context</h2>
+          <p>
+            Like many people trying to stay consistent with fitness, I've struggled to track my workouts effectively to ensure I'm hitting my cardio goals and keeping up with progressive overload in my weightlifting. I'd used various apps before, but they were either too complicated, lacked the features I wanted, or required subscriptions for basic functionality. So I wanted something tailored to my own needs that could:
+          </p>
+          <ul>
+            <li>Log workouts quickly without friction</li>
+            <li>Track progress over time and provide useful visualisations</li>
+            <li>Work offline for those holiday hotel gyms where signal is poor</li>
+            <li>Show my personal records and help me to track achievements</li>
+            <li>Provide templates for common workout routines</li>
+          </ul>
+          <p>
+            More importantly, I wanted to build something real that covered frontend development, backend integration, authentication and data visualisation. Hands-on work is where the bugs turn up and the real learning begins.
+          </p>
+
+          <figure class="single-image">
+            <img src="../../../images/Front page.PNG" width="376" height="620" alt="Workout Tracker front page showing workout dashboard with recent activity and quick actions" loading="lazy">
+            <figcaption>The main dashboard showing workout history and quick action buttons</figcaption>
+          </figure>
+
+          <h2 id="the-problem">The problem</h2>
+          <p>
+            Building a full-stack application from scratch presented challenges I hadn't tackled before:
+          </p>
+          <ul>
+            <li><strong>State management complexity:</strong> Managing workout sessions, exercise data, user preferences, and real-time updates across multiple components</li>
+            <li><strong>Offline functionality:</strong> Ensuring the app worked without internet and synced properly when reconnected</li>
+            <li><strong>Authentication & security:</strong> Implementing proper user authentication while ensuring data privacy (users should only see their own workouts)</li>
+            <li><strong>Data modelling:</strong> Designing a database schema that could handle flexible workout tracking (different exercises, varying sets/reps, cardio vs strength)</li>
+            <li><strong>Progressive Web App setup:</strong> Making it installable and work like a native app across devices</li>
+          </ul>
+          <p>
+            I also needed to decide on a tech stack that would be modern and something I could actually deploy myself.
+          </p>
+
+          <h2 id="investigation-and-planning">Investigation and planning</h2>
+
+          <h3>Technology choices</h3>
+          <p>
+            After researching options, I settled on a stack that balanced power with ease of use:
+          </p>
+          <ul>
+            <li><strong>Next.js 16 & React 19:</strong> Server-side rendering, excellent developer experience, and built-in API routes</li>
+            <li><strong>TypeScript:</strong> Type safety to catch errors early and improve code quality (I'm far stronger in Python than in TypeScript)</li>
+            <li><strong>Tailwind CSS:</strong> Rapid UI development with utility classes</li>
+            <li><strong>Supabase:</strong> PostgreSQL database with built-in authentication, real-time subscriptions, and Row Level Security (RLS)</li>
+            <li><strong>Vercel:</strong> Easy deployment with automatic HTTPS and global CDN</li>
+          </ul>
+          <p>
+            Supabase was a game-changer because it gave me a PostgreSQL database, authentication, and real-time capabilities without requiring me to set up my own backend infrastructure. This likely saved tens of hours of work.
+          </p>
+
+          <h3>Feature planning</h3>
+          <p>
+            I broke down the MVP into core features:
+          </p>
+          <ol>
+            <li>User authentication (sign up, login, password reset)</li>
+            <li>Exercise library (70+ exercises across 14 categories)</li>
+            <li>Workout logging (sets, reps, weight)</li>
+            <li>Progress tracking (personal records, workout history)</li>
+            <li>Basic analytics (calendar heat map, streak tracking)</li>
+            <li>PWA capabilities (offline support, installable)</li>
+            <li>Repeatability and progression: ensuring it was super simple to repeat a workout template and receive tailored feedback on what to do to improve on the previous session</li>
+          </ol>
+
+          <h2 id="implementation">Implementation</h2>
+
+          <h3>Database design</h3>
+          <p>
+            I designed the Supabase database schema with three main tables:
+          </p>
+          <ul>
+            <li><code>users</code>: User profiles linked to Supabase Auth</li>
+            <li><code>workouts</code>: Individual workout sessions with date and user reference</li>
+            <li><code>exercises</code>: Exercise entries within workouts (sets, reps, weight)</li>
+          </ul>
+          <p>
+            The key insight was to use <strong>Row Level Security</strong> (RLS) policies to ensure users could access only their own data. This meant I didn't need complex backend permissions logic, because the database enforced isolation automatically.
+          </p>
+
+          <h3>Authentication flow</h3>
+          <p>
+            Supabase Auth handled the heavy lifting, but I needed to:
+          </p>
+          <ol>
+            <li>Create an authentication context to manage user state across the app</li>
+            <li>Implement protected routes with middleware to redirect unauthenticated users</li>
+            <li>Handle session persistence and automatic token refresh</li>
+            <li>Add email confirmation for new signups</li>
+          </ol>
+          <p>
+            The middleware pattern in Next.js 16 made route protection simple: any route under <code>/dashboard</code> automatically requires authentication.
+          </p>
+
+          <figure class="single-image">
+            <img src="../../../images/Login screen.png" width="800" height="408" alt="Workout Tracker login screen with email and password authentication" loading="lazy">
+            <figcaption>Clean authentication interface powered by Supabase Auth</figcaption>
+          </figure>
+
+          <h3>Workout logging interface</h3>
+          <p>
+            The logging interface needed to be fast and intuitive. I built it with:
+          </p>
+          <ul>
+            <li><strong>Category selection:</strong> Users pick a muscle group (Chest, Back, Legs, etc.) or cardio type</li>
+            <li><strong>Exercise selection:</strong> Filtered list of relevant exercises</li>
+            <li><strong>Set entry:</strong> Quick add/remove sets with reps and weight tracking</li>
+            <li><strong>Personal record indicators:</strong> 🏆 badges automatically appear when a new PR is achieved</li>
+          </ul>
+          <p>
+            Real-time PR detection was particularly satisfying. I calculate 1RM estimates using the Epley formula and compare against historical data as users log sets.
+          </p>
+
+          <div class="image-grid">
+            <figure>
+              <img src="../../../images/Workout progressive overload.jpg" width="364" height="620" alt="Workout logging interface showing exercise sets with progressive overload tracking" loading="lazy">
+              <figcaption>Logging sets with automatic progressive overload recommendations</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Progressive overload guidance.jpg" width="370" height="620" alt="Progressive overload guidance showing recommended weight increases" loading="lazy">
+              <figcaption>Smart guidance for progressive overload based on performance</figcaption>
+            </figure>
+          </div>
+
+          <h3>Analytics and visualisations</h3>
+          <p>
+            I implemented several analytics features to keep users motivated:
+          </p>
+          <ul>
+            <li><strong>Calendar heat map:</strong> GitHub-style grid showing workout consistency over time</li>
+            <li><strong>Streak tracking:</strong> Current and longest workout streaks</li>
+            <li><strong>Weekly cardio progress:</strong> Visual progress toward the 150-minute weekly goal</li>
+            <li><strong>Exercise history:</strong> Per-exercise progress charts showing weight/reps over time</li>
+          </ul>
+          <p>
+            The heat map was the most complex. I had to aggregate workout data by date, handle time zone differences, and render a dynamic grid that responds to the current year and month.
+          </p>
+
+          <div class="image-grid">
+            <figure>
+              <img src="../../../images/Your Progress .jpg" width="350" height="620" alt="Progress overview dashboard showing workout statistics and achievements" loading="lazy">
+              <figcaption>Comprehensive progress dashboard with key metrics</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Personalised weight goals.jpg" width="322" height="620" alt="Personalised weight goals interface for tracking lifting targets" loading="lazy">
+              <figcaption>Set and track personalised weight goals for each exercise</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Week on week progression.jpg" width="364" height="620" alt="Week-on-week progression chart showing training volume trends" loading="lazy">
+              <figcaption>Week-on-week progression tracking for consistent improvement</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Volume trends.jpg" width="419" height="620" alt="Volume trends chart showing total training volume over time" loading="lazy">
+              <figcaption>Training volume trends to monitor overall workload</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Exercise specific weight progression.jpg" width="359" height="620" alt="Exercise-specific weight progression graph" loading="lazy">
+              <figcaption>Track weight progression for individual exercises</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Cardio tracker.jpg" width="800" height="602" alt="Cardio tracking interface with distance, duration, and calories" loading="lazy">
+              <figcaption>Dedicated cardio tracking with comprehensive metrics</figcaption>
+            </figure>
+            <figure>
+              <img src="../../../images/Achievements and daily log.jpg" width="367" height="620" alt="Achievements section showing earned badges and daily workout log" loading="lazy">
+              <figcaption>Achievement system and daily workout history</figcaption>
+            </figure>
+          </div>
+
+          <h3>Progressive web app setup</h3>
+          <p>
+            Making it a PWA involved:
+          </p>
+          <ol>
+            <li>Creating a service worker for offline caching</li>
+            <li>Adding a web app manifest with icons and theme colours</li>
+            <li>Implementing offline detection and sync queue</li>
+            <li>Optimising for mobile performance</li>
+          </ol>
+          <p>
+            The offline functionality was crucial as workouts logged without internet are queued locally and automatically sync when connectivity returns. This required state management to handle the pending uploads and conflict resolution.
+          </p>
+
+          <h3>Templates system</h3>
+          <p>
+            To speed up logging, I added workout templates:
+          </p>
+          <ul>
+            <li><strong>Pre-made routines:</strong> PPL (Push/Pull/Legs), Upper/Lower, Full Body, Bro Split, Starting Strength</li>
+            <li><strong>Custom templates:</strong> Users can save their own favourite workout combinations</li>
+            <li><strong>One-click loading:</strong> Templates populate the logging interface instantly</li>
+          </ul>
+          <p>
+            This was a huge time-saver for recurring workouts, with no more manually selecting the same exercises every session and I ensured these were saved on Supabase rather than Local Storage to ensure they would be available on any device.
+          </p>
+
+          <figure class="single-image">
+            <img src="../../../images/Workout templates.PNG" width="380" height="620" alt="Workout templates selection screen showing PPL, Upper/Lower, and custom templates" loading="lazy">
+            <figcaption>Pre-built workout templates for quick session starts</figcaption>
+          </figure>
+
+          <h2 id="challenges-and-solutions">Challenges and solutions</h2>
+
+          <h3>Challenge 1: TypeScript types</h3>
+          <p>
+            TypeScript was new to me, and the complex type definitions caused problems, especially around Supabase query responses and React component props.
+          </p>
+          <p>
+            <strong>Solution:</strong> The app uses TypeScript's utility types (<code>Partial</code>, <code>Pick</code>, <code>Omit</code>) and shared interface definitions in a <code>types</code> directory. Type errors then caught bugs before the app ran.
+          </p>
+
+          <h3>Challenge 2: real-time updates</h3>
+          <p>
+            Getting Supabase real-time subscriptions to work reliably was tricky, especially managing subscription cleanup to prevent memory leaks.
+          </p>
+          <p>
+            <strong>Solution:</strong> I used React's <code>useEffect</code> cleanup functions properly and ensured subscriptions were tied to the component lifecycle. I also added manual refresh buttons as a fallback.
+          </p>
+
+          <h3>Challenge 3: mobile performance</h3>
+          <p>
+            Initial load times on mobile were slower than I wanted, especially with the exercise library.
+          </p>
+          <p>
+            <strong>Solution:</strong> I implemented code splitting, lazy-loaded heavy components, and moved the exercise library to a static JSON file rather than querying the database every time. This reduced the initial bundle size significantly.
+          </p>
+
+          <h2 id="what-i-learned">What I learned</h2>
+
+          <h3>What a full-stack app involves</h3>
+          <ul>
+            <li><strong>Full-stack development:</strong> Connecting frontend UI to backend database with authentication</li>
+            <li><strong>Database design:</strong> Normalisation, relationships, and security policies</li>
+            <li><strong>PWA implementation:</strong> Service workers, caching strategies, and offline-first design</li>
+            <li><strong>State management:</strong> React Context for global state</li>
+            <li><strong>Deployment:</strong> Environment variables, CI/CD with Vercel, and production monitoring</li>
+          </ul>
+
+          <h3>Product and UX insights</h3>
+          <ul>
+            <li><strong>Friction matters:</strong> Every extra tap or screen reduces usage. The logging flow needed to be seriously optimised.</li>
+            <li><strong>Visual feedback is motivating:</strong> The PR badges and streak tracking were fulfilling.</li>
+            <li><strong>Offline support is non-negotiable:</strong> An app that doesn't work offline would be useless in this context.</li>
+            <li><strong>Templates save time:</strong> Users don't want to think about what to log. They want to start lifting and know the sets/reps/weight to use for progressive overload.</li>
+          </ul>
+
+          <h3>Workflow improvements</h3>
+          <p>
+            This was my first project using a component-driven dev approach. Breaking the UI into small, reusable components made debugging easier and sped up feature development. I also learned the value of thoroughly testing authentication flows. Auth bugs are a nightmare and sapped many hours of my time.
+          </p>
+
+          <h2 id="results">Results</h2>
+          <p>
+            The Workout Tracker is now live and deployed. The app successfully:
+          </p>
+          <ul>
+            <li>✅ Works offline with automatic sync</li>
+            <li>✅ Installs as a PWA on mobile and desktop</li>
+            <li>✅ Tracks 70+ exercises across 14 categories</li>
+            <li>✅ Calculates personal records in real-time</li>
+            <li>✅ Visualises progress with heat maps and charts</li>
+            <li>✅ Secures user data with RLS and authentication</li>
+          </ul>
+          <p>
+            More importantly, I use it myself every workout. It's proven that I can take a project from idea to production deployment, which was a major confidence boost as everyone in the tech world seems to be a super-expert with many years of experience doing everything, or at least that's how I perceived it.
+          </p>
+
+          <h2 id="next-steps">Next steps</h2>
+          <p>
+            While the core app is complete, there are features I'd like to add:
+          </p>
+          <ul>
+            <li><strong>Exercise videos/GIFs:</strong> Form demonstrations for each exercise</li>
+            <li><strong>Workout notes:</strong> Add text notes to sessions (energy levels, injuries, etc.)</li>
+            <li><strong>Data export:</strong> Download workout history as CSV</li>
+            <li><strong>Social features:</strong> Optional workout sharing or challenge friends</li>
+            <li><strong>Advanced analytics:</strong> Volume load over time, muscle group balance, recovery patterns</li>
+            <li><strong>Mobile app:</strong> Native iOS/Android apps using React Native</li>
+          </ul>
+          <p>
+            The codebase is also a useful foundation for future full-stack projects. I didn't even know Supabase existed before this one. Learning TypeScript properly is next on my list.
+          </p>
+
+          <p>
+            The code is on <a href="https://github.com/Lodd193/workout-tracker" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </div>
+
+        <div class="share" hidden>
+          <button type="button" class="cta-button cta-button--line">Share this page</button>
+          <p role="status"></p>
+        </div>
+        <a href="../../../posts.html" class="back-link">Back to Writing</a>
+      </div>
+    </article>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../../../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script>
+    // Update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const article = document.querySelector('.article__content');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (article && progressBar) {
+        const articleTop = article.offsetTop;
+        const articleHeight = article.offsetHeight;
+        const windowHeight = window.innerHeight;
+        const scrollY = window.scrollY;
+
+        const progress = ((scrollY - articleTop + windowHeight) / articleHeight) * 100;
+        const boundedProgress = Math.min(Math.max(progress, 0), 100);
+
+        progressBar.style.width = boundedProgress + '%';
+      }
+    });
+  </script>
+  <script src="../../../share.js"></script>
+  <script src="../../../visits.js"></script>
+</body>
+</html>

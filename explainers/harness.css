@@ -1,0 +1,187 @@
+/* Pictures for the harness engineering page. The shared rules for lettering, movement and layout are in explainers.css */
+
+/* What each colour means on this page */
+.wrote { background: #dcd3f1; }
+.pass { background: #d6edc8; }
+.fail { background: #f3b4b4; }
+.person { background: var(--sky); }
+.fact { background: #fbe9a9; }
+.key .fact { --swatch: #fbe9a9; }
+.key .wrote { --swatch: #dcd3f1; }
+.key .pass { --swatch: #d6edc8; }
+.key .fail { --swatch: #f3b4b4; }
+.key .person { --swatch: var(--sky); }
+
+.picture b, .frame b { display: block; }
+.picture ul, .picture ol { list-style: none; }
+.picture table { width: 100%; margin: 0; border-collapse: collapse; }
+.picture td { vertical-align: middle; }
+.picture__in { padding: clamp(1.1rem, 3vw, 2rem); }
+
+/* The problem: the harness is a line wrapped round the same conversation, with its five parts fixed to it.
+   The line is drawn in three pieces: a top from the middle of the first row of parts, two sides, and a
+   bottom to the middle of the last row. So it always runs through the parts, however tall they are. */
+.versus--harness { --line: 6px solid var(--blue); grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+.versus--harness > div { display: flex; flex-direction: column; }
+.versus--harness h3 { margin-bottom: 1rem; font-family: var(--serif); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.015em; }
+/* On a wide screen the model on its own is a short strip: what it said, then what went wrong */
+.versus--harness > div:first-child .chat { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: center; }
+.versus--harness > div:first-child .chat__ask { justify-self: end; }
+.versus--harness > div:first-child .chat__source { grid-area: 1 / 2 / 3 / 3; padding-top: 0; }
+.wrap .chat > p { width: 100%; max-width: 38rem; margin-inline: auto; }
+.wrap .chat > .chat__ask { width: fit-content; margin-right: max(0px, 50% - 19rem); }
+.versus--harness .chat__ask { margin-top: 0; }
+.versus--harness .chat__source { margin-top: 0; }
+.wrap { display: flex; flex: 1; flex-direction: column; }
+.wrap .chat { margin: 0; border-inline: var(--line); border-radius: 0; }
+.wrap__parts { position: relative; display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem; padding-inline: 1.6rem; list-style: none; font-size: var(--small); line-height: 1.4; }
+.wrap__parts--after { grid-template-columns: 2fr 1fr; }
+.wrap__parts--after > div { position: relative; display: flex; flex-direction: column; }
+.wrap__parts ul { display: grid; flex: 1; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 1.2rem; list-style: none; }
+/* When each group of parts does its work, in the same words as the headings further down the page */
+.wrap__when { margin-bottom: 0.5rem; font-size: var(--large); font-weight: 700; line-height: 1.4; }
+.versus__how { max-width: none; margin-bottom: 1rem; }
+.wrap__end { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; margin-top: 1.4rem; }
+.versus__result { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.2rem 0.75rem; border-radius: 14px; background: #d6edc8; font-weight: 700; }
+.versus__result svg { flex: none; width: 1.9rem; height: 1.9rem; }
+.wrap__parts::before { content: ''; position: absolute; inset: 50% 0 0; background: var(--pale); border: var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; }
+.wrap__parts--after::before { inset: 0 0 50%; border: var(--line); border-top: 0; border-radius: 0 0 22px 22px; }
+.wrap__parts li { position: relative; padding: 0.75rem 0.9rem 0.6rem; border-radius: 6px; background: var(--blue); color: #fff; }
+:is(.wrap__parts, .topology) b { display: block; margin-bottom: 0.2rem; font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.01em; }
+/* The rules get a white label, so they stand out inside Brief */
+.wrap__parts strong { padding: 0.15em 0.35em 0; border-radius: 4px; background: #fff; color: var(--ink); white-space: nowrap; }
+/* Topology is the line itself, so its panel is drawn with the line and joined to it */
+.topology { position: relative; max-width: none; padding: 0.85rem 1.2rem 0.75rem; border: var(--line); border-radius: 14px; font-size: var(--small); line-height: 1.4; }
+.topology::before { content: ''; position: absolute; left: 25%; bottom: 100%; height: calc(1.4rem + 6px); margin-left: -3px; border-left: var(--line); }
+
+/* 1. Brief: overlapping sheets in a folder */
+.picture--brief { background: #edf3f9; }
+.folder { display: grid; gap: 0.9rem; padding: 1.4rem 1.4rem 1.6rem; background: #b9cbe0; border-radius: 4px 14px 14px 14px; }
+.sheet { padding: 0.9rem 1.1rem 0.75rem; background: #fff; box-shadow: 0 3px 0 #8ea6c4; }
+.sheet.fact { background: #fbe9a9; }
+.sheet:nth-child(2) { margin-inline: 1rem -0.4rem; }
+.sheet:nth-child(3) { margin-inline: 0.3rem 0.8rem; }
+.gain { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.1rem; }
+.gain p { padding: 0.8rem 1rem 0.65rem; border-radius: 6px; background: #fff; }
+.gain .gain__with { box-shadow: inset 0 0 0 4px #fbe9a9; }
+.not-included { margin-top: 0.8rem; padding: 0.8rem 1rem 0.65rem; border: 2px dashed #6d7f9a; border-radius: 6px; }
+
+/* 2. Limit: a panel of switches */
+.picture--limit { background: var(--ink); color: #fff; }
+.switches li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0 0.85rem; }
+.switches li + li { border-top: 1px solid #4a6186; }
+.toggle { position: relative; flex: none; width: 5.2rem; padding: 0.5rem 0.9rem 0.35rem; border-radius: 99px; background: #4a6186; font-style: normal; font-weight: 700; }
+.toggle:not(.toggle--on) { padding-left: 2.15rem; }
+.toggle::before { content: ''; position: absolute; left: 0.35rem; top: 50%; width: 1.4rem; height: 1.4rem; margin-top: -0.7rem; border-radius: 50%; background: #fff; }
+.toggle--on { background: #fff; color: var(--ink); text-align: left; }
+.toggle--on::before { left: auto; right: 0.35rem; background: var(--blue); }
+.toggle.colour:not(.on) { opacity: 0.25; background: #4a6186; }
+
+/* 3. Check: the answer above, each part of it tested below */
+.picture--check { background: #dcebf8; }
+.answer-card { padding: 0.9rem 1.1rem 0.75rem; border-radius: 14px 14px 14px 4px; }
+.picture .checks { margin-top: 1.2rem; }
+.checks caption { padding-bottom: 0.5rem; text-align: left; font-weight: 700; }
+.checks td { padding: 0.75rem 0.9rem 0.6rem; border-top: 4px solid #dcebf8; }
+.checks tr:last-child td { border-bottom: 0; }
+.checks td:last-child { text-align: right; font-weight: 700; }
+/* The loop: a line from the failed check back up to the AI model's answer */
+.round-again { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; }
+.round-again__back { position: relative; display: grid; align-items: center; margin-block: 1.9rem 1.4rem; padding: 0 0 0 0.9rem; border: solid var(--ink); border-width: 4px 4px 4px 0; border-radius: 0 16px 16px 0; margin-left: 0.9rem; }
+.round-again__back::before { content: ''; position: absolute; left: -0.7rem; top: calc(-0.55rem - 2px); border: solid transparent; border-width: 0.55rem 0.8rem 0.55rem 0; border-right-color: var(--ink); }
+.picture--check .link { margin-block: 1rem 0.5rem; transform: none; }
+.second { display: grid; grid-template-columns: 3fr 2fr; }
+.second p { padding: 0.8rem 1rem 0.65rem; }
+
+/* 4. Recover: two problems, each ending in an alert on someone's phone */
+.picture--recover { background: var(--blue); }
+.picture--recover .link { transform: none; color: #fff; }
+.alerts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 1.5rem; }
+.alerts__why { padding: 0.8rem 1rem 0.65rem; border-radius: 6px; }
+.alerts__why--quiet { background: #fff; }
+.phone { display: grid; width: 100%; max-width: 15rem; min-height: 15rem; margin-inline: auto; padding: 2rem 0.7rem 1.6rem; border: 4px solid #fff; border-radius: 26px; background: var(--ink); }
+.phone p { align-self: start; padding: 0.8rem 0.9rem; border-radius: 10px; }
+.phone span { display: block; margin-top: 0.7rem; padding: 0.5rem 0.5rem 0.35rem; border-radius: 6px; background: #fff; text-align: center; font-weight: 700; }
+.alerts__next { margin-top: 1.2rem; text-align: center; color: #fff; font-weight: 700; }
+
+/* 5. Improve: a results table for two versions */
+.picture--improve { background: #efe9f7; }
+.scores { background: #fff; }
+.scores th { padding: 0.8rem 0.9rem 0.6rem; background: var(--ink); color: #fff; text-align: left; }
+.scores td { padding: 0.6rem 0.9rem; border-top: 1px solid var(--rule); }
+.scores span { display: block; width: fit-content; padding: 0.35rem 0.7rem 0.2rem; border-radius: 4px; font-weight: 700; }
+.between { margin: 1.1rem 0 0.6rem; font-weight: 700; }
+.fixes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+.fixes li { padding: 0.8rem 0.9rem 0.65rem; border-radius: 6px; }
+
+/* The whole process: everything between the email and the result happens inside the harness */
+.frame { display: grid; gap: 0.8rem; justify-items: center; padding: clamp(1.1rem, 2.5vw, 1.9rem); }
+.frame .link { transform: none; }
+.link--down::after { rotate: 90deg; margin-block: 0.6rem 0.4rem; }
+.letter { padding: 0.9rem 1.1rem 0.75rem; background: #fff; border-radius: 4px; }
+.frame__in { max-width: 32rem; }
+.harness { width: 100%; padding: 1.1rem 1.4rem 1.3rem; background: #e2ecf8; border: 4px solid var(--blue); border-radius: 14px; }
+.harness__title { margin-bottom: 0.9rem; font-weight: 700; color: var(--blue); }
+.harness__row { display: grid; grid-template-columns: 11rem 1fr 7rem 1fr 29rem; gap: 0.8rem; align-items: center; }
+.harness__brief { padding: 0.9rem 1rem; background: #fff; border-radius: 6px; }
+.harness__brief .fact { margin-inline: -0.5rem; padding: 0.45rem 0.5rem 0.25rem; border-radius: 4px; }
+.harness__brief p { margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px solid var(--rule); }
+.try { display: grid; grid-template-columns: 1fr 1fr; }
+.try p { padding: 0.75rem 0.9rem 0.6rem; }
+.try__again { padding: 0.55rem 0.9rem 0.4rem; font-weight: 700; }
+.try__again::before { content: '\21B0'; margin-right: 0.5rem; }
+.harness__limits { margin-top: 1.1rem; padding: 0.75rem 1rem 0.6rem; border: 2px solid var(--blue); border-radius: 6px; }
+.frame__out { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; width: 100%; max-width: 52rem; }
+.result { padding: 0.85rem 1.1rem 0.7rem; border-radius: 6px; margin-top: 0.5rem; }
+
+/* Go deeper: two requests, and which one waits for a person */
+.requests { margin-top: 1.4rem; padding: clamp(1.1rem, 3vw, 1.6rem); background: #edf3f9; border-radius: 12px; font-size: var(--small); line-height: 1.4; }
+.requests b { display: block; }
+.requests .link { transform: none; }
+.request { display: grid; grid-template-columns: 1fr 8rem 1fr 6rem 1fr; gap: 0.8rem; align-items: stretch; margin-top: 1rem; }
+.request .link { align-self: center; }
+.requests .request p { margin: 0; }
+.request > :not(.link) { max-width: none; padding: 0.8rem 1rem 0.65rem; border-radius: 6px; }
+.request__done { background: #fff; border: 2px solid var(--ink); }
+.request__done--wide { grid-column: 3 / -1; }
+.requests .key { margin-top: 1.2rem; padding: 0; background: none; }
+.requests + .tips { margin-top: 1.6rem; }
+
+@media (max-width: 1080px) {
+  .harness__row { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .harness__brief, .tries { width: 100%; max-width: 30rem; }
+  .harness__row .link::after { rotate: 90deg; margin-block: 0.6rem 0.4rem; }
+}
+@media (max-width: 760px) {
+  .versus--harness > div:first-child .chat { display: flex; }
+  .versus--harness > div:first-child .chat__source { padding-top: 1.25rem; }
+  .wrap__end { grid-template-columns: minmax(0, 1fr); }
+  .request { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .request + .request { margin-top: 1.8rem; }
+  .request__done--wide { grid-column: auto; }
+  .request .link::after { rotate: 90deg; margin-block: 0.6rem 0.4rem; }
+}
+@media (max-width: 560px) {
+  /* The parts stack, and each one crosses both sides of the line like a strap */
+  .wrap__parts { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding-inline: 0; }
+  .wrap__parts ul { grid-auto-flow: row; gap: 0.8rem; }
+  .wrap__parts .wrap__when { margin-inline: 1.6rem; }
+  .wrap .chat, .wrap__parts::before { margin-inline: 0.7rem; }
+  .wrap__parts--before::before { top: 1.5rem; }
+  .wrap__parts--after::before { bottom: 1.5rem; }
+  .gain, .fixes { grid-template-columns: minmax(0, 1fr); }
+  .round-again { grid-template-columns: minmax(0, 1fr) 5.2rem; }
+  .round-again__back { margin-left: 0.7rem; padding-left: 0.5rem; }
+  .alerts { gap: 0.8rem; }
+  .phone { padding: 1.6rem 0.35rem 1.2rem; }
+  .phone p { padding: 0.6rem; }
+  .harness { padding: 0.9rem; }
+  .checks td, .scores td, .scores th { padding-inline: 0.55rem; }
+  .frame__out { gap: 0.8rem; }
+}
+/* On the narrowest phones, the loop goes under the table instead of beside it */
+@media (max-width: 379px) {
+  .round-again { grid-template-columns: minmax(0, 1fr); }
+  .round-again__back { margin: 0.9rem 0 0; padding: 0.7rem 0.9rem 0.55rem; border-width: 0 4px 4px; border-radius: 0 0 16px 16px; }
+  .round-again__back::before { left: calc(-0.55rem - 2px); top: -0.5rem; border-width: 0 0.55rem 0.8rem; border-color: transparent transparent var(--ink); }
+}
