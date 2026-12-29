@@ -93,7 +93,7 @@ posts/
 - Review weekly to select next topic
 
 ### 2. Drafting (1-2 hours)
-- Create new post from Word template
+- Draft with the headings in `POST-TEMPLATE.txt`
 - Write freely, don't edit while drafting
 - Focus on getting ideas down
 
@@ -104,9 +104,7 @@ posts/
 - Don't over-polish
 
 ### 4. Publishing (10 minutes)
-- Convert Word doc to HTML using script
-- Add post to posts.html
-- Commit and push to GitHub
+- Follow `BLOG-WORKFLOW.md`, or `SCHEDULED_POSTS.md` to publish later
 - Share if desired
 
 ---
@@ -174,10 +172,10 @@ posts/
 
 ## Templates & Tools
 
-- `POST-TEMPLATE.docx` - Word template for drafting posts
-- `post-template.html` - HTML template for manual creation
-- `new-post.sh` / `new-post.ps1` - Scripts to generate new posts
-- `BLOG-WORKFLOW.md` - Technical publishing guide
+- `POST-TEMPLATE.txt` - Headings to draft a post with
+- `post-template.html` - HTML template for every new post
+- `BLOG-WORKFLOW.md` - How to add a post
+- `SCHEDULED_POSTS.md` - How to publish a post later
 - `POST-IDEAS.md` - Running list of potential topics
 
 ---
