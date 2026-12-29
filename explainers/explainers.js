@@ -41,9 +41,8 @@ function playBeats(picture, milliseconds, onBeat = () => {}) {
     beat += 1;
     showBeat(picture, beat);
     onBeat(beat);
-    picture.timer = beat < lastBeat
-      ? setTimeout(next, milliseconds)
-      : setTimeout(() => onBeat(null), milliseconds * 1.5);
+    picture.timer =
+      beat < lastBeat ? setTimeout(next, milliseconds) : setTimeout(() => onBeat(null), milliseconds * 1.5);
   };
   clearTimeout(picture.timer); // Stop an earlier run, so pressing Replay twice doesn't play two at once
   showBeat(picture, 0);
@@ -53,11 +52,14 @@ function playBeats(picture, milliseconds, onBeat = () => {}) {
 // The small pictures play once each, as they scroll into view. Each takes under five seconds.
 function playWhenSeen(picture) {
   showBeat(picture, 0);
-  const watcher = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    watcher.disconnect();
-    playBeats(picture, 950);
-  }, { threshold: 0.2 });
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watcher.disconnect();
+      playBeats(picture, 950);
+    },
+    { threshold: 0.2 },
+  );
   watcher.observe(picture);
 }
 

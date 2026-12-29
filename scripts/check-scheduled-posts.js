@@ -13,7 +13,11 @@ function parseScheduledDate(filename) {
 // Extract post metadata from HTML file
 function extractPostMeta(htmlPath) {
   const html = fs.readFileSync(htmlPath, 'utf8');
-  const strip = (t) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const strip = (t) =>
+    t
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
 
   const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   const title = titleMatch ? strip(titleMatch[1]) : 'Untitled Post';
@@ -22,7 +26,7 @@ function extractPostMeta(htmlPath) {
   const timeMatch = html.match(/<time datetime="[^"]+">([^<]+)<\/time>/);
   const metaLine = html.match(/<p class="article__meta">([\s\S]*?)<\/p>/);
   const metaDate = metaLine ? metaLine[1].match(/\d{1,2} [A-Z][a-z]{2,8} \d{4}/) : null;
-  const dateStr = timeMatch ? timeMatch[1].trim() : (metaDate ? metaDate[0] : '');
+  const dateStr = timeMatch ? timeMatch[1].trim() : metaDate ? metaDate[0] : '';
 
   const readTimeMatch = html.match(/(\d+)\s*min read/);
   const readTime = readTimeMatch ? readTimeMatch[1] : '5';
@@ -30,7 +34,7 @@ function extractPostMeta(htmlPath) {
   // Summary: meta description, then the article lead. Never fall back to any <p> (that picked up the footer).
   const metaDesc = html.match(/<meta name="description" content="([^"]*)"/);
   const leadMatch = html.match(/<p class="article__lead"[^>]*>([\s\S]*?)<\/p>/);
-  const description = metaDesc ? metaDesc[1].trim() : (leadMatch ? strip(leadMatch[1]) : '');
+  const description = metaDesc ? metaDesc[1].trim() : leadMatch ? strip(leadMatch[1]) : '';
 
   return { title, dateStr, readTime, description };
 }

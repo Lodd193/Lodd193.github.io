@@ -3,20 +3,39 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
-  timesPerYear, workOutTime, workOutCosts, workOutSaving, workOutCash,
-  paybackMonths, scenario, compareWithForecast,
+  timesPerYear,
+  workOutTime,
+  workOutCosts,
+  workOutSaving,
+  workOutCash,
+  paybackMonths,
+  scenario,
+  compareWithForecast,
 } from './formulas.js';
 import { findProblems } from './projects.js';
 import { FIELDS, checkAll, checkField, readNumber } from './fields.js';
 
 // The worked example in README.md. Every figure is made up.
 const example = {
-  minutesNow: 15, people: 6, timesEach: 8, period: 'day',
-  salary: 30000, salaryWithOnCosts: 37500, fullTimeHours: 37.5, weeksWorked: 42,
-  minutesWithAgent: 9, sharePercent: 80,
-  runningCost: 1200, setUpCost: 8000,
-  redoPercentNow: 0, redoPercentAfter: 0, redoMinutes: 0,
-  cautionPercent: 20, costUpliftPercent: 20, rangePercent: 25, postsRemoved: 0,
+  minutesNow: 15,
+  people: 6,
+  timesEach: 8,
+  period: 'day',
+  salary: 30000,
+  salaryWithOnCosts: 37500,
+  fullTimeHours: 37.5,
+  weeksWorked: 42,
+  minutesWithAgent: 9,
+  sharePercent: 80,
+  runningCost: 1200,
+  setUpCost: 8000,
+  redoPercentNow: 0,
+  redoPercentAfter: 0,
+  redoMinutes: 0,
+  cautionPercent: 20,
+  costUpliftPercent: 20,
+  rangePercent: 25,
+  postsRemoved: 0,
 };
 const change = (changes) => ({ ...example, ...changes });
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not ${expected}`);
@@ -117,13 +136,19 @@ test('payback: none needed, and never', () => {
 test('measured results are compared with the same share of the year', () => {
   // The figures from the first spec, over a full year.
   const year = compareWithForecast(15.12, 606, {
-    start: '2027-01-01', end: '2027-12-31', items: 12600, minutes_per_item: 11.8,
+    start: '2027-01-01',
+    end: '2027-12-31',
+    items: 12600,
+    minutes_per_item: 11.8,
   });
   near(year.hoursSaved, 697.2);
   near(year.percentOfForecast, 115.05);
 
   const quarter = compareWithForecast(15.12, 730, {
-    start: '2027-01-01', end: '2027-03-14', items: 2000, minutes_per_item: 11.12,
+    start: '2027-01-01',
+    end: '2027-03-14',
+    items: 2000,
+    minutes_per_item: 11.12,
   });
   assert.equal(quarter.days, 73);
   near(quarter.forecastHours, 146);
@@ -175,16 +200,47 @@ test('project files are complete, and hold no staff costs', () => {
 test('mistakes in a project file are found', () => {
   const problemsAfter = (damage) => {
     const project = readProject('shared-inbox-agent.json');
-    project.results = [{
-      start: '2027-03-01', end: '2027-03-01', items: 5, minutes_per_item: 9, test_data: true, note: 'One day',
-    }];
+    project.results = [
+      {
+        start: '2027-03-01',
+        end: '2027-03-01',
+        items: 5,
+        minutes_per_item: 9,
+        test_data: true,
+        note: 'One day',
+      },
+    ];
     damage(project);
     return findProblems(project).length;
   };
-  assert.equal(problemsAfter(() => {}), 0, 'a one-day result is allowed');
-  assert.ok(problemsAfter((p) => { delete p.starts; }));
-  assert.ok(problemsAfter((p) => { delete p.versions[0].forecast.share_percent; }));
-  assert.ok(problemsAfter((p) => { p.versions[0].baseline.period = 'fortnight'; }));
-  assert.ok(problemsAfter((p) => { p.results[0].end = '2027-02-30'; }));
-  assert.ok(problemsAfter((p) => { p.results[0].end = '2027-02-01'; }));
+  assert.equal(
+    problemsAfter(() => {}),
+    0,
+    'a one-day result is allowed',
+  );
+  assert.ok(
+    problemsAfter((p) => {
+      delete p.starts;
+    }),
+  );
+  assert.ok(
+    problemsAfter((p) => {
+      delete p.versions[0].forecast.share_percent;
+    }),
+  );
+  assert.ok(
+    problemsAfter((p) => {
+      p.versions[0].baseline.period = 'fortnight';
+    }),
+  );
+  assert.ok(
+    problemsAfter((p) => {
+      p.results[0].end = '2027-02-30';
+    }),
+  );
+  assert.ok(
+    problemsAfter((p) => {
+      p.results[0].end = '2027-02-01';
+    }),
+  );
 });

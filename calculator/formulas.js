@@ -31,9 +31,7 @@ export function workOutTime(f) {
   const hoursBeforeCaution = hoursNow - hoursAfter;
   // Only a saving is reduced for caution. Reducing extra work would make a bad
   // result look better.
-  const hoursSaved = hoursBeforeCaution > 0
-    ? hoursBeforeCaution * (1 - f.cautionPercent / 100)
-    : hoursBeforeCaution;
+  const hoursSaved = hoursBeforeCaution > 0 ? hoursBeforeCaution * (1 - f.cautionPercent / 100) : hoursBeforeCaution;
 
   const hoursInOnePost = f.fullTimeHours * f.weeksWorked;
   return {

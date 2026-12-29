@@ -6,7 +6,8 @@ export const whole = (n) => signed(Math.round(n), Math.abs(Math.round(n)).toLoca
 export const pounds = (n) => signed(Math.round(n), `£${Math.abs(Math.round(n)).toLocaleString('en-GB')}`);
 export const pence = (n) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const decimal = (n) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 }).replace('-', MINUS);
-export const date = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+export const date = (iso) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 export const payback = (months) => {
   if (months === null) return 'Never';
   if (months === 0) return 'None';

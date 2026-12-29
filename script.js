@@ -53,7 +53,9 @@
       const hidden = box.classList.contains('is-hidden');
       foot.textContent = hidden
         ? 'This person cannot open the message.'
-        : done === finds.length ? 'A person has checked all four.' : `A person has checked ${done} of ${finds.length}.`;
+        : done === finds.length
+          ? 'A person has checked all four.'
+          : `A person has checked ${done} of ${finds.length}.`;
       alert.querySelector('.alert__state span').textContent = urgent.querySelector('.find__state span').textContent;
       alert.querySelector('button').hidden = urgent.classList.contains('is-done');
     };
@@ -73,20 +75,25 @@
       button.setAttribute('aria-label', `${button.textContent}: ${find.querySelector('strong').textContent}`);
       button.addEventListener('click', () => {
         finish(find);
-        finds.find((f) => !f.classList.contains('is-done'))?.querySelector('button').focus({ preventScroll: true });
+        finds
+          .find((f) => !f.classList.contains('is-done'))
+          ?.querySelector('button')
+          .focus({ preventScroll: true });
       });
     });
     alert.querySelector('button').addEventListener('click', () => finish(urgent));
 
-    views.forEach((view, i) => view.addEventListener('click', () => {
-      press(views, i);
-      box.classList.toggle('is-hidden', i === 1);
-      text.setAttribute('aria-hidden', i === 1);
-      box.querySelector('.finds').hidden = i === 1;
-      alert.hidden = i === 0;
-      update();
-      draw(box);
-    }));
+    views.forEach((view, i) =>
+      view.addEventListener('click', () => {
+        press(views, i);
+        box.classList.toggle('is-hidden', i === 1);
+        text.setAttribute('aria-hidden', i === 1);
+        box.querySelector('.finds').hidden = i === 1;
+        alert.hidden = i === 0;
+        update();
+        draw(box);
+      }),
+    );
     box.querySelector('.switch--view').hidden = false;
     update();
   });
@@ -95,11 +102,15 @@
     const picker = document.querySelector('.switch--case');
     const buttons = [...picker.querySelectorAll('button')];
     picker.hidden = false;
-    buttons.forEach((button, i) => button.addEventListener('click', () => {
-      press(buttons, i);
-      cases.forEach((c, j) => { c.hidden = i !== j; });
-      draw(cases[i]);
-    }));
+    buttons.forEach((button, i) =>
+      button.addEventListener('click', () => {
+        press(buttons, i);
+        cases.forEach((c, j) => {
+          c.hidden = i !== j;
+        });
+        draw(cases[i]);
+      }),
+    );
     let lastWidth = 0;
     const redraw = () => {
       if (innerWidth === lastWidth) return;

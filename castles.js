@@ -28,11 +28,14 @@
 
   if (!lessMotion) {
     castles.classList.add('is-playing', 'is-waiting'); // Both castles stand until the visitor gets here
-    const watcher = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watcher.disconnect();
-      play();
-    }, { threshold: 0.6 });
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        watcher.disconnect();
+        play();
+      },
+      { threshold: 0.6 },
+    );
     watcher.observe(castles.querySelector('.castles__frame'));
   }
 }

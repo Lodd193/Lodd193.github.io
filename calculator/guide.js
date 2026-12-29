@@ -7,18 +7,21 @@ import { loadProjects } from './projects.js';
 const lowerFirst = (text) => text[0].toLowerCase() + text.slice(1);
 
 /** The forecast in one version of a project's file, in hours a year. */
-const forecastHours = ({ baseline, forecast }) => workOutTime({
-  minutesNow: baseline.minutes_now.value,
-  people: baseline.people.value,
-  timesEach: baseline.times_each.value,
-  period: baseline.period,
-  weeksWorked: baseline.weeks_worked.value,
-  fullTimeHours: FIELDS.fullTimeHours.start,
-  minutesWithAgent: forecast.minutes_with_agent.value,
-  sharePercent: forecast.share_percent.value,
-  cautionPercent: forecast.caution_percent.value,
-  redoPercentNow: 0, redoPercentAfter: 0, redoMinutes: 0,
-}).hoursSaved;
+const forecastHours = ({ baseline, forecast }) =>
+  workOutTime({
+    minutesNow: baseline.minutes_now.value,
+    people: baseline.people.value,
+    timesEach: baseline.times_each.value,
+    period: baseline.period,
+    weeksWorked: baseline.weeks_worked.value,
+    fullTimeHours: FIELDS.fullTimeHours.start,
+    minutesWithAgent: forecast.minutes_with_agent.value,
+    sharePercent: forecast.share_percent.value,
+    cautionPercent: forecast.caution_percent.value,
+    redoPercentNow: 0,
+    redoPercentAfter: 0,
+    redoMinutes: 0,
+  }).hoursSaved;
 
 const typeWord = { example: 'made up', estimate: 'estimate', measured: 'measured' };
 const withType = (figure, unit) => `${decimal(figure.value)}${unit} (${typeWord[figure.type]})`;
@@ -32,20 +35,29 @@ const table = (name, headings, rows) => {
     cell.scope = 'col';
     return cell;
   });
-  const body = rows.map((row) => make('tr', '', row.map((text, i) => make('td', '', [
-    make('b', headings[i]), // only shown on a phone, where the headings are hidden
-    make('span', text),
-  ]))));
-  const element = make('table', '', [
-    caption, make('thead', '', [make('tr', '', head)]), make('tbody', '', body),
-  ]);
+  const body = rows.map((row) =>
+    make(
+      'tr',
+      '',
+      row.map((text, i) =>
+        make('td', '', [
+          make('b', headings[i]), // only shown on a phone, where the headings are hidden
+          make('span', text),
+        ]),
+      ),
+    ),
+  );
+  const element = make('table', '', [caption, make('thead', '', [make('tr', '', head)]), make('tbody', '', body)]);
   element.className = 'calc-stack';
   return element;
 };
 
 /** One project's forecast versions and results. Visitors cannot edit these. */
 const projectRecord = (project) => {
-  const parts = [make('h3', project.project), make('p', `${project.task} It starts when ${lowerFirst(project.starts)} It ends when ${lowerFirst(project.ends)}`)];
+  const parts = [
+    make('h3', project.project),
+    make('p', `${project.task} It starts when ${lowerFirst(project.starts)} It ends when ${lowerFirst(project.ends)}`),
+  ];
   if (project.results.length === 0) {
     parts.push(make('p', `Not measured yet: the ${project.project.toLowerCase()} has no real results yet.`));
   }
@@ -58,7 +70,9 @@ const projectRecord = (project) => {
     withType(v.forecast.minutes_with_agent, ' minutes'),
     `${whole(forecastHours(v))} hours a year`,
   ]);
-  parts.push(table('Forecast versions', ['Version', 'Status', 'Time now', 'Time with agent', 'Forecast saving'], versions));
+  parts.push(
+    table('Forecast versions', ['Version', 'Status', 'Time now', 'Time with agent', 'Forecast saving'], versions),
+  );
   parts.push(...project.versions.map((v) => make('p', `Version ${v.version}: ${v.reason}`)));
 
   if (project.results.length > 0) {
@@ -77,14 +91,26 @@ const projectRecord = (project) => {
       });
       const title = `${date(result.start)} to ${date(result.end)}`;
       parts.push(make('h4', result.test_data ? `${title}: made-up test data, not a real saving` : title));
-      parts.push(table(`Results, ${title}`, ['Compared with', 'Forecast for this period', 'Measured', 'Share of forecast'], rows));
+      parts.push(
+        table(
+          `Results, ${title}`,
+          ['Compared with', 'Forecast for this period', 'Measured', 'Share of forecast'],
+          rows,
+        ),
+      );
       parts.push(make('p', result.note));
     }
   }
 
   parts.push(make('h4', 'What pounds leave out'));
   parts.push(make('p', 'These matter as much as time, and will be measured before and after:'));
-  parts.push(make('ul', '', project.not_in_pounds.map((text) => make('li', text))));
+  parts.push(
+    make(
+      'ul',
+      '',
+      project.not_in_pounds.map((text) => make('li', text)),
+    ),
+  );
   return parts;
 };
 

@@ -33,11 +33,14 @@
 
     if (!lessMotion) {
       picture.classList.add('is-playing', 'is-waiting');
-      const watcher = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        watcher.disconnect();
-        play();
-      }, { threshold: 0.8 });
+      const watcher = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          watcher.disconnect();
+          play();
+        },
+        { threshold: 0.8 },
+      );
       watcher.observe(picture);
     }
   });

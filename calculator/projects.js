@@ -18,7 +18,9 @@ const FORECAST = ['minutes_with_agent', 'share_percent', 'caution_percent', 'run
 /** Returns a list of problems in plain words. An empty list means the file is fine. */
 export function findProblems(project) {
   const problems = [];
-  const check = (ok, message) => { if (!ok) problems.push(message); };
+  const check = (ok, message) => {
+    if (!ok) problems.push(message);
+  };
 
   check(project.format_version === 2, 'format_version must be 2');
   for (const key of ['project', 'task', 'starts', 'ends']) check(isText(project[key]), `${key} is missing`);
@@ -33,7 +35,10 @@ export function findProblems(project) {
     check(['draft', 'frozen'].includes(version.status), `${where}: status must be draft or frozen`);
     if (version.status === 'frozen') check(isDate(version.frozen_on), `${where}: frozen_on must be a real date`);
     check(isText(version.reason), `${where}: reason is missing`);
-    check(['day', 'week', 'month', 'year'].includes(version.baseline?.period), `${where}: period must be day, week, month or year`);
+    check(
+      ['day', 'week', 'month', 'year'].includes(version.baseline?.period),
+      `${where}: period must be day, week, month or year`,
+    );
 
     const checkFigure = (figure, name) => {
       check(isAmount(figure?.value), `${where}: ${name} needs a value of 0 or more`);

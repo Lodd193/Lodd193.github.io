@@ -1,0 +1,10 @@
+# Pages and styles are laid out by hand. Reformatting HTML can change the spaces a reader sees.
+*.html
+*.css
+*.md
+
+# Copied from GoatCounter unchanged, so it can be compared with the original
+vendor/
+
+node_modules/
+.venv/

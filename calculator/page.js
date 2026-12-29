@@ -1,10 +1,7 @@
 // Connects the boxes on calculator.html to the sums in formulas.js.
 // Nothing typed here is stored or sent: the only requests are for the project files.
 import { FIELDS, NEEDED_FOR_TIME, NEEDED_FOR_MONEY, checkAll } from './fields.js';
-import {
-  workOutTime, workOutCosts, workOutSaving, workOutCash,
-  paybackMonths, scenario,
-} from './formulas.js';
+import { workOutTime, workOutCosts, workOutSaving, workOutCash, paybackMonths, scenario } from './formulas.js';
 import { whole, pounds, pence, decimal, payback, make } from './format.js';
 import { loadProjects } from './projects.js';
 
@@ -27,7 +24,7 @@ const resetFields = () => {
 const showErrors = (errors) => {
   ids.forEach((id) => {
     // Wait until someone leaves a box before saying it is wrong.
-    const message = $(id).dataset.checked ? errors[id] ?? '' : '';
+    const message = $(id).dataset.checked ? (errors[id] ?? '') : '';
     $(`${id}-error`).textContent = message;
     if (message) $(id).setAttribute('aria-invalid', 'true');
     else $(id).removeAttribute('aria-invalid');
@@ -61,20 +58,22 @@ const showStillNeeded = (missing, errors) => {
 };
 
 // Caution only reduces a saving, so it is only mentioned when there is one.
-const cautionNote = (f, time) => (time.hoursSaved > 0 && f.cautionPercent > 0
-  ? ` ${decimal(f.cautionPercent)}% has been taken off for caution.` : '');
+const cautionNote = (f, time) =>
+  time.hoursSaved > 0 && f.cautionPercent > 0 ? ` ${decimal(f.cautionPercent)}% has been taken off for caution.` : '';
 
 const showTime = (f, time) => {
   const extra = time && time.hoursSaved < 0;
   $('hours-label').textContent = extra ? 'Extra work a year' : 'Time saved a year';
   $('hours').textContent = time ? `${whole(Math.abs(time.hoursSaved))} hours` : '–';
   $('posts').textContent = time
-    ? `The same as ${decimal(Math.abs(time.postsWorth))} full-time posts.${cautionNote(f, time)}` : '';
+    ? `The same as ${decimal(Math.abs(time.postsWorth))} full-time posts.${cautionNote(f, time)}`
+    : '';
 
   const tooBusy = time && time.hoursEachPersonPerYear > time.hoursInOnePost;
   $('time-warning').hidden = !tooBusy;
   $('time-warning').textContent = tooBusy
-    ? 'These figures add up to more than a full-time week for each person. Check the time, the number of employees and how often they do it.' : '';
+    ? 'These figures add up to more than a full-time week for each person. Check the time, the number of employees and how often they do it.'
+    : '';
 };
 
 const cashNote = (f, cash) => {
@@ -112,7 +111,8 @@ const showMoney = (f, time, costs) => {
   $('saving-first').textContent = has ? pounds(saving.firstYear) : prompt;
   $('saving-later').textContent = has ? `Then ${pounds(saving.laterYears)} a year.` : '';
   $('saving-without').textContent = without
-    ? `Without on-costs: ${pounds(without.firstYear)}, then ${pounds(without.laterYears)} a year.` : '';
+    ? `Without on-costs: ${pounds(without.firstYear)}, then ${pounds(without.laterYears)} a year.`
+    : '';
   $('cash-first').textContent = has ? pounds(cash.firstYear) : prompt;
   $('cash-note').textContent = has ? cashNote(f, cash) : 'Only money that leaves the budget.';
   for (const id of ['saving-first', 'cash-first']) $(id).classList.toggle('calc-figure--prompt', !has && Boolean(time));
@@ -135,7 +135,8 @@ const showRange = (f, timeReady, moneyReady) => {
     $(`${name}-payback`).textContent = hasMoney ? payback(paybackMonths(costs.setUp, saving.laterYears)) : '–';
   }
   if (timeReady && f.rangePercent !== undefined) {
-    $('range-note').textContent = `Low and high change the minutes saved, and the agent’s share, by ${decimal(f.rangePercent)}% either way. The agent’s costs stay the same.`;
+    $('range-note').textContent =
+      `Low and high change the minutes saved, and the agent’s share, by ${decimal(f.rangePercent)}% either way. The agent’s costs stay the same.`;
   }
 };
 
@@ -144,7 +145,11 @@ const showWorking = (f, time, costs) => {
   const steps = [
     ['Times the task is done a year', 'employees × how often × weeks worked', time && whole(time.itemsPerYear)],
     ['Hours spent now', 'times a year × minutes now ÷ 60, plus redoing mistakes', time && whole(time.hoursNow)],
-    ['Hours spent with the agent', 'the agent’s share at the new time, the rest at the old time, plus redoing mistakes', time && whole(time.hoursAfter)],
+    [
+      'Hours spent with the agent',
+      'the agent’s share at the new time, the rest at the old time, plus redoing mistakes',
+      time && whole(time.hoursAfter),
+    ],
     ['Hours saved before caution', 'hours now − hours with the agent', time && whole(time.hoursBeforeCaution)],
     ['Hours saved', 'after the reduction for optimism', time && whole(time.hoursSaved)],
     ['Hours in one full-time post', 'full-time hours × weeks worked', time && whole(time.hoursInOnePost)],
@@ -155,18 +160,22 @@ const showWorking = (f, time, costs) => {
     ['Potential saving, first year', 'value of time − running cost − set-up cost', saving && pounds(saving.firstYear)],
     ['Potential saving, later years', 'value of time − running cost', saving && pounds(saving.laterYears)],
   ];
-  $('working').replaceChildren(...steps.map(([name, how, answer]) => {
-    const heading = make('th', name, [make('small', how)]);
-    heading.scope = 'row';
-    return make('tr', '', [heading, make('td', answer || '–')]);
-  }));
+  $('working').replaceChildren(
+    ...steps.map(([name, how, answer]) => {
+      const heading = make('th', name, [make('small', how)]);
+      heading.scope = 'row';
+      return make('tr', '', [heading, make('td', answer || '–')]);
+    }),
+  );
 };
 
 let announceTimer;
 const announce = (text) => {
   // Wait for a pause in typing, so a screen reader hears one answer.
   clearTimeout(announceTimer);
-  announceTimer = setTimeout(() => { $('announce').textContent = text; }, 900);
+  announceTimer = setTimeout(() => {
+    $('announce').textContent = text;
+  }, 900);
 };
 
 const update = () => {

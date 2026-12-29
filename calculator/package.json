@@ -2,5 +2,7 @@
   "name": "benefits-calculator",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test"
+  }
 }

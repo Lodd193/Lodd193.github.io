@@ -33,13 +33,19 @@ export const FIELDS = {
 // Two boxes hold nothing up if they are empty: the salary without on-costs,
 // and the range for the low and high results.
 export const NEEDED_FOR_TIME = [
-  'minutesNow', 'people', 'timesEach', 'fullTimeHours', 'weeksWorked',
-  'minutesWithAgent', 'sharePercent',
-  'redoPercentNow', 'redoPercentAfter', 'redoMinutes', 'cautionPercent',
+  'minutesNow',
+  'people',
+  'timesEach',
+  'fullTimeHours',
+  'weeksWorked',
+  'minutesWithAgent',
+  'sharePercent',
+  'redoPercentNow',
+  'redoPercentAfter',
+  'redoMinutes',
+  'cautionPercent',
 ];
-export const NEEDED_FOR_MONEY = [
-  'salaryWithOnCosts', 'runningCost', 'setUpCost', 'costUpliftPercent', 'postsRemoved',
-];
+export const NEEDED_FOR_MONEY = ['salaryWithOnCosts', 'runningCost', 'setUpCost', 'costUpliftPercent', 'postsRemoved'];
 
 /** Turn what someone typed, such as "£30,000", into a number. NaN if it is not one. */
 export function readNumber(text) {

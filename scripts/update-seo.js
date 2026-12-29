@@ -48,10 +48,7 @@ const PERSON = {
     'Machine learning',
     'Python',
   ],
-  sameAs: [
-    'https://www.linkedin.com/in/richard-l-8359041b6/',
-    'https://github.com/Lodd193',
-  ],
+  sameAs: ['https://www.linkedin.com/in/richard-l-8359041b6/', 'https://github.com/Lodd193'],
 };
 
 const START = '<!-- SEO: written by scripts/update-seo.js, do not edit by hand -->';
@@ -135,27 +132,31 @@ function structuredData(info) {
   };
   if (info.page === 'index.html') return [website, PERSON];
   if (info.page === 'about.html') {
-    return [{
-      '@type': 'ProfilePage',
-      '@id': info.url,
-      url: info.url,
-      name: plain(info.title),
-      inLanguage: 'en-GB',
-      mainEntity: PERSON,
-    }];
+    return [
+      {
+        '@type': 'ProfilePage',
+        '@id': info.url,
+        url: info.url,
+        name: plain(info.title),
+        inLanguage: 'en-GB',
+        mainEntity: PERSON,
+      },
+    ];
   }
   if (info.isPost) {
-    return [{
-      '@type': 'BlogPosting',
-      headline: plain(shortTitle(info)),
-      description: plain(info.description),
-      url: info.url,
-      mainEntityOfPage: info.url,
-      image: SHARE_IMAGE.url,
-      ...(info.published && { datePublished: info.published, dateModified: info.modified }),
-      inLanguage: 'en-GB',
-      author: { '@type': 'Person', '@id': PERSON_ID, name: PERSON.name, url: `${SITE_URL}/about.html` },
-    }];
+    return [
+      {
+        '@type': 'BlogPosting',
+        headline: plain(shortTitle(info)),
+        description: plain(info.description),
+        url: info.url,
+        mainEntityOfPage: info.url,
+        image: SHARE_IMAGE.url,
+        ...(info.published && { datePublished: info.published, dateModified: info.modified }),
+        inLanguage: 'en-GB',
+        author: { '@type': 'Person', '@id': PERSON_ID, name: PERSON.name, url: `${SITE_URL}/about.html` },
+      },
+    ];
   }
   return [];
 }
