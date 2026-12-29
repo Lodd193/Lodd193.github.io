@@ -1,7 +1,7 @@
 // Publishes the posts in drafts/ whose time has come. The daily workflow runs it.
 //
 //   node scripts/check-scheduled-posts.js           moves due posts to posts/ and lists them on posts.html
-//   node scripts/check-scheduled-posts.js --check   only checks the drafts, and changes nothing
+//   node scripts/check-scheduled-posts.js --check   only checks the drafts and posts.html, and changes nothing
 //
 // Every draft is checked before anything is moved. If one has a problem, nothing is
 // published and the script fails, so the workflow stops before it changes the live site.
@@ -170,6 +170,19 @@ export function readDrafts(root) {
 }
 
 /**
+ * Splits the Writing page at the place where new posts go.
+ * @param {string} root the top folder of the site
+ * @returns {string[]} the text before and after the marker
+ */
+function splitWritingPage(root) {
+  const parts = fs.readFileSync(path.join(root, 'posts.html'), 'utf8').split(MARKER);
+  if (parts.length !== 2) {
+    throw new Error(`Nothing was published. posts.html must have this line once: ${MARKER}`);
+  }
+  return parts;
+}
+
+/**
  * Moves the due drafts to posts/ and lists them on the Writing page, newest first.
  * @param {string} root the top folder of the site
  * @param {Date} now
@@ -182,25 +195,21 @@ export function publishDuePosts(root, now) {
   const result = { published: due.map(({ file }) => file), waiting: waiting.map(({ file }) => file) };
   if (due.length === 0) return result;
 
-  const writingPage = path.join(root, 'posts.html');
-  const parts = fs.readFileSync(writingPage, 'utf8').split(MARKER);
-  if (parts.length !== 2) {
-    throw new Error(`Nothing was published. posts.html must have this line once: ${MARKER}`);
-  }
-
+  const [before, after] = splitWritingPage(root);
   const cards = due.map(({ file, meta }) => postCard(`posts/${file}`, meta)).reverse();
   for (const { file } of due) {
     const target = path.join(root, 'posts', file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.renameSync(path.join(root, 'drafts', file), target);
   }
-  fs.writeFileSync(writingPage, `${parts[0]}${MARKER}\n${cards.join('\n')}${parts[1]}`, 'utf8');
+  fs.writeFileSync(path.join(root, 'posts.html'), `${before}${MARKER}\n${cards.join('\n')}${after}`, 'utf8');
   return result;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
     if (process.argv.includes('--check')) {
+      splitWritingPage('.');
       console.log(`${readDrafts('.').length} draft(s) checked, no problems found`);
     } else {
       const { published, waiting } = publishDuePosts('.', new Date());

@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' https://richardlodderai.goatcounter.com; connect-src 'self' https://richardlodderai.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>My first GitHub Pages site | Richard Lodder</title>
   <meta name="description" content="How I set up my first GitHub Pages site, and what confused me" />
@@ -67,7 +68,7 @@
 
   <!-- Reading Progress Bar -->
   <div class="reading-progress">
-    <div class="reading-progress__bar" id="progressBar"></div>
+    <div class="reading-progress__bar"></div>
   </div>
 
   <main id="content">
@@ -180,85 +181,7 @@
     </div>
   </main>
 
-  <script>
-    // Update year
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Generate Table of Contents
-    function generateTOC() {
-      const content = document.querySelector('.article__content');
-      const headings = content.querySelectorAll('h2');
-      const toc = document.getElementById('tableOfContents');
-
-      if (headings.length === 0) {
-        toc.parentElement.style.display = 'none';
-        return;
-      }
-
-      headings.forEach((heading, index) => {
-        // Add ID to heading if it doesn't have one
-        if (!heading.id) {
-          heading.id = `section-${index}`;
-        }
-
-        // Create TOC item
-        const li = document.createElement('li');
-        li.className = 'toc__item';
-
-        const a = document.createElement('a');
-        a.className = 'toc__link';
-        a.href = `#${heading.id}`;
-        a.textContent = heading.textContent;
-
-        li.appendChild(a);
-        toc.appendChild(li);
-      });
-
-      // Highlight active section on scroll
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
-          const tocLink = document.querySelector(`.toc__link[href="#${id}"]`);
-
-          if (entry.isIntersecting) {
-            document.querySelectorAll('.toc__link').forEach(link => {
-              link.classList.remove('is-active');
-            });
-            if (tocLink) {
-              tocLink.classList.add('is-active');
-            }
-          }
-        });
-      }, { rootMargin: '-100px 0px -66%' });
-
-      headings.forEach(heading => observer.observe(heading));
-    }
-
-    // Reading Progress Bar
-    function updateReadingProgress() {
-      const progressBar = document.getElementById('progressBar');
-      const article = document.querySelector('.article__content');
-
-      if (!article || !progressBar) return;
-
-      const articleTop = article.offsetTop;
-      const articleHeight = article.offsetHeight;
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const windowHeight = window.innerHeight;
-
-      const scrollProgress = (scrollTop - articleTop + windowHeight / 2) / articleHeight;
-      const percentage = Math.min(Math.max(scrollProgress * 100, 0), 100);
-
-      progressBar.style.width = percentage + '%';
-    }
-
-    // Initialize
-    generateTOC();
-    updateReadingProgress();
-
-    // Update progress on scroll
-    window.addEventListener('scroll', updateReadingProgress);
-  </script>
+  <script src="../../../post.js"></script>
   <script src="../../../share.js"></script>
   <script src="../../../visits.js"></script>
 </body>

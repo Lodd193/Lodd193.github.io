@@ -12,7 +12,7 @@ export default [
   },
   {
     // Pages load these with a plain script tag, so they can't import or export
-    files: ['castles.js', 'forecast.js', 'script.js', 'share.js', 'visits.js', 'explainers/explainers.js'],
+    files: ['castles.js', 'forecast.js', 'post.js', 'script.js', 'share.js', 'visits.js', 'explainers/explainers.js'],
     languageOptions: { sourceType: 'script' },
   },
   {

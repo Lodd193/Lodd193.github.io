@@ -16,7 +16,7 @@ Pushing to `main` puts a change on the live site, and this repository is public.
    | `POST_DESCRIPTION` | One sentence, shown in search results and link previews |
    | `POST_LEAD_PARAGRAPH` | The opening paragraph |
 
-3. Write the post. Use `<h2>` for section headings, because the contents list is made from them.
+3. Write the post. Use `<h2>` for section headings, because the contents list is made from them. Keep the security policy at the top of the template: it stops the browser running code written inside a page, so any script or `<style>` block needs its own file.
 4. Add a card to `posts.html`, just below the comment "Add new posts here in reverse chronological order":
 
    ```html

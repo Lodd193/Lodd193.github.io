@@ -19,7 +19,8 @@ So a post goes into `drafts/` only after Rich has approved its final words. Keep
 
    The name is `YYYY-MM-DD-HH-MM-title.html`. The title uses small letters, numbers and hyphens.
 
-3. Check it, then commit and push it:
+3. Put any pictures in `images/`, not in `drafts/`. Anything in `drafts/` that isn't a post stops the job until it is moved.
+4. Check it, then commit and push it:
 
    ```bash
    node scripts/check-scheduled-posts.js --check

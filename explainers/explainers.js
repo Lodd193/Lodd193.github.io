@@ -130,7 +130,7 @@ if (film) {
     bringIntoView(film);
     playBeats(film, 1700, (beat) => {
       parts.forEach((part) => {
-        part.classList.toggle('is-now', part.dataset.beats?.split(' ').includes(String(beat)));
+        part.classList.toggle('is-now', part.dataset.beats?.split(' ').includes(String(beat)) ?? false);
       });
       if (beat !== null) return;
       film.removeAttribute('data-beat');

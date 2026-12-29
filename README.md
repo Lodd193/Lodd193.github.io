@@ -32,6 +32,10 @@ pytest
 
 GitHub runs all of these on every push (`.github/workflows/checks.yml`). Pushing to `main` publishes the site.
 
+## Security policy
+
+Every page starts with a content security policy, a tag that tells the browser to load code, styles, fonts and pictures from this site only. The one outside address is GoatCounter, which counts visits. To use anything else, change the policy in `pages.test.js` and on every page. `npm test` checks that they all match and that no page has code the policy would block. GitHub Pages can't send the kind of policy that stops other sites from showing these pages in a frame.
+
 ## What is here
 
 - `index.html`, `projects.html`, `posts.html`, `about.html`: the main pages
@@ -41,7 +45,7 @@ GitHub runs all of these on every push (`.github/workflows/checks.yml`). Pushing
 - `ai-governance.html`: how AI governance is handled in the projects
 - `calculator.html`, `calculator-guide.html`, `calculator/`: the benefits calculator and its guide (see `calculator/README.md`)
 - `explainers/`: the "AI in plain English" pages
-- `posts/`: published posts (see `BLOG-WORKFLOW.md` to add one)
+- `posts/`: published posts (see `BLOG-WORKFLOW.md` to add one). `post.js` runs on each: the contents list and the reading bar
 - `drafts/`: approved posts waiting for their date. They are public as soon as they are pushed (see `SCHEDULED_POSTS.md`)
 - `visits.js`, `privacy.html`, `vendor/`: the visit counter, the page that explains it, and the copy of its script (see `vendor/README.md`)
 - `scripts/check-scheduled-posts.js`: moves due drafts into `posts/` and adds them to the Writing page

@@ -280,6 +280,12 @@ test('the command fails loudly on a problem, and --check changes nothing', (t) =
   assert.match(check.stdout, /1 draft\(s\) checked/);
   assert.deepEqual(contents(root), before);
 
+  const noMarker = makeSite(t, { [PLACE]: goodPost });
+  fs.writeFileSync(path.join(noMarker, 'posts.html'), '<html></html>');
+  const refused = run(noMarker, '--check');
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /posts\.html must have this line once/);
+
   const publish = run(root);
   assert.equal(publish.status, 0);
   assert.match(publish.stdout, /Published: 2026\/03-march/);
