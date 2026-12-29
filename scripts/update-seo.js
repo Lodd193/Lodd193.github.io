@@ -10,8 +10,17 @@
 // Running it twice changes nothing the second time. The daily publishing
 // workflow also runs it, so scheduled posts are covered.
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+/**
+ * What the site needs to know about one page.
+ * @typedef {{
+ *   page: string, html: string, url: string, title: string, description: string, isPost: boolean,
+ *   published?: string | null, modified?: string | null,
+ * }} PageInfo
+ */
 
 const SITE_URL = 'https://richardlodder.com';
 const SITE_NAME = 'Richard Lodder';
@@ -58,32 +67,53 @@ const END = '<!-- /SEO -->';
 // "page not found" page, which search engines should not list
 const SKIP = new Set(['drafts', 'scripts', 'node_modules', 'post-template.html', '404.html']);
 
-function findPages(dir = '.') {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+/**
+ * Every published page, as a path from the top folder of the site.
+ * @param {string} root
+ * @param {string} [dir] the folder to look in, as a path from `root`
+ * @returns {string[]}
+ */
+function findPages(root, dir = '') {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
     if (SKIP.has(entry.name) || /^[._]/.test(entry.name)) return [];
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) return findPages(fullPath);
-    return entry.name.endsWith('.html') ? [fullPath.replace(/\\/g, '/')] : [];
+    const page = path.posix.join(dir, entry.name);
+    if (entry.isDirectory()) return findPages(root, page);
+    return page.endsWith('.html') ? [page] : [];
   });
 }
 
+/**
+ * The page's address on the live site.
+ * @param {string} page
+ */
 function pageUrl(page) {
   // A folder's own page is known by the folder's address, so "explainers/index.html" is "explainers/"
   const address = page.replace(/(^|\/)index\.html$/, '$1');
   return `${SITE_URL}/${address.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-// "11 May 2026" becomes "2026-05-11"
-function toIsoDate(text) {
+/**
+ * Finds the first date in some text, so "11 May 2026" becomes "2026-05-11". `null` if there isn't a real one.
+ * @param {string} text
+ * @returns {string | null}
+ */
+export function toIsoDate(text) {
   const match = text.match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/);
   if (!match) return null;
   const month = 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(match[2]) / 3 + 1;
   if (!Number.isInteger(month) || month < 1) return null;
-  return `${match[3]}-${String(month).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+  const iso = `${match[3]}-${String(month).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+  // JavaScript reads 30 February as 2 March, so check that the date comes back unchanged
+  const date = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(iso) ? iso : null;
 }
 
-// The published date comes first in a post's details line. "Rewritten" or
-// "Updated" followed by a date gives the date it was last changed.
+/**
+ * The published date comes first in a post's details line. "Rewritten" or
+ * "Updated" followed by a date gives the date it was last changed.
+ * @param {string} html
+ * @returns {{ published?: string | null, modified?: string | null }}
+ */
 function postDates(html) {
   const line = html.match(/<p class="article__meta">([\s\S]*?)<\/p>/);
   if (!line) return {};
@@ -93,8 +123,14 @@ function postDates(html) {
   return { published, modified: changed ? toIsoDate(changed[1]) : published };
 }
 
-function readPage(page) {
-  const html = fs.readFileSync(page, 'utf8');
+/**
+ * Reads one page. Returns `null` for a page with no title or description.
+ * @param {string} root
+ * @param {string} page
+ * @returns {PageInfo | null}
+ */
+function readPage(root, page) {
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
   const title = html.match(/<title>([\s\S]*?)<\/title>/);
   const description = html.match(/<meta name="description" content="([^"]*)"/);
   if (!title || !description) {
@@ -113,14 +149,24 @@ function readPage(page) {
   };
 }
 
-// The titles and descriptions are already escaped for HTML; structured data needs plain text.
+/**
+ * The titles and descriptions are already escaped for HTML; structured data needs plain text.
+ * @param {string} text
+ */
 function plain(text) {
+  /** @type {Record<string, string>} */
   const entities = { '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>', '&nbsp;': ' ', '&amp;': '&' };
   return text.replace(/&(?:quot|#39|lt|gt|nbsp|amp);/g, (entity) => entities[entity]);
 }
 
+/** The title without the site's name. @param {PageInfo} info */
 const shortTitle = (info) => info.title.split(' | ')[0];
 
+/**
+ * The facts search engines read, for the pages that have some.
+ * @param {PageInfo} info
+ * @returns {object[]}
+ */
 function structuredData(info) {
   const website = {
     '@type': 'WebSite',
@@ -161,6 +207,10 @@ function structuredData(info) {
   return [];
 }
 
+/**
+ * The tags for one page, with the comments around them.
+ * @param {PageInfo} info
+ */
 function seoBlock(info) {
   // Posts are shared under their own title. Other inner pages add the name, because "About" alone says little.
   let shareTitle = info.title;
@@ -191,7 +241,12 @@ function seoBlock(info) {
   return lines.map((line) => `  ${line}`).join('\n');
 }
 
-function updatePage(info) {
+/**
+ * Writes a page's tags. Returns true if that changed the file.
+ * @param {string} root
+ * @param {PageInfo} info
+ */
+function updatePage(root, info) {
   const from = info.html.indexOf(START);
   const to = info.html.indexOf(END);
   if ((from === -1) !== (to === -1)) throw new Error(`${info.page} has only one of the two SEO comments`);
@@ -206,10 +261,11 @@ function updatePage(info) {
     updated = info.html.replace('</head>', () => `${block}${eol}</head>`);
   }
   if (updated === info.html) return false;
-  fs.writeFileSync(info.page, updated, 'utf8');
+  fs.writeFileSync(path.join(root, info.page), updated, 'utf8');
   return true;
 }
 
+/** @param {PageInfo[]} pages */
 function sitemap(pages) {
   const entries = pages.map(({ url, modified }) => {
     const date = modified ? `\n    <lastmod>${modified}</lastmod>` : '';
@@ -218,9 +274,24 @@ function sitemap(pages) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
 }
 
-const pages = findPages().sort().map(readPage).filter(Boolean);
-// Home first, then the rest in alphabetical order
-pages.sort((a, b) => (b.page === 'index.html') - (a.page === 'index.html'));
-const changed = pages.filter(updatePage);
-fs.writeFileSync('sitemap.xml', sitemap(pages), 'utf8');
-console.log(`Checked ${pages.length} pages, updated ${changed.length}, wrote sitemap.xml`);
+/**
+ * Updates every page and sitemap.xml.
+ * @param {string} root the top folder of the site
+ * @returns {{ checked: number, changed: string[] }}
+ */
+export function updateSite(root) {
+  const pages = findPages(root)
+    .sort()
+    .map((page) => readPage(root, page))
+    .filter((info) => info !== null);
+  // Home first, then the rest in alphabetical order
+  pages.sort((a, b) => Number(b.page === 'index.html') - Number(a.page === 'index.html'));
+  const changed = pages.filter((info) => updatePage(root, info)).map((info) => info.page);
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap(pages), 'utf8');
+  return { checked: pages.length, changed };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const { checked, changed } = updateSite('.');
+  console.log(`Checked ${checked} pages, updated ${changed.length}, wrote sitemap.xml`);
+}

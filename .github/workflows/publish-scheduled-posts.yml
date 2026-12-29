@@ -2,47 +2,53 @@ name: Publish Scheduled Posts
 
 on:
   schedule:
-    # Run once a day at 07:05 UTC
+    # Run once a day at 07:05 UTC. GitHub can start it several hours late.
     - cron: '5 7 * * *'
   workflow_dispatch: # Allow manual triggering
 
 permissions:
   contents: write # Lets the job save the published posts
 
+# Two runs at once could publish the same post twice
+concurrency:
+  group: publish-scheduled-posts
+  cancel-in-progress: false
+
 jobs:
   publish:
+    # Run from another branch, this would push to that branch, not to the live site
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
+    # This job can change the live site, so it installs no packages. The scripts and their tests need only Node.
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20'
+          node-version: '24'
 
-      - name: Check for posts ready to publish
-        id: check_posts
-        run: |
-          echo "Checking for scheduled posts ready to publish..."
-          node scripts/check-scheduled-posts.js
+      - name: Test the publishing scripts
+        run: node --test scripts/*.test.js
+
+      - name: Publish the posts that are due
+        run: node scripts/check-scheduled-posts.js
 
       - name: Update the sitemap and the search and sharing tags
         run: node scripts/update-seo.js
 
       - name: Commit and push if anything changed
         run: |
+          # Only pages and the sitemap, which is all that the scripts change
+          git add --all -- '*.html' sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing to publish"
+            exit 0
+          fi
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-
-          if [[ -n $(git status -s) ]]; then
-            git add -A
-            git commit -m "Publish scheduled posts and update search details" -m "Published by GitHub Actions scheduled workflow"
-            git push
-            echo "✅ Changes published successfully"
-          else
-            echo "ℹ️ Nothing to publish"
-          fi
+          git commit -m "Publish scheduled posts and update search details" -m "Published by GitHub Actions scheduled workflow"
+          git push

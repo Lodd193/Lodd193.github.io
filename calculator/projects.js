@@ -2,10 +2,42 @@
 // run the same check, so a mistake is found before it reaches the site.
 import { getJson } from './format.js';
 
-const isText = (x) => typeof x === 'string' && x.trim() !== '';
-const isAmount = (x) => Number.isFinite(x) && x >= 0;
+/**
+ * A figure in a project file, and where it came from.
+ * @typedef {{ value: number, type: 'example' | 'estimate' | 'measured', source: string }} Figure
+ *
+ * @typedef {{
+ *   version: number, status: 'draft' | 'frozen', frozen_on: string | null, reason: string,
+ *   baseline: {
+ *     minutes_now: Figure, people: Figure, times_each: Figure, weeks_worked: Figure,
+ *     period: import('./formulas.js').Period,
+ *   },
+ *   forecast: {
+ *     minutes_with_agent: Figure, share_percent: Figure, caution_percent: Figure,
+ *     running_cost_per_year: Figure, set_up_cost: Figure,
+ *   },
+ * }} Version
+ *
+ * @typedef {{
+ *   start: string, end: string, items: number, minutes_per_item: number, test_data: boolean, note: string,
+ * }} Result
+ *
+ * @typedef {{
+ *   format_version: number, project: string, task: string, starts: string, ends: string,
+ *   versions: Version[], results: Result[], not_in_pounds: string[],
+ * }} Project
+ */
 
-/** True for a real date written like 2027-02-01, and false for 2027-02-30. */
+/** @type {(x: unknown) => boolean} */
+const isText = (x) => typeof x === 'string' && x.trim() !== '';
+/** @type {(x: unknown) => boolean} */
+const isAmount = (x) => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+
+/**
+ * True for a real date written like 2027-02-01, and false for 2027-02-30.
+ * @param {string} text
+ * @returns {boolean}
+ */
 export function isDate(text) {
   if (!/^\d{4}-\d\d-\d\d$/.test(text)) return false;
   const time = Date.parse(text);
@@ -15,9 +47,15 @@ export function isDate(text) {
 const BASELINE = ['minutes_now', 'people', 'times_each', 'weeks_worked'];
 const FORECAST = ['minutes_with_agent', 'share_percent', 'caution_percent', 'running_cost_per_year', 'set_up_cost'];
 
-/** Returns a list of problems in plain words. An empty list means the file is fine. */
+/**
+ * Returns a list of problems in plain words. An empty list means the file is fine.
+ * @param {any} project What the file holds. Nothing about it can be relied on yet.
+ * @returns {string[]}
+ */
 export function findProblems(project) {
+  /** @type {string[]} */
   const problems = [];
+  /** @type {(ok: boolean, message: string) => void} */
   const check = (ok, message) => {
     if (!ok) problems.push(message);
   };
@@ -29,7 +67,7 @@ export function findProblems(project) {
   check(Array.isArray(project.results), 'results must be a list, even if it is empty');
   if (problems.length > 0) return problems;
 
-  project.versions.forEach((version, i) => {
+  project.versions.forEach((/** @type {any} */ version, /** @type {number} */ i) => {
     const where = `version ${i + 1}`;
     check(version.version === i + 1, `${where}: version must be ${i + 1}`);
     check(['draft', 'frozen'].includes(version.status), `${where}: status must be draft or frozen`);
@@ -40,6 +78,7 @@ export function findProblems(project) {
       `${where}: period must be day, week, month or year`,
     );
 
+    /** @type {(figure: any, name: string) => void} */
     const checkFigure = (figure, name) => {
       check(isAmount(figure?.value), `${where}: ${name} needs a value of 0 or more`);
       check(['example', 'estimate', 'measured'].includes(figure?.type), `${where}: ${name} needs a type`);
@@ -49,7 +88,7 @@ export function findProblems(project) {
     FORECAST.forEach((name) => checkFigure(version.forecast?.[name], name));
   });
 
-  project.results.forEach((result, i) => {
+  project.results.forEach((/** @type {any} */ result, /** @type {number} */ i) => {
     const where = `result ${i + 1}`;
     const datesAreReal = isDate(result.start) && isDate(result.end);
     check(datesAreReal, `${where}: start and end must be real dates`);
@@ -62,10 +101,15 @@ export function findProblems(project) {
   return problems;
 }
 
-/** Every usable project, by file name. A file with problems is left out. */
+/**
+ * Every usable project, by file name. A file with problems is left out.
+ * @returns {Promise<Record<string, Project>>}
+ */
 export async function loadProjects() {
+  /** @type {string[]} */
   const files = await getJson('projects/index.json');
   const loaded = await Promise.all(files.map((file) => getJson(`projects/${file}`)));
+  /** @type {Record<string, Project>} */
   const projects = {};
   files.forEach((file, i) => {
     const problems = findProblems(loaded[i]);

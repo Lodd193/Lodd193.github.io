@@ -13,7 +13,7 @@ Works out the staff time an AI agent could save, what that time is worth, and ho
 | `projects.js` | Loads the project files and checks each one is complete |
 | `guide.js` | Shows each project's forecast and results on the guide |
 | `page.js` | Reads the boxes, calls the sums and shows the answers |
-| `formulas.test.js` | Automatic tests. Run `npm test` in this folder |
+| `formulas.test.js` | Automatic tests. Run `npm test` from the root of the repo |
 | `projects/` | One file for each project, listed in `projects/index.json` |
 
 ## Try it on your computer
@@ -24,7 +24,7 @@ From the root of the repo, run `python -m http.server`, then open <http://localh
 
 1. Copy `projects/shared-inbox-agent.json`, rename it and change the details.
 2. Add the new file name to `projects/index.json`.
-3. Run `npm test`. It checks that nothing is missing and that no staff costs are included.
+3. Run `npm test` from the root of the repo. It checks that nothing is missing and that no staff costs are included.
 
 Everything in these files is public. Each figure needs a `type`: `example` (made up), `estimate` or `measured`.
 

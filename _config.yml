@@ -1,4 +1,5 @@
-# Files kept in the repo but not published on the site
+# Files kept in the repo but not published on the site.
+# The repo is public, so anyone can still read them on GitHub, drafts included.
 exclude:
   - README.md
   - BLOGGING-PLAN.md
@@ -7,13 +8,16 @@ exclude:
   - POST-TEMPLATE.txt
   - SCHEDULED_POSTS.md
   - post-template.html
-  - new-post.sh
-  - new-post.ps1
+  - drafts
   - scripts
   - calculator/README.md
-  - calculator/package.json
   - calculator/formulas.test.js
-  - drafts
+  - vendor/README.md
+  - visits.test.js
+  - eslint.config.js
+  - tsconfig.json
   - package.json
   - package-lock.json
   - node_modules
+  - pyproject.toml
+  - requirements-dev.txt

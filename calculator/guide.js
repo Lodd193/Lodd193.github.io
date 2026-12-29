@@ -4,9 +4,18 @@ import { workOutTime, compareWithForecast } from './formulas.js';
 import { whole, decimal, date, make } from './format.js';
 import { loadProjects } from './projects.js';
 
+/** @typedef {import('./projects.js').Project} Project */
+/** @typedef {import('./projects.js').Version} Version */
+/** @typedef {import('./projects.js').Figure} Figure */
+
+/** @type {(text: string) => string} */
 const lowerFirst = (text) => text[0].toLowerCase() + text.slice(1);
 
-/** The forecast in one version of a project's file, in hours a year. */
+/**
+ * The forecast in one version of a project's file, in hours a year.
+ * @param {Version} version
+ * @returns {number}
+ */
 const forecastHours = ({ baseline, forecast }) =>
   workOutTime({
     minutesNow: baseline.minutes_now.value,
@@ -14,7 +23,7 @@ const forecastHours = ({ baseline, forecast }) =>
     timesEach: baseline.times_each.value,
     period: baseline.period,
     weeksWorked: baseline.weeks_worked.value,
-    fullTimeHours: FIELDS.fullTimeHours.start,
+    fullTimeHours: /** @type {number} */ (FIELDS.fullTimeHours.start),
     minutesWithAgent: forecast.minutes_with_agent.value,
     sharePercent: forecast.share_percent.value,
     cautionPercent: forecast.caution_percent.value,
@@ -24,9 +33,15 @@ const forecastHours = ({ baseline, forecast }) =>
   }).hoursSaved;
 
 const typeWord = { example: 'made up', estimate: 'estimate', measured: 'measured' };
+/** @type {(figure: Figure, unit: string) => string} */
 const withType = (figure, unit) => `${decimal(figure.value)}${unit} (${typeWord[figure.type]})`;
 
-/** A table that becomes a list of labelled lines on a phone (see calculator.css). */
+/**
+ * A table that becomes a list of labelled lines on a phone (see calculator.css).
+ * @param {string} name
+ * @param {string[]} headings
+ * @param {string[][]} rows
+ */
 const table = (name, headings, rows) => {
   const caption = make('caption', name);
   caption.className = 'calc-hidden';
@@ -52,8 +67,13 @@ const table = (name, headings, rows) => {
   return element;
 };
 
-/** One project's forecast versions and results. Visitors cannot edit these. */
+/**
+ * One project's forecast versions and results. Visitors cannot edit these.
+ * @param {Project} project
+ * @returns {HTMLElement[]}
+ */
 const projectRecord = (project) => {
+  /** @type {HTMLElement[]} */
   const parts = [
     make('h3', project.project),
     make('p', `${project.task} It starts when ${lowerFirst(project.starts)} It ends when ${lowerFirst(project.ends)}`),
@@ -65,7 +85,7 @@ const projectRecord = (project) => {
   parts.push(make('h4', 'Forecast'));
   const versions = project.versions.map((v) => [
     `Version ${v.version}`,
-    v.status === 'frozen' ? `Frozen on ${date(v.frozen_on)}` : 'Draft',
+    v.status === 'frozen' && v.frozen_on ? `Frozen on ${date(v.frozen_on)}` : 'Draft',
     withType(v.baseline.minutes_now, ' minutes'),
     withType(v.forecast.minutes_with_agent, ' minutes'),
     `${whole(forecastHours(v))} hours a year`,
@@ -78,7 +98,7 @@ const projectRecord = (project) => {
   if (project.results.length > 0) {
     parts.push(make('h4', 'Measured results'));
     // Always compare with the first version, and with the newest if it changed.
-    const compareTo = [...new Set([project.versions[0], project.versions.at(-1)])];
+    const compareTo = [...new Set([project.versions[0], project.versions[project.versions.length - 1]])];
     for (const result of project.results) {
       const rows = compareTo.map((v) => {
         const c = compareWithForecast(v.baseline.minutes_now.value, forecastHours(v), result);
@@ -114,7 +134,7 @@ const projectRecord = (project) => {
   return parts;
 };
 
-const box = document.getElementById('record');
+const box = /** @type {HTMLElement} */ (document.getElementById('record'));
 try {
   const projects = await loadProjects();
   box.replaceChildren(...Object.values(projects).flatMap(projectRecord));
