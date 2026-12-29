@@ -1,0 +1,13 @@
+# Settings for the checks on the Python in scripts/. The site itself doesn't need Python.
+[tool.ruff.lint]
+extend-select = ["ANN", "B", "D", "I", "UP"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+strict = true
+files = ["scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts"]
