@@ -34,7 +34,9 @@ GitHub runs all of these on every push (`.github/workflows/checks.yml`). Pushing
 
 ## Security policy
 
-Every page starts with a content security policy, a tag that tells the browser to load code, styles, fonts and pictures from this site only. The one outside address is GoatCounter, which counts visits. To use anything else, change the policy in `pages.test.js` and on every page. `npm test` checks that they all match and that no page has code the policy would block. GitHub Pages can't send the kind of policy that stops other sites from showing these pages in a frame.
+Every page starts with a content security policy, a tag that tells the browser to load code, styles, fonts and pictures from this site only. The one outside address is GoatCounter, which counts visits. To use anything else, change the policy in `pages.test.js` and on every page. `npm test` checks that they all match and that no page has code the policy would block. The daily publishing job runs the same check on drafts.
+
+The policy can't do two things here: stop other sites from showing these pages in a frame, or report what it blocks. Both need a header from the server, and GitHub Pages doesn't let us set one.
 
 ## What is here
 

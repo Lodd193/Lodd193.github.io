@@ -31,8 +31,9 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Test the publishing scripts
-        run: node --test scripts/*.test.js
+      # Includes pages.test.js, which reads the drafts too. A draft without the security policy stops the job here.
+      - name: Test the scripts and check every page and draft
+        run: node --test
 
       - name: Publish the posts that are due
         run: node scripts/check-scheduled-posts.js

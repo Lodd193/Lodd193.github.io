@@ -24,6 +24,7 @@ So a post goes into `drafts/` only after Rich has approved its final words. Keep
 
    ```bash
    node scripts/check-scheduled-posts.js --check
+   npm test
    ```
 
 ## When it is published
@@ -35,7 +36,7 @@ So a post goes into `drafts/` only after Rich has approved its final words. Keep
 
 ## What the job does
 
-1. Tests its own scripts, and stops if a test fails.
+1. Runs every test, and stops if one fails. The tests also check that each page and draft has the security policy.
 2. Checks every draft, including those that aren't due yet. If one has a problem, it publishes nothing.
 3. Moves each due post from `drafts/` to `posts/` and adds it to the top of the list on the Writing page.
 4. Updates `sitemap.xml` and each page's search and sharing tags.
@@ -49,7 +50,8 @@ The job refuses a draft if:
 - a live post already has the same name
 - it still has words from the template, such as `POST_TITLE`
 - it has no title, heading, description or reading time
-- the date it shows isn't the date in its file name.
+- the date it shows isn't the date in its file name
+- it doesn't have the security policy from `post-template.html`, or it has code or styles that the policy would block.
 
 ## If a post doesn't appear
 
