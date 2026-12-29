@@ -1,0 +1,74 @@
+/* The three graphics in the topic modelling post. Movement and the Replay button come from explainers/explainers.css */
+
+.graphic :is(p, ul, ol, li, dl, dd) { max-width: none; margin: 0; padding: 0; list-style: none; }
+.graphic figcaption { margin: 0 0 0.8rem; color: var(--ink); font: 500 1.6rem/1.15 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
+.graphic .picture { padding: clamp(1rem, 3vw, 1.6rem); }
+.graphic .picture b { font-weight: 700; }
+
+/* Code, closed until someone opens it. It looks like the opening sections in the guides */
+.code { margin: 1.4rem 0; border-block: 1px solid var(--rule); }
+.code summary { padding-block: 1.1rem 0.95rem; font-size: var(--large); font-weight: 700; cursor: pointer; }
+.code summary:hover { text-decoration: underline; }
+@media print { .code::details-content { content-visibility: visible; } }
+
+/* What each colour means, the same in all three graphics */
+.parking { background: #d6edc8; }
+.food { background: #dcd3f1; }
+.differs { background: #f3b4b4; }
+
+/* 1. Complaints, then topics, then how much of each topic is in each complaint */
+.picture--topics { background: #edf3f9; }
+.complaints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.graphic .complaints li { padding: 0.8rem 0.9rem 0.65rem; border-radius: 6px; background: #fff; }
+.complaints b { display: block; margin-bottom: 0.3rem; }
+.complaints .colour { padding: 0.15em 0.2em 0; border-radius: 4px; font-weight: 700; }
+.graphic .then { position: relative; margin: 0.9rem 0; padding-left: 2rem; font-size: 1rem; font-weight: 700; }
+.then::before { content: ''; position: absolute; left: 0.35rem; top: 0.15rem; width: 1.1rem; height: 1.1rem; background: var(--blue); clip-path: polygon(40% 0, 60% 0, 60% 50%, 100% 50%, 50% 100%, 0 50%, 40% 50%); }
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.graphic .topics li { padding: 0.8rem 0.9rem 0.65rem; border-radius: 6px; }
+.topics b { display: block; font: 600 1.4rem/1.2 var(--serif); }
+.graphic .mixes li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.8rem; align-items: center; }
+.graphic .mixes li + li { margin-top: 0.5rem; }
+.mix { display: flex; overflow: hidden; border-radius: 6px; }
+.mix span { flex: 0 0 var(--share); padding: 0.6rem 0.7rem 0.4rem; white-space: nowrap; }
+.graphic .names { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 2px solid var(--rule); }
+
+/* 2. How often each word appears, with the words that are in almost every complaint crossed out */
+.picture--words { background: var(--ink); color: #fff; }
+.graphic .words li { display: grid; grid-template-columns: 6rem 1fr; gap: 0.8rem; align-items: center; }
+.graphic .words li + li { margin-top: 0.45rem; }
+.words i { display: block; width: calc(var(--count) * 10%); padding: 0.4rem 0.6rem 0.25rem; border-radius: 4px; color: var(--ink); font-style: normal; font-weight: 700; text-align: right; transform-origin: left; }
+.words i.common { display: flex; justify-content: space-between; }
+.words .bar { transition: scale 0.9s ease; }
+.words .bar:not(.on) { scale: 0 1; }
+.words i.common { background: #c5d3e6; }
+.words .gone { transition: opacity 0.6s ease; }
+.words .gone.on { opacity: 0.6; }
+.words .gone.on b { text-decoration: line-through; text-decoration-thickness: 2px; }
+.graphic .cut { margin: 1.1rem 0; font-size: 1rem; font-weight: 700; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); gap: 0.8rem; color: var(--ink); }
+.graphic .results div { padding: 0.8rem 0.9rem 0.65rem; border-radius: 6px; }
+.graphic .results .common { background: #c5d3e6; }
+.results dd { font: 600 1.4rem/1.2 var(--serif); }
+.graphic .results dd + dd { margin-top: 0.3rem; font: 400 var(--small)/1.4 'Overpass', sans-serif; }
+
+/* 3. Two sentences tipped into bags, where the order of the words is lost */
+.picture--bags { background: #dcebf8; }
+.bags { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.8rem, 4vw, 2.5rem); }
+.bags > div { display: flex; flex-direction: column; }
+.graphic .sentence { padding: 0.8rem 0.9rem 0.65rem; border-radius: 14px 14px 14px 4px; background: #fff; font-size: 1rem; font-weight: 700; }
+.graphic .bags .then { font-size: var(--small); }
+.graphic .bag { display: flex; flex: 1; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0.7rem 0.6rem; min-height: 10rem; padding: 1.8rem 0.7rem 1.2rem; border-top: 0.9rem solid #0f3a78; border-radius: 0.6rem 0.6rem 2.2rem 2.2rem; background: var(--blue); }
+.graphic .bag li { padding: 0.45rem 0.7rem 0.3rem; border-radius: 4px; background: #fff; font-weight: 700; rotate: var(--tilt); }
+.graphic .bag .differs { background: #f3b4b4; }
+.graphic .verdict { display: grid; gap: 0.6rem; margin-top: 1.2rem; }
+.graphic .verdict p { padding: 0.8rem 0.9rem 0.65rem; border-radius: 6px; background: #fff; }
+.graphic .aside { margin-top: 0.9rem; }
+.verdict b { display: block; font: 600 1.4rem/1.2 var(--serif); }
+
+@media (max-width: 560px) {
+  .complaints { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .graphic .mixes li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .mix span { padding-inline: 0.5rem; }
+  .graphic .bag { gap: 0.6rem 0.4rem; }
+}

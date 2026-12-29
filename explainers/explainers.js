@@ -63,7 +63,7 @@ function playWhenSeen(picture) {
 
 // Put a button under a picture, to play it again (or for the first time, with reduced motion)
 function addReplayButton(picture) {
-  const step = picture.closest('.step').querySelector('h4').lastChild.textContent;
+  const step = picture.dataset.name || picture.closest('.step').querySelector('h4').lastChild.textContent;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'replay';
@@ -91,8 +91,9 @@ document.querySelectorAll('[data-scene]').forEach((picture) => {
 });
 
 // The whole process plays when the visitor presses the button, then rests on the finished picture.
-{
-  const film = document.querySelector('.film');
+// Posts use the small pictures only, so they have no film.
+const film = document.querySelector('.film');
+if (film) {
   const button = document.querySelector('[data-play]');
   const parts = [...document.querySelectorAll('.parts > li')];
 

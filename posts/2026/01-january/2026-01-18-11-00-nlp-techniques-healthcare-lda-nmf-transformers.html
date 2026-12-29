@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning topic modelling: LDA, NMF and Clinical BERT for healthcare text | Richard Lodder</title>
+  <meta name="description" content="Comparing LDA and NMF for topic modelling on AI-generated healthcare complaints, fine-tuning thematic analysis, and exploring Clinical BERT transformers for healthcare text" />
+  <link rel="stylesheet" href="../../../styles.css" />
+  <link rel="stylesheet" href="../../../explainers/explainers.css" />
+  <link rel="stylesheet" href="../../../posts/topic-modelling.css" />
+  <link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../favicon.png">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+  <!-- SEO: written by scripts/update-seo.js, do not edit by hand -->
+  <link rel="canonical" href="https://richardlodder.com/posts/2026/01-january/2026-01-18-11-00-nlp-techniques-healthcare-lda-nmf-transformers.html" />
+  <meta property="og:site_name" content="Richard Lodder" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Learning topic modelling: LDA, NMF and Clinical BERT for healthcare text" />
+  <meta property="og:description" content="Comparing LDA and NMF for topic modelling on AI-generated healthcare complaints, fine-tuning thematic analysis, and exploring Clinical BERT transformers for healthcare text" />
+  <meta property="og:url" content="https://richardlodder.com/posts/2026/01-january/2026-01-18-11-00-nlp-techniques-healthcare-lda-nmf-transformers.html" />
+  <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Learning topic modelling: LDA, NMF and Clinical BERT for healthcare text",
+        "description": "Comparing LDA and NMF for topic modelling on AI-generated healthcare complaints, fine-tuning thematic analysis, and exploring Clinical BERT transformers for healthcare text",
+        "url": "https://richardlodder.com/posts/2026/01-january/2026-01-18-11-00-nlp-techniques-healthcare-lda-nmf-transformers.html",
+        "mainEntityOfPage": "https://richardlodder.com/posts/2026/01-january/2026-01-18-11-00-nlp-techniques-healthcare-lda-nmf-transformers.html",
+        "image": "https://richardlodder.com/images/share-card.jpg",
+        "datePublished": "2026-01-18",
+        "dateModified": "2026-12-29",
+        "inLanguage": "en-GB",
+        "author": {
+          "@type": "Person",
+          "@id": "https://richardlodder.com/#richard-lodder",
+          "name": "Richard Lodder",
+          "url": "https://richardlodder.com/about.html"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO -->
+</head>
+<body class="sky-top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../../../index.html" class="brand__link">Richard Lodder <span class="brand__letters">MBA, MSc, PG Dip</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html" class="nav__link">Home</a>
+        <a href="../../../projects.html" class="nav__link">Projects</a>
+        <a href="../../../explainers/index.html" class="nav__link">Guides</a>
+        <a href="../../../posts.html" class="nav__link is-active" aria-current="true">Writing</a>
+        <a href="../../../about.html" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress">
+    <div class="reading-progress__bar" id="progress-bar"></div>
+  </div>
+
+  <main id="content">
+    <article class="article">
+      <header class="sky article__header">
+        <div class="container page-head">
+          <h1>Learning topic modelling: LDA, NMF and Clinical BERT for healthcare text</h1>
+          <p class="article__meta"><span><time datetime="2026-01-18">18 Jan 2026</time></span> <span>Updated <time datetime="2026-12-29">29 December 2026</time></span> <span>8 min read</span> <span>Learning</span></p>
+          <p class="article__lead">
+            I built a proof of concept NLP system to analyse patient complaints, and honestly, I thought I'd just use some basic scikit-learn and be done in a day. Turns out topic modelling is way more nuanced than I expected. I spent weeks comparing LDA and NMF, fine-tuning parameters, and then looking into transformer models like Clinical BERT. Here's what I learned about making sense of healthcare text data.
+          </p>
+        </div>
+      </header>
+
+      <div class="container article__body">
+        <!-- Contents and post details: beside the post on a wide screen, under the introduction on a phone -->
+        <aside class="sidebar">
+          <div class="sidebar__inner">
+            <!-- Table of Contents -->
+            <div class="sidebar__section">
+              <h2 class="sidebar__title">Contents</h2>
+              <nav class="toc">
+                <ul>
+                  <li class="toc__item"><a href="#the-problem" class="toc__link">The problem</a></li>
+                  <li class="toc__item"><a href="#starting-with-lda" class="toc__link">Starting with LDA</a></li>
+                  <li class="toc__item"><a href="#fine-tuning-the-analysis" class="toc__link">Fine-tuning the analysis</a></li>
+                  <li class="toc__item"><a href="#enter-nmf" class="toc__link">Enter NMF</a></li>
+                  <li class="toc__item"><a href="#theme-coherence-testing" class="toc__link">Choosing the number of topics</a></li>
+                  <li class="toc__item"><a href="#looking-ahead" class="toc__link">Transformer models</a></li>
+                  <li class="toc__item"><a href="#clinical-bert" class="toc__link">Clinical BERT</a></li>
+                  <li class="toc__item"><a href="#what-i-learned" class="toc__link">What I learned</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <!-- Post Meta -->
+            <div class="sidebar__section">
+              <h2 class="sidebar__title">Post details</h2>
+              <div class="post-meta">
+                <div class="post-meta__item">Published 18 Jan 2026</div>
+                <div class="post-meta__item">Updated 29 December 2026</div>
+                <div class="post-meta__item">8 minute read</div>
+                <div class="post-meta__item">Category: Learning</div>
+                <div class="post-meta__item">Tags: NLP, Healthcare, Machine Learning, LDA, NMF, BERT, Transformers</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="article__content">
+          <h2 id="the-problem">The problem</h2>
+          <p>
+            I needed to build an analytics system for patient feedback, designed to bring together three sources: the Friends and Family Test (FFT), the Patient Advice and Liaison Service (PALS) and formal complaints. The goal was to extract themes from large amounts of text so healthcare leadership could identify systemic issues and prioritise what to fix. I built this as a proof of concept using AI-generated cases, not real patient records, so the themes below show how the method works and aren't findings about real care.
+          </p>
+          <p>
+            The constraints for real use were strict: all processing had to happen on site, to meet information governance rules, no cloud APIs, and the system needed to work without internet connectivity. Real patient data couldn't just be sent to a cloud AI service. I had to build something that worked entirely locally.
+          </p>
+
+          <h2 id="starting-with-lda">Starting with LDA</h2>
+          <p>
+            I started with Latent Dirichlet Allocation (LDA). It's been around since 2003, so there's tons of documentation. LDA is a probabilistic model: it assumes documents are mixtures of topics, and topics are mixtures of words.
+          </p>
+
+          <h3>How LDA works</h3>
+          <p>
+            LDA works backwards from what you'd expect. It assumes:
+          </p>
+          <ol>
+            <li>Each document has a distribution of topics (e.g., 60% Topic A, 40% Topic B)</li>
+            <li>Each topic has a distribution of words (e.g., Topic A: "nurse" 15%, "care" 12%, "ward" 8%)</li>
+            <li>By looking at the actual words in your documents, you can infer what the topics must be</li>
+          </ol>
+          <figure class="graphic">
+            <figcaption>Made-up example: finding two topics in three complaints</figcaption>
+            <p class="hide">Diagram in three stages. Words in three complaints are coloured by subject, the coloured words are grouped into two topics, and a bar shows how much of each topic is in each complaint.</p>
+            <div class="picture picture--topics" data-scene data-name="finding two topics in three complaints">
+              <ul class="complaints">
+                <li><b>Complaint 1</b> I got a <span class="colour parking on" data-from="1">parking</span> <span class="colour parking on" data-from="1">ticket</span> because I couldn't find a <span class="colour parking on" data-from="1">space</span>.</li>
+                <li><b>Complaint 2</b> The <span class="colour food on" data-from="1">café</span> was busy and my <span class="colour food on" data-from="1">meal</span> was <span class="colour food on" data-from="1">cold</span>.</li>
+                <li><b>Complaint 3</b> The <span class="colour parking on" data-from="1">ticket</span> machine was slow and every <span class="colour parking on" data-from="1">parking</span> <span class="colour parking on" data-from="1">space</span> was full. Then the <span class="colour food on" data-from="1">café</span> had no hot <span class="colour food on" data-from="1">meal</span> left.</li>
+              </ul>
+              <p class="then pop on" data-from="2">LDA finds words that tend to appear together</p>
+              <ul class="topics">
+                <li class="parking pop on" data-from="2"><b>Topic A</b> parking, ticket, space</li>
+                <li class="food pop on" data-from="2"><b>Topic B</b> café, meal, cold</li>
+              </ul>
+              <p class="then pop on" data-from="3">It works out how much of each topic is in each complaint</p>
+              <ul class="mixes">
+                <li class="pop on" data-from="3"><b>Complaint 1</b> <span class="mix"><span class="parking" style="--share: 100%">Mostly Topic A</span></span></li>
+                <li class="pop on" data-from="3"><b>Complaint 2</b> <span class="mix"><span class="food" style="--share: 100%">Mostly Topic B</span></span></li>
+                <li class="pop on" data-from="3"><b>Complaint 3</b> <span class="mix"><span class="parking" style="--share: 60%">60% Topic A</span><span class="food" style="--share: 40%">40% Topic B</span></span></li>
+              </ul>
+              <p class="names pop on" data-from="4">LDA only gives you the lists of words. It takes a person to see that Topic A is about parking and Topic B is about food.</p>
+            </div>
+          </figure>
+          <p>
+            With scikit-learn, it's pretty straightforward to get started:
+          </p>
+          <details class="code">
+          <summary>Python code: finding ten topics with LDA</summary>
+          <pre><code>from sklearn.decomposition import LatentDirichletAllocation
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Vectorize the text
+vectorizer = TfidfVectorizer(max_features=500, ngram_range=(1, 3))
+text_vectors = vectorizer.fit_transform(complaints_text)
+
+# Apply LDA
+lda_model = LatentDirichletAllocation(
+    n_components=10,  # number of topics
+    random_state=42
+)
+lda_topics = lda_model.fit_transform(text_vectors)</code></pre>
+          <p>
+            <strong>A note on this code:</strong> LDA was designed for word counts, but TF-IDF gives it weighted scores. The code still runs, but <code>CountVectorizer</code> is the usual choice for LDA. TF-IDF is a better match for NMF.
+          </p>
+          </details>
+
+          <h3>Initial results: mixed success</h3>
+          <p>
+            My first LDA run on the AI-generated cases, with default parameters, gave me... questionable results. Theme names like "Treatment & Lack" and "Emailed, Complainant & Poor" wouldn't have been much use to hospital leaders.
+          </p>
+          <p>
+            The problem? LDA was picking up generic complaint language rather than the actual clinical issues. Words like "lack", "poor", "concerned", and "unhappy" were dominating the topics because they appeared in almost every complaint.
+          </p>
+
+          <h2 id="fine-tuning-the-analysis">Fine-tuning the analysis</h2>
+          <p>
+            This is where most of my time went. Getting good results from topic modelling isn't about the algorithm. It's about data preparation and parameter tuning.
+          </p>
+
+          <h3>Stopwords are critical</h3>
+          <p>
+            I had to expand my stopwords list massively, from the standard 180 English stopwords to over 220, including:
+          </p>
+          <ul>
+            <li><strong>Healthcare-specific terms:</strong> "hospital", "nhs", "trust", "patient", "ward" (too generic to be useful)</li>
+            <li><strong>Complaint meta-language:</strong> "lack", "poor", "left", "whilst", "pals", "emailed", "complainant"</li>
+            <li><strong>Sentiment words:</strong> "unhappy", "dissatisfied", "concerned", "raised"</li>
+          </ul>
+          <figure class="graphic">
+            <figcaption>Made-up example: how many of ten complaints use each word</figcaption>
+            <p class="hide">Bar chart of six words. The three most used words are marked as removed, which leaves three words about parking.</p>
+            <div class="picture picture--words" data-scene data-name="how many of ten complaints use each word">
+              <ul class="words">
+                <li class="gone on" data-from="2"><b>hospital</b> <i class="bar common on" data-from="1" style="--count: 10"><span class="pop on" data-from="2">removed</span> 10</i></li>
+                <li class="gone on" data-from="2"><b>complainant</b> <i class="bar common on" data-from="1" style="--count: 9"><span class="pop on" data-from="2">removed</span> 9</i></li>
+                <li class="gone on" data-from="2"><b>unhappy</b> <i class="bar common on" data-from="1" style="--count: 8"><span class="pop on" data-from="2">removed</span> 8</i></li>
+                <li><b>parking</b> <i class="bar parking on" data-from="1" style="--count: 5">5</i></li>
+                <li><b>ticket</b> <i class="bar parking on" data-from="1" style="--count: 4">4</i></li>
+                <li><b>space</b> <i class="bar parking on" data-from="1" style="--count: 3">3</i></li>
+              </ul>
+              <p class="cut pop on" data-from="2">The words in almost every complaint say nothing about what went wrong, so they are removed.</p>
+              <dl class="results">
+                <div class="common pop on" data-from="3"><dt>Top two words before</dt><dd>hospital, complainant</dd><dd>Could be about anything</dd></div>
+                <div class="parking pop on" data-from="4"><dt>Top two words after</dt><dd>parking, ticket</dd><dd>Something a manager can look into</dd></div>
+              </dl>
+            </div>
+          </figure>
+          <p>
+            This change fixed the problem. Theme names like "Bereavement & End-of-Life Care" and "Clinical Monitoring Failures" started appearing: specific clinical issues rather than generic complaint language.
+          </p>
+
+          <h3>Parameter tuning</h3>
+          <p>
+            I experimented with several parameters that significantly affected results:
+          </p>
+          <ul>
+            <li><strong>n_components:</strong> Tested 3, 5, 7, 10, 12, and 15 topics. Found 7 was optimal for interpretability.</li>
+            <li><strong>max_features:</strong> Limited vocabulary to 500 most important terms to reduce noise</li>
+            <li><strong>ngram_range:</strong> Used (1,3) to capture phrases like "end of life" and "long wait times"</li>
+            <li><strong>min_df / max_df:</strong> Filtered very rare (< 2 docs) and very common (> 80%) terms</li>
+          </ul>
+
+          <h2 id="enter-nmf">Enter NMF: a different approach</h2>
+          <p>
+            After getting LDA working reasonably well, I started reading about Non-Negative Matrix Factorization (NMF). It's another topic modelling technique, but it works quite differently from LDA. I had no idea if it would be better or worse for healthcare text, so I decided to test both.
+          </p>
+
+          <h3>LDA vs NMF: key differences</h3>
+          <p>
+            Here's what I learned about how they differ:
+          </p>
+
+          <h4>LDA (probabilistic model)</h4>
+          <ul>
+            <li>Assumes a generative process: documents "generated" from topic mixtures</li>
+            <li>Produces probability distributions (topics sum to 1 for each document)</li>
+            <li>Better at capturing semantic relationships</li>
+            <li>Can handle "soft" topic assignments (document can be 30% Topic A, 70% Topic B)</li>
+            <li>Slower to train, especially with many documents</li>
+          </ul>
+
+          <h4>NMF (linear algebra)</h4>
+          <ul>
+            <li>Decomposes the document-term matrix into two smaller matrices</li>
+            <li>Produces positive values but not necessarily probabilities</li>
+            <li>Tends to create more distinct, separated topics</li>
+            <li>Faster to train and converge</li>
+            <li>Works particularly well with TF-IDF vectors</li>
+          </ul>
+
+          <h3>Testing NMF</h3>
+          <details class="code">
+          <summary>Python code: finding ten topics with NMF</summary>
+          <pre><code>from sklearn.decomposition import NMF
+
+# NMF works well with TF-IDF
+nmf_model = NMF(
+    n_components=10,
+    random_state=42,
+    max_iter=500
+)
+nmf_topics = nmf_model.fit_transform(text_vectors)</code></pre>
+          </details>
+
+          <h3>The verdict: LDA won (for my use case)</h3>
+          <p>
+            For my AI-generated cases, LDA produced more coherent themes than NMF. Here's why I think that happened:
+          </p>
+          <ul>
+            <li><strong>Overlapping themes:</strong> Healthcare complaints often touch multiple issues (e.g., poor communication during end-of-life care). LDA's probabilistic nature handled this overlap better.</li>
+            <li><strong>Semantic relationships:</strong> LDA seemed better at capturing that "death", "deceased", and "bereavement" were related concepts.</li>
+            <li><strong>Clinical context:</strong> Medical terminology has lots of synonyms and related terms that LDA grouped more naturally.</li>
+          </ul>
+          <p>
+            That said, NMF was noticeably faster and might be better for other text analysis tasks where topics are more distinct and don't overlap as much. Real complaints could give a different answer.
+          </p>
+
+          <h2 id="theme-coherence-testing">Choosing the number of topics</h2>
+          <p>
+            How do you know if you've got the "right" number of topics? I compared different numbers of topics:
+          </p>
+          <ul>
+            <li><strong>3 topics:</strong> Too broad, lost important distinctions</li>
+            <li><strong>5 topics:</strong> Best statistical fit (lowest perplexity)</li>
+            <li><strong>7 topics:</strong> Best balance of interpretability and granularity, and my choice</li>
+            <li><strong>10 topics:</strong> Started introducing "noise" themes about complaint handling processes</li>
+            <li><strong>15 topics:</strong> Too granular, themes became overlapping and confusing</li>
+          </ul>
+          <p>
+            I went with 7 themes because while 5 had better statistical measures, 7 provided a level of detail that would be more useful to healthcare leaders making decisions.
+          </p>
+          <p>
+            <strong>A note on the measure:</strong> the statistical fit here is perplexity, which is how well the model predicts the words in the documents. Lower is better.
+          </p>
+
+          <h2 id="the-limitation-context-and-clinical-nuance">The limitation: context and clinical nuance</h2>
+          <p>
+            Despite fine-tuning, both LDA and NMF have a fundamental limitation: they're bag-of-words approaches. They don't understand context, sentiment shifts, or clinical nuance.
+          </p>
+          <p>
+            Consider these two sentences:
+          </p>
+          <ul>
+            <li>"The patient did not receive adequate pain management"</li>
+            <li>"The patient received adequate pain management"</li>
+          </ul>
+          <p>
+            To LDA/NMF, these look very similar, as they share most of the same words. But they mean opposite things. This is where transformers come in.
+          </p>
+          <figure class="graphic">
+            <figcaption>Made-up example: two opposite sentences, two similar bags of words</figcaption>
+            <p class="hide">Diagram of two sentences, each with its words dropped into a bag in no order. The bags hold the same words, except that one also has the word "not".</p>
+            <div class="picture picture--bags" data-scene data-name="two opposite sentences, two similar bags of words">
+              <div class="bags">
+                <div>
+                  <p class="sentence">The meal was hot</p>
+                  <p class="then">Put in a bag, so the order is lost</p>
+                  <ul class="bag">
+                    <li class="drop on" data-from="1" style="--tilt: -7deg">was</li>
+                    <li class="drop on" data-from="1" style="--tilt: 5deg">hot</li>
+                    <li class="drop on" data-from="1" style="--tilt: 8deg">the</li>
+                    <li class="drop on" data-from="1" style="--tilt: -4deg">meal</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sentence">The meal was not hot</p>
+                  <p class="then">Put in a bag, so the order is lost</p>
+                  <ul class="bag">
+                    <li class="drop on" data-from="1" style="--tilt: 6deg">hot</li>
+                    <li class="drop on" data-from="1" style="--tilt: -6deg">the</li>
+                    <li class="drop differs on" data-from="1" style="--tilt: -3deg">not</li>
+                    <li class="drop on" data-from="1" style="--tilt: 7deg">meal</li>
+                    <li class="drop on" data-from="1" style="--tilt: 4deg">was</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="verdict">
+                <p class="pop on" data-from="2"><b>What LDA and NMF see</b> Four words match and only one is different, so the two look alike.</p>
+                <p class="pop on" data-from="3"><b>A person reads the sentences</b> "Not" changes the meaning, so they are opposites.</p>
+              </div>
+              <p class="aside pop on" data-from="4">Shown before common words are removed. After that, the two bags would be identical.</p>
+            </div>
+          </figure>
+
+          <h2 id="looking-ahead">Looking ahead: transformer models</h2>
+          <p>
+            Transformer models like BERT (Bidirectional Encoder Representations from Transformers) understand context by looking at words in relation to all other words in a sentence, not just their frequency.
+          </p>
+
+          <h3>Why transformers are different</h3>
+          <ul>
+            <li><strong>Bidirectional context:</strong> They read both left and right of each word to understand meaning</li>
+            <li><strong>Attention mechanism:</strong> They learn which words are important for understanding others</li>
+            <li><strong>Pre-trained knowledge:</strong> Models come with understanding of language learned from millions of documents</li>
+            <li><strong>Semantic understanding:</strong> They capture that "didn't receive adequate care" is negative even though it contains "adequate"</li>
+          </ul>
+
+          <h3 id="clinical-bert">Clinical BERT: healthcare-specific language understanding</h3>
+          <p>
+            Clinical BERT is BERT that's been pre-trained on millions of clinical notes, medical journals, and healthcare text. It understands medical terminology, abbreviations, and clinical context in a way that standard BERT doesn't.
+          </p>
+          <p>
+            For example, Clinical BERT knows:
+          </p>
+          <ul>
+            <li>"Obs" means "observations" (vital signs monitoring) in healthcare context</li>
+            <li>"PRN" is Latin for "as needed" medication</li>
+            <li>"NEWS score" relates to patient deterioration detection</li>
+            <li>The difference between "acute" (severe) and "chronic" (long-term) conditions</li>
+          </ul>
+
+          <h3>Implementation considerations</h3>
+          <p>
+            I hadn't implemented Clinical BERT at this point (I was still getting the classical methods working properly), but here's what I learned about what it would take:
+          </p>
+          <ul>
+            <li><strong>Computational resources:</strong> Transformers need way more memory and processing power than LDA</li>
+            <li><strong>On-premises deployment:</strong> Models like Clinical BERT can run locally via Hugging Face Transformers (no cloud needed)</li>
+            <li><strong>Fine-tuning:</strong> You can further train it on healthcare complaint language</li>
+            <li><strong>Trade-offs:</strong> Much slower than LDA/NMF but probably more accurate for clinical text</li>
+          </ul>
+
+          <h3>Next steps for my project</h3>
+          <p>
+            Here's what I planned to do next:
+          </p>
+          <ol>
+            <li>Keep refining the LDA approach as a baseline (it was working well enough)</li>
+            <li>Set up a local Clinical BERT model using Hugging Face</li>
+            <li>Run the same complaint text through both systems and compare results</li>
+            <li>Figure out if the computational overhead of transformers was worth the accuracy gains</li>
+            <li>If Clinical BERT looked promising, fine-tune it on complaint text, with the right approvals for any real data</li>
+          </ol>
+          <p>
+            I didn't finish this project or go on to build the Clinical BERT version, but it could easily be picked up again.
+          </p>
+
+          <h2 id="what-i-learned">What I learned</h2>
+
+          <h3>Start simple, then iterate</h3>
+          <p>
+            Starting with LDA was the right call. It helped me understand the data, spot quality issues, and get a baseline working. Jumping straight to transformers would have been a waste of time. I wouldn't have known what "good" looks like.
+          </p>
+
+          <h3>Data preparation matters more than algorithm choice</h3>
+          <p>
+            The biggest improvement came from better stopwords, not from switching algorithms. Getting your data preparation right (tokenisation, stopwords, n-grams) matters way more than which fancy model you use.
+          </p>
+
+          <h3>Domain knowledge is essential</h3>
+          <p>
+            Working in healthcare complaints gave me an advantage. I knew which terms were clinically meaningful versus generic complaint language. For example, I knew "obs" (observations/vital signs monitoring) could point to a problem with monitoring, while "unhappy" and "disappointed" were just noise.
+          </p>
+
+          <h3>Metrics don't tell the whole story</h3>
+          <p>
+            The 5-topic model had the best perplexity score, but the 7-topic model gave more useful themes. Sometimes you need to ignore the metrics and trust human evaluation, especially when real decisions will depend on the results. I shared the proof of concept with senior healthcare leaders.
+          </p>
+
+          <h3>Context matters</h3>
+          <p>
+            Bag-of-words approaches have limitations for clinical text. I looked at transformers not because they're trendy, but because I genuinely needed the semantic understanding they provide. LDA can't tell the difference between "received adequate care" and "did not receive adequate care". That's a problem.
+          </p>
+
+          <h2 id="resources-and-tools">Resources and tools</h2>
+          <ul>
+            <li><strong>scikit-learn:</strong> Well documented</li>
+            <li><strong>Hugging Face Transformers:</strong> For Clinical BERT and other transformer models</li>
+            <li><strong>VADER & TextBlob:</strong> For sentiment analysis preprocessing</li>
+            <li><strong>spaCy:</strong> For tokenisation and entity recognition</li>
+            <li><strong>Ollama:</strong> For running local LLMs like Llama 3.1 (alternative to transformers)</li>
+          </ul>
+
+          <p>
+            I went from basic LDA to potentially implementing Clinical BERT, and each step taught me something about NLP, healthcare data, and the trade-offs between speed, accuracy, and computational resources. Whether you're analysing patient feedback, research papers, or any other domain-specific text, these lessons probably apply.
+          </p>
+
+          <p>
+            If you're starting a similar project: begin with classical methods to understand your data, spend time on stopwords and preprocessing (this is where the real improvement comes from), then consider transformers when you hit the limits of bag-of-words approaches. The computational overhead is only worth it if context actually matters for your use case.
+          </p>
+        </div>
+
+        <div class="share" hidden>
+          <button type="button" class="cta-button cta-button--line">Share this page</button>
+          <p role="status"></p>
+        </div>
+        <a href="../../../posts.html" class="back-link">Back to Writing</a>
+      </div>
+    </article>
+
+    <div class="container">
+    <footer class="footer">
+      <ul>
+        <li>© <span id="year"></span> Richard Lodder</li>
+        <li><a class="social social--linkedin" href="https://www.linkedin.com/in/richard-l-8359041b6/"><span>LinkedIn</span></a></li>
+        <li><a class="social social--github" href="https://github.com/Lodd193"><span>GitHub</span></a></li>
+        <li><a class="social social--instagram" href="https://www.instagram.com/richardlodderai/"><span>Instagram</span></a></li>
+        <li><a class="social social--youtube" href="https://www.youtube.com/@RichardLodderAI"><span>YouTube</span></a></li>
+        <li><a class="social social--x" href="https://x.com/RichardLodderAI"><span>X</span></a></li>
+        <li><a href="../../../privacy.html">Privacy</a></li>
+      </ul>
+    </footer>
+    </div>
+  </main>
+
+  <script>
+    // Update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const article = document.querySelector('.article__content');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (article && progressBar) {
+        const articleTop = article.offsetTop;
+        const articleHeight = article.offsetHeight;
+        const windowHeight = window.innerHeight;
+        const scrollY = window.scrollY;
+
+        const progress = ((scrollY - articleTop + windowHeight) / articleHeight) * 100;
+        const boundedProgress = Math.min(Math.max(progress, 0), 100);
+
+        progressBar.style.width = boundedProgress + '%';
+      }
+    });
+  </script>
+  <script src="../../../explainers/explainers.js"></script>
+  <script src="../../../share.js"></script>
+  <script src="../../../visits.js"></script>
+</body>
+</html>
