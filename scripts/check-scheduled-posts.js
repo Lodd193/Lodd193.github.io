@@ -117,7 +117,7 @@ function findContentProblems(html, meta, date) {
   const problems = PLACEHOLDERS.filter((words) => html.includes(words)).map(
     (words) => `it still has "${words}" from the template`,
   );
-  if (!/<title>[^<]*\S[^<]*<\/title>/.test(html)) problems.push('it has no <title>');
+  if (!stripTags(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '')) problems.push('it has no <title>');
   if (!meta.title) problems.push('it has no <h1> heading');
   if (!meta.description) problems.push('it has no description');
   if (!meta.readTime) problems.push('its details line has no reading time, such as "5 min read"');

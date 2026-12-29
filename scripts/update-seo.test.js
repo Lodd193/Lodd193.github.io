@@ -1,9 +1,11 @@
 // Each test builds a small site in a temporary folder, so the real one is never touched.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { toIsoDate, updateSite } from './update-seo.js';
 
 /** @typedef {import('node:test').TestContext} TestContext */
@@ -58,6 +60,7 @@ test('the sitemap lists published pages only, with home first', (t) => {
     '404.html': text,
     'post-template.html': text,
     'no-title.html': '<html><head></head></html>',
+    'no-description.html': '<html><head><title>Words</title></head></html>',
   });
   updateSite(root);
   const addresses = [...read(root, 'sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
@@ -70,7 +73,7 @@ test('the sitemap lists published pages only, with home first', (t) => {
 });
 
 test('Home and About say who the site is by, and other pages do not', (t) => {
-  const text = page('A page | Richard Lodder', 'Words');
+  const text = page(' A page | Healthcare ', ' Words ');
   const root = makeSite(t, { 'index.html': text, 'about.html': text, 'projects.html': text });
   updateSite(root);
   const about = structuredData(read(root, 'about.html'));
@@ -78,6 +81,7 @@ test('Home and About say who the site is by, and other pages do not', (t) => {
   assert.equal(about.mainEntity.name, 'Richard Lodder');
   assert.equal(structuredData(read(root, 'index.html'))['@type'], 'WebSite');
   assert.match(read(root, 'index.html'), /"sameAs"/);
+  assert.ok(read(root, 'index.html').includes('<meta property="og:title" content="A page | Healthcare" />'));
 
   const projects = read(root, 'projects.html');
   assert.equal(structuredData(projects), undefined);
@@ -114,4 +118,18 @@ test('a title cannot close the script tag early', (t) => {
 test('a page with half of the tags block stops the run', (t) => {
   const half = page('Home', 'Welcome').replace('</head>', '  <!-- /SEO -->\n</head>');
   assert.throws(() => updateSite(makeSite(t, { 'index.html': half })), /only one of the two SEO comments/);
+});
+
+test('a page with nowhere to put the tags stops the run', (t) => {
+  const root = makeSite(t, { 'index.html': page('Home', 'Welcome').replace('</head>', '') });
+  assert.throws(() => updateSite(root), /index\.html has no <\/head>/);
+});
+
+test('the command updates the folder it is run from', (t) => {
+  const root = makeSite(t, { 'index.html': page('Home', 'Welcome') });
+  const script = fileURLToPath(new URL('update-seo.js', import.meta.url));
+  const run = spawnSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
+  assert.equal(run.status, 0);
+  assert.match(run.stdout, /Checked 1 pages, updated 1/);
+  assert.match(read(root, 'sitemap.xml'), /<loc>https:\/\/richardlodder\.com\/<\/loc>/);
 });

@@ -143,7 +143,7 @@ test('a post is published from its exact time, and not before', (t) => {
   const before = contents(root);
   assert.deepEqual(publishDuePosts(root, new Date('2026-03-04T09:29:59Z')), { published: [], waiting: [PLACE] });
   assert.deepEqual(contents(root), before);
-  assert.deepEqual(publishDuePosts(root, new Date('2026-03-04T09:30:00Z')).published, [PLACE]);
+  assert.deepEqual(publishDuePosts(root, new Date('2026-03-04T09:30:00Z')), { published: [PLACE], waiting: [] });
 });
 
 test('several due posts are listed newest first', (t) => {
@@ -208,6 +208,7 @@ test('a missing detail is refused', (t) => {
   /** @type {[string, string, RegExp][]} */
   const cases = [
     ['<title>My post | Richard Lodder</title>', '', /it has no <title>/],
+    ['My post | Richard Lodder', ' ', /it has no <title>/],
     ['<h1>My <em>post</em></h1>', '<h1> </h1>', /it has no <h1> heading/],
     ['content="What I learned."', 'content=" "', /it has no description/],
     ['7 min read', '', /details line has no reading time/],
