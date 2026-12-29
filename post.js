@@ -41,8 +41,9 @@
   const article = /** @type {HTMLElement} */ (document.querySelector('.article__content'));
   const bar = /** @type {HTMLElement} */ (document.querySelector('.reading-progress__bar'));
   const showProgress = () => {
-    // Measured from the middle of the screen, which is about where people read
-    const read = (window.scrollY - article.offsetTop + window.innerHeight / 2) / article.offsetHeight;
+    // How far someone scrolls before the end of the post comes into view. A short post may need no scrolling.
+    const distance = article.offsetTop + article.offsetHeight - window.innerHeight;
+    const read = distance > 0 ? window.scrollY / distance : 1;
     bar.style.width = `${Math.min(Math.max(read * 100, 0), 100)}%`;
   };
   showProgress();

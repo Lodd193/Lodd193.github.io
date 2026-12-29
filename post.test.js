@@ -7,10 +7,10 @@ import { runInNewContext } from 'node:vm';
 const code = readFileSync(new URL('post.js', import.meta.url), 'utf8');
 
 /**
- * Open a post that is 2,000 pixels long and starts 500 down, on a screen 800 high.
- * @param {{ headings?: any[], hasList?: boolean }} options
+ * Open a post that starts 500 pixels down, on a screen 800 high.
+ * @param {{ headings?: any[], hasList?: boolean, length?: number }} options
  */
-function openPost({ headings = [], hasList = true } = {}) {
+function openPost({ headings = [], hasList = true, length = 2000 } = {}) {
   /** @type {any} */
   const page = {
     items: [],
@@ -22,7 +22,7 @@ function openPost({ headings = [], hasList = true } = {}) {
   };
   const list = { parentElement: page.section, append: (/** @type {any} */ item) => page.items.push(item.link) };
   const found = {
-    '.article__content': { offsetTop: 500, offsetHeight: 2000 },
+    '.article__content': { offsetTop: 500, offsetHeight: length },
     '.reading-progress__bar': page.bar,
   };
   runInNewContext(code, {
@@ -99,16 +99,21 @@ test('a post with no headings hides the list, and a post with its own list is le
 test('the bar follows the reader from 0% to 100%', () => {
   const page = openPost();
   for (const [scrollY, width] of [
+    [-50, '0%'], // Some browsers let people pull the page past its top
     [0, '0%'],
-    [100, '0%'],
-    [1100, '50%'],
-    [2100, '100%'],
-    [3000, '100%'],
+    [850, '50%'],
+    [1700, '100%'], // The end of the post reaches the bottom of the screen
+    [2500, '100%'],
   ]) {
     page.window.scrollY = scrollY;
     page.scrolled();
     assert.equal(page.bar.style.width, width);
   }
+});
+
+test('the bar is full from the start when the end of the post is already on screen', () => {
+  for (const length of [200, 300]) assert.equal(openPost({ length }).bar.style.width, '100%');
+  assert.equal(openPost({ length: 301 }).bar.style.width, '0%');
 });
 
 test('the bar and the year are right before anyone scrolls', () => {
