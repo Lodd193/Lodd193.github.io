@@ -75,7 +75,7 @@
           <p>An AI model, such as the one behind ChatGPT, has learned from a huge amount of text. It hasn't read your organisation's own documents, so it can only answer in general terms, or guess.</p>
           <p>Think of a capable new colleague on their first day. They can't tell you what was agreed last month until someone hands them the right page. RAG finds the page and hands it over.</p>
         </div>
-        <p class="example">Say a resident asks their council why there are still weeds on their street. The answer is in the minutes, the written record of council meetings, but there are 192 pages of them.</p>
+        <p class="example">Say a resident asks their council why there are still weeds on their street. The answer is in the minutes, the written record of council meetings, but there are a lot of pages to read.</p>
         <div class="versus">
           <div class="chat">
             <h3>An AI model on its own</h3>
@@ -90,7 +90,7 @@
             <p class="chat__source"><svg aria-hidden="true"><use href="#i-yes"/></svg>From the council meeting on 22 July 2025</p>
           </div>
         </div>
-        <p class="note--light">Both replies are written as examples. The facts in the second come from <a href="https://github.com/Lodd193/CouncilLens/tree/main/sample_data">real council minutes</a>.</p>
+        <p class="note--light">Both replies are written as examples. The facts in the second come from real council minutes.</p>
       </div>
     </section>
 
@@ -232,7 +232,7 @@
               <summary>More info<span class="hide"> about split</span></summary>
               <div>
                 <p>Ordinary code does the cutting, not the AI model.</p>
-                <p>The simplest way is to count words. My app, <a href="../projects/councillens.html">CouncilLens</a>, takes 800 words at a time. It repeats the last 100 in the next passage, so a point isn't lost at the join.</p>
+                <p>The simplest way is to count words. My app, <a href="../projects/councillens.html">CouncilLens</a>, worked this way in its first version. It took 800 words at a time and repeated the last 100 in the next passage, so a point wasn't lost at the join.</p>
                 <p>A better way is to cut at headings and paragraphs, so each passage covers one subject, as in the pictures here.</p>
                 <p>Size matters. Too short, and a passage stops making sense. Too long, and the useful part gets buried.</p>
               </div>
@@ -246,7 +246,7 @@
               <div>
                 <p>A separate AI model, called an embedding model, reads each passage and gives it a long list of numbers, often several hundred.</p>
                 <p>Nobody names the areas of the map. They are labelled here to make the idea easier to see.</p>
-                <p>CouncilLens uses a model from Voyage AI. It keeps the numbers in ChromaDB, a database made for this kind of search.</p>
+                <p>CouncilLens uses a small model that runs on the same computer as the app. It keeps the numbers in ChromaDB, a database made for this kind of search.</p>
               </div>
             </details>
           </li>
@@ -257,7 +257,7 @@
               <summary>More info<span class="hide"> about search</span></summary>
               <div>
                 <p>The database compares the question's numbers with the numbers for each passage. The closest match comes first.</p>
-                <p>You choose how many to fetch. Too few can miss part of the answer. Too many can bury it. CouncilLens fetches six.</p>
+                <p>You choose how many to fetch. Too few can miss part of the answer. Too many can bury it. The first version of CouncilLens fetched six.</p>
               </div>
             </details>
           </li>
@@ -268,8 +268,8 @@
               <summary>More info<span class="hide"> about answer</span></summary>
               <div>
                 <p>The app sends the model written instructions with the passages.</p>
-                <p>CouncilLens tells it to use only what it has been given, to say so if the answer isn't there, and to name the meeting behind each point.</p>
-                <p>A model can still get this wrong, so the app shows the passages it used as well.</p>
+                <p>Tell it to use only what it has been given, to say so if the answer isn't there, and to name the source behind each point.</p>
+                <p>A model can still get this wrong, so show the passages it used as well.</p>
               </div>
             </details>
           </li>
@@ -302,20 +302,20 @@
       <div class="container in-use">
         <div class="in-use__about">
           <h2>How I've used it</h2>
-          <p>I built <a href="../projects/councillens.html">CouncilLens</a> to answer questions about what a council decided.</p>
+          <p>I'm building <a href="../projects/councillens.html">CouncilLens</a> to answer questions about what councils decided. So far it does the first half of RAG: the search. The written answers are still being built.</p>
         </div>
         <ul class="in-use__parts">
           <li>
             <h3>How it works</h3>
-            <p>It splits five sets of minutes into 76 passages, and fetches the closest six for each question.</p>
+            <p>It searches the Cabinet minutes of two councils, by word and by meaning. It lists the closest items, with the meeting date and a link to the original.</p>
           </li>
           <li>
             <h3>What broke</h3>
-            <p>The dates went wrong. Minutes are approved at the next meeting, and my app labels each file with that later date. So it can find the right passage and still show the wrong date.</p>
+            <p>The dates went wrong in the first version. Minutes are approved at the next meeting, and my app labelled each file with that later date. It now takes the date from the council's own data.</p>
           </li>
           <li>
             <h3>What's next</h3>
-            <p>The new collector now saves the right dates, and CouncilLens will show them once its search is rebuilt. A set of test questions and an exact-word search are still to come.</p>
+            <p>Finishing the written answers, then testing on a larger set of questions with known answers.</p>
           </li>
         </ul>
       </div>

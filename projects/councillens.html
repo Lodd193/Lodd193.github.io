@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' https://richardlodderai.goatcounter.com; connect-src 'self' https://richardlodderai.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CouncilLens | Richard Lodder</title>
-  <meta name="description" content="Uses retrieval-augmented generation (RAG) to answer questions about what a council decided, with the meeting, date and minute each answer came from." />
+  <meta name="description" content="Searches the published Cabinet minutes of two councils and lists the closest items, with the meeting date and a link to the original." />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_GB" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CouncilLens | Richard Lodder" />
-  <meta property="og:description" content="Uses retrieval-augmented generation (RAG) to answer questions about what a council decided, with the meeting, date and minute each answer came from." />
+  <meta property="og:description" content="Searches the published Cabinet minutes of two councils and lists the closest items, with the meeting date and a link to the original." />
   <meta property="og:url" content="https://richardlodder.com/projects/councillens.html" />
   <meta property="og:image" content="https://richardlodder.com/images/share-card.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -48,8 +48,8 @@
         <div class="opener__grid">
           <div>
             <h1>CouncilLens</h1>
-            <p class="opener__lead">Uses retrieval-augmented generation (RAG) to answer questions about what a council decided, with the meeting, date and minute each answer came from.</p>
-            <p class="opener__status">In progress: it answers questions, but gets meeting dates wrong</p>
+            <p class="opener__lead">Searches the published Cabinet minutes of two councils and lists the closest items, with the meeting date and a link to the original.</p>
+            <p class="opener__status">In progress: the search is built, and AI answers aren't available yet</p>
           </div>
           <div><div role="img" aria-label="A question about the Towns Fund, a short answer of £63.6m, and the minute it came from." class="scene s-council">
 <div class="ask">How much Towns Fund money did Cabinet approve?</div>
@@ -64,27 +64,27 @@
       <div class="container">
         <div class="project__body">
           <ol class="stops">
-            <li class="code"><b>Fixed rules</b>Minutes are downloaded from a council's website</li>
+            <li class="code"><b>Fixed rules</b>Minutes are collected from each council's public data feed</li>
             <li class="code"><b>Fixed rules</b>The text is split up and made searchable</li>
-            <li class="code"><b>Fixed rules</b>A question is matched to the closest passages</li>
-            <li class="ai"><b>AI</b>An answer is written from those passages</li>
-            <li class="person"><b>Person</b>The reader checks the sources shown under it</li>
+            <li class="code"><b>Fixed rules and a small AI model</b>A question is matched to the closest items, by word and by meaning</li>
+            <li class="ai"><b>AI</b>Still being built: an answer is written from those items</li>
+            <li class="person"><b>Person</b>The reader follows the link and checks the council's own page</li>
           </ol>
           <div>
             <h2>The problem</h2>
             <p>Councils publish their minutes as long documents. Finding what was decided, and when, means reading them one at a time.</p>
             <h2>What is built</h2>
-            <p>The app downloads the minutes, searches them and answers questions. A second mode lists the decisions and actions from one meeting. It still needs testing from end to end.</p>
-            <p>So far it has only used one council's minutes. The approach could be used for a range of councils, and the new version of the download step is designed so that others using the same publishing system, ModernGov, can be added.</p>
+            <p>The app collects the Cabinet minutes of two councils and searches them by word and by meaning. Each result shows the council, the meeting date and a link to the council's own page. It isn't online, but the code is public, with steps for running it on Linux or macOS.</p>
+            <p>It's designed so that other councils using the same publishing system, ModernGov, can be added. I've only tried two so far.</p>
             <h2>What comes next</h2>
-            <p>Rebuild the app's search, so it shows the right dates that the new download step now saves. Then fix the second mode, which stops early on long meetings. After that, write a set of test questions with known answers, try a second council and put it online.</p>
+            <p>Try the written answers, and a mode that reads a whole meeting, with a real AI model. Then score the app on a larger set of questions with known answers.</p>
           </div>
           <div>
             <h2>What went wrong</h2>
-            <p>A check of five sample files found the wrong meeting date on every one. Minutes are approved at the next meeting, so the app was labelling each file with the date it was approved.</p>
+            <p>A check of five sample files in the first version found the wrong meeting date on every one. Minutes are approved at the next meeting, so the app had labelled each file with the date it was approved. It now takes the date from the council's own data.</p>
             <table>
               <caption>Five files, five wrong dates</caption>
-              <thead><tr><th scope="col">Date the app gave</th><th scope="col">Date of the meeting</th></tr></thead>
+              <thead><tr><th scope="col">Date the first version gave</th><th scope="col">Date of the meeting</th></tr></thead>
               <tbody>
                 <tr><td>4 November 2025</td><td>22 July 2025</td></tr>
                 <tr><td>9 December 2025</td><td>4 November 2025</td></tr>
@@ -94,7 +94,7 @@
               </tbody>
             </table>
             <h2>Built with</h2>
-            <p>Streamlit, ChromaDB, Voyage AI, the Anthropic API and pdfplumber.</p>
+            <p>Python, Streamlit, ChromaDB and SQLite.</p>
             <p><a class="go" href="https://github.com/Lodd193/CouncilLens">CouncilLens code on GitHub</a></p>
           </div>
         </div>

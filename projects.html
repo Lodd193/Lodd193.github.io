@@ -70,15 +70,15 @@
       <div class="container feature">
           <div>
             <div class="named"><h2>CouncilLens</h2><p class="check__state">In progress</p></div>
-            <p>Councils record their decisions in long sets of minutes. Ask CouncilLens a question and it finds the right passages, then writes a short answer that names the meeting. It uses retrieval-augmented generation (RAG), and the approach could be used for a range of councils.</p>
-            <p><strong>Where it's up to:</strong> it answers questions from one council's minutes, but it still gets meeting dates wrong. The new collector now saves the right dates, and the app will show them once its search is rebuilt.</p>
-            <p class="facts">Python, Streamlit, Claude, Voyage AI embeddings and ChromaDB.</p>
+            <p>Councils record their decisions in long sets of minutes. CouncilLens searches the published Cabinet minutes of two councils and lists the closest items, with the meeting date and a link to the original. It's designed so that more councils can be added.</p>
+            <p><strong>Where it's up to:</strong> the search is built. That is the first half of retrieval-augmented generation (RAG). In the second half, AI writes an answer from what the search finds. I'm still building that part.</p>
+            <p class="facts">Python, Streamlit, ChromaDB and SQLite. The code is public, but the app isn't online.</p>
             <p><a class="go" href="projects/councillens.html">About CouncilLens</a></p>
           </div>
           <figure class="council-answer">
             <p class="council-answer__ask">How much Towns Fund money did Cabinet approve?</p>
             <p class="council-answer__sum">£63.6m</p>
-            <figcaption>for 2022 to 2026<br><span>Sandwell Council Cabinet, 22 June 2022</span>, minute 125</figcaption>
+            <figcaption>for 2022 to 2026<br><span>Sandwell Council Cabinet, 22 June 2022</span>, minute 125<br>The kind of answer I'm aiming for, laid out by hand.</figcaption>
           </figure>
       </div>
     </section>
