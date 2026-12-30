@@ -2,9 +2,7 @@
 # The repo is public, so anyone can still read them on GitHub, drafts included.
 exclude:
   - README.md
-  - BLOGGING-PLAN.md
   - BLOG-WORKFLOW.md
-  - POST-IDEAS.md
   - POST-TEMPLATE.txt
   - SCHEDULED_POSTS.md
   - post-template.html
