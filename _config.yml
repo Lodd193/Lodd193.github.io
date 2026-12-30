@@ -13,6 +13,8 @@ exclude:
   - calculator/README.md
   - calculator/formulas.test.js
   - vendor/README.md
+  - pages.test.js
+  - post.test.js
   - visits.test.js
   - eslint.config.js
   - tsconfig.json

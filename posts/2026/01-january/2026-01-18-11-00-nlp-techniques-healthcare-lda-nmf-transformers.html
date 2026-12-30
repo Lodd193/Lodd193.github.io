@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' https://richardlodderai.goatcounter.com; connect-src 'self' https://richardlodderai.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Learning topic modelling: LDA, NMF and Clinical BERT for healthcare text | Richard Lodder</title>
   <meta name="description" content="Comparing LDA and NMF for topic modelling on AI-generated healthcare complaints, fine-tuning thematic analysis, and exploring Clinical BERT transformers for healthcare text" />
@@ -69,7 +70,7 @@
 
   <!-- Reading Progress Bar -->
   <div class="reading-progress">
-    <div class="reading-progress__bar" id="progress-bar"></div>
+    <div class="reading-progress__bar"></div>
   </div>
 
   <main id="content">
@@ -487,28 +488,7 @@ nmf_topics = nmf_model.fit_transform(text_vectors)</code></pre>
     </div>
   </main>
 
-  <script>
-    // Update year
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Reading progress bar
-    window.addEventListener('scroll', () => {
-      const article = document.querySelector('.article__content');
-      const progressBar = document.getElementById('progress-bar');
-
-      if (article && progressBar) {
-        const articleTop = article.offsetTop;
-        const articleHeight = article.offsetHeight;
-        const windowHeight = window.innerHeight;
-        const scrollY = window.scrollY;
-
-        const progress = ((scrollY - articleTop + windowHeight) / articleHeight) * 100;
-        const boundedProgress = Math.min(Math.max(progress, 0), 100);
-
-        progressBar.style.width = boundedProgress + '%';
-      }
-    });
-  </script>
+  <script src="../../../post.js"></script>
   <script src="../../../explainers/explainers.js"></script>
   <script src="../../../share.js"></script>
   <script src="../../../visits.js"></script>

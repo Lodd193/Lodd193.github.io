@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' https://richardlodderai.goatcounter.com; connect-src 'self' https://richardlodderai.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Building a full-stack workout tracker | Richard Lodder</title>
   <meta name="description" content="How I built a workout tracking app, mainly using Claude, with Next.js, React, TypeScript and Supabase" />
@@ -67,7 +68,7 @@
 
   <!-- Reading Progress Bar -->
   <div class="reading-progress">
-    <div class="reading-progress__bar" id="progress-bar"></div>
+    <div class="reading-progress__bar"></div>
   </div>
 
   <main id="content">
@@ -429,28 +430,7 @@
     </div>
   </main>
 
-  <script>
-    // Update year
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Reading progress bar
-    window.addEventListener('scroll', () => {
-      const article = document.querySelector('.article__content');
-      const progressBar = document.getElementById('progress-bar');
-
-      if (article && progressBar) {
-        const articleTop = article.offsetTop;
-        const articleHeight = article.offsetHeight;
-        const windowHeight = window.innerHeight;
-        const scrollY = window.scrollY;
-
-        const progress = ((scrollY - articleTop + windowHeight) / articleHeight) * 100;
-        const boundedProgress = Math.min(Math.max(progress, 0), 100);
-
-        progressBar.style.width = boundedProgress + '%';
-      }
-    });
-  </script>
+  <script src="../../../post.js"></script>
   <script src="../../../share.js"></script>
   <script src="../../../visits.js"></script>
 </body>
