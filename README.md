@@ -40,7 +40,8 @@ The policy can't do two things here: stop other sites from showing these pages i
 
 ## What is here
 
-- `index.html`, `projects.html`, `posts.html`, `about.html`: the main pages
+- `index.html`, `projects.html`, `about.html`: the main pages
+- `posts.html` and `posts/`: archived posts. They keep their addresses, but no other page links to them
 - `styles.css`, `script.js`, `fonts/`: the design: navy, light blue and white, with one main colour for each portfolio project page
 - `projects/`: a page for each portfolio project that has one
 - `pert-monte-carlo.html`: the PERT and Monte Carlo pictures, linked from Home and the calculator guide. `scripts/monte_carlo_example.py` works out the dots
