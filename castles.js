@@ -2,7 +2,7 @@
 // castles.css does the movement. If the visitor's device is set to reduce motion,
 // the finished picture shows and the button plays it for anyone who asks.
 {
-  const castles = document.querySelector('.castles');
+  const castles = /** @type {HTMLElement} */ (document.querySelector('.castles'));
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const play = () => {
@@ -14,6 +14,7 @@
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'castles__replay';
+  /** @param {string} words */
   const name = (words) => {
     button.textContent = words;
     button.setAttribute('aria-label', `${words}: two castles`);
@@ -28,11 +29,14 @@
 
   if (!lessMotion) {
     castles.classList.add('is-playing', 'is-waiting'); // Both castles stand until the visitor gets here
-    const watcher = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watcher.disconnect();
-      play();
-    }, { threshold: 0.6 });
-    watcher.observe(castles.querySelector('.castles__frame'));
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        watcher.disconnect();
+        play();
+      },
+      { threshold: 0.6 },
+    );
+    watcher.observe(/** @type {Element} */ (castles.querySelector('.castles__frame')));
   }
 }

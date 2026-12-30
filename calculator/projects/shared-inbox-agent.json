@@ -19,7 +19,11 @@
         "weeks_worked": { "value": 42, "type": "example", "source": "Made up" }
       },
       "forecast": {
-        "minutes_with_agent": { "value": 9, "type": "example", "source": "Made up, including a person checking the agent's work" },
+        "minutes_with_agent": {
+          "value": 9,
+          "type": "example",
+          "source": "Made up, including a person checking the agent's work"
+        },
         "share_percent": { "value": 80, "type": "example", "source": "Made up" },
         "caution_percent": { "value": 20, "type": "example", "source": "Made up" },
         "running_cost_per_year": { "value": 1200, "type": "example", "source": "Made up" },

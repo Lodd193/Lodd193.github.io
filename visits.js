@@ -14,13 +14,13 @@
     const counter = document.createElement('script');
     counter.async = true;
     counter.dataset.goatcounter = 'https://richardlodderai.goatcounter.com/count';
-    counter.src = 'https://gc.zgo.at/count.js';
+    counter.src = '/vendor/goatcounter.js'; // Our own copy, so nobody else can change what runs here
     document.body.append(counter);
   }
 
   const button = document.getElementById('counting-button');
   if (button) {
-    const status = document.getElementById('counting-status');
+    const status = /** @type {HTMLElement} */ (document.getElementById('counting-status'));
     const show = () => {
       const off = countingIsOff();
       status.textContent = off ? "Visits from this browser aren't counted." : 'Visits from this browser are counted.';

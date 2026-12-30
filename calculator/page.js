@@ -1,33 +1,57 @@
 // Connects the boxes on calculator.html to the sums in formulas.js.
 // Nothing typed here is stored or sent: the only requests are for the project files.
-import { FIELDS, NEEDED_FOR_TIME, NEEDED_FOR_MONEY, checkAll } from './fields.js';
-import {
-  workOutTime, workOutCosts, workOutSaving, workOutCash,
-  paybackMonths, scenario,
-} from './formulas.js';
+import { FIELDS, FIELD_IDS as ids, NEEDED_FOR_TIME, NEEDED_FOR_MONEY, checkAll } from './fields.js';
+import { workOutTime, workOutCosts, workOutSaving, workOutCash, paybackMonths, scenario } from './formulas.js';
 import { whole, pounds, pence, decimal, payback, make } from './format.js';
 import { loadProjects } from './projects.js';
 
-const $ = (id) => document.getElementById(id);
-const ids = Object.keys(FIELDS);
-const labelOf = (id) => document.querySelector(`label[for="${id}"]`).textContent;
+/** @typedef {import('./fields.js').FieldId} FieldId */
+/** @typedef {import('./formulas.js').Time} Time */
+/** @typedef {import('./formulas.js').Costs} Costs */
+/** @typedef {import('./projects.js').Project} Project */
+/** @typedef {Partial<Record<FieldId, string>>} Errors */
+
+/**
+ * The figures typed so far. Some may be missing, so check `time` or `costs` is there before using one.
+ * @typedef {import('./formulas.js').TimeFigures & import('./formulas.js').MoneyFigures
+ *   & { salary?: number, rangePercent?: number }} Figures
+ */
+
+/**
+ * Find an element that calculator.html must have.
+ * @param {string} id
+ * @returns {HTMLElement}
+ */
+const $ = (id) => {
+  const element = document.getElementById(id);
+  if (!element) throw new Error(`calculator.html has no #${id}`);
+  return element;
+};
+
+/** One of the boxes or lists a visitor fills in. @type {(id: string) => HTMLInputElement | HTMLSelectElement} */
+const input = (id) => /** @type {HTMLInputElement | HTMLSelectElement} */ ($(id));
+
+/** @type {(id: FieldId) => string} */
+const labelOf = (id) => document.querySelector(`label[for="${id}"]`)?.textContent ?? '';
 
 // --- The boxes -----------------------------------------------------------------
 
+/** @type {(id: FieldId, value: number | undefined) => void} */
 const setField = (id, value) => {
-  $(id).value = value === undefined ? '' : value.toLocaleString('en-GB', { maximumFractionDigits: 10 });
+  input(id).value = value === undefined ? '' : value.toLocaleString('en-GB', { maximumFractionDigits: 10 });
   $(id).dataset.checked = '';
 };
 
 const resetFields = () => {
   ids.forEach((id) => setField(id, FIELDS[id].start));
-  $('period').value = 'day';
+  input('period').value = 'day';
 };
 
+/** @type {(errors: Errors) => void} */
 const showErrors = (errors) => {
   ids.forEach((id) => {
     // Wait until someone leaves a box before saying it is wrong.
-    const message = $(id).dataset.checked ? errors[id] ?? '' : '';
+    const message = $(id).dataset.checked ? (errors[id] ?? '') : '';
     $(`${id}-error`).textContent = message;
     if (message) $(id).setAttribute('aria-invalid', 'true');
     else $(id).removeAttribute('aria-invalid');
@@ -36,7 +60,11 @@ const showErrors = (errors) => {
 
 // --- The result ----------------------------------------------------------------
 
-/** Before a result can be shown, say what is missing. Links appear for the last few. */
+/**
+ * Before a result can be shown, say what is missing. Links appear for the last few.
+ * @param {FieldId[]} missing
+ * @param {Errors} errors
+ */
 const showStillNeeded = (missing, errors) => {
   const box = $('still-needed');
   box.replaceChildren();
@@ -51,7 +79,7 @@ const showStillNeeded = (missing, errors) => {
     link.href = `#${id}`;
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      const closed = $(id).closest('details:not([open])');
+      const closed = /** @type {HTMLDetailsElement | null} */ ($(id).closest('details:not([open])'));
       if (closed) closed.open = true;
       $(id).focus();
     });
@@ -60,23 +88,30 @@ const showStillNeeded = (missing, errors) => {
   box.append(make('p', 'Still needed:'), make('ul', '', links));
 };
 
-// Caution only reduces a saving, so it is only mentioned when there is one.
-const cautionNote = (f, time) => (time.hoursSaved > 0 && f.cautionPercent > 0
-  ? ` ${decimal(f.cautionPercent)}% has been taken off for caution.` : '');
+/**
+ * Caution only reduces a saving, so it is only mentioned when there is one.
+ * @type {(f: Figures, time: Time) => string}
+ */
+const cautionNote = (f, time) =>
+  time.hoursSaved > 0 && f.cautionPercent > 0 ? ` ${decimal(f.cautionPercent)}% has been taken off for caution.` : '';
 
+/** @type {(f: Figures, time: Time | null) => void} */
 const showTime = (f, time) => {
   const extra = time && time.hoursSaved < 0;
   $('hours-label').textContent = extra ? 'Extra work a year' : 'Time saved a year';
   $('hours').textContent = time ? `${whole(Math.abs(time.hoursSaved))} hours` : '–';
   $('posts').textContent = time
-    ? `The same as ${decimal(Math.abs(time.postsWorth))} full-time posts.${cautionNote(f, time)}` : '';
+    ? `The same as ${decimal(Math.abs(time.postsWorth))} full-time posts.${cautionNote(f, time)}`
+    : '';
 
   const tooBusy = time && time.hoursEachPersonPerYear > time.hoursInOnePost;
   $('time-warning').hidden = !tooBusy;
   $('time-warning').textContent = tooBusy
-    ? 'These figures add up to more than a full-time week for each person. Check the time, the number of employees and how often they do it.' : '';
+    ? 'These figures add up to more than a full-time week for each person. Check the time, the number of employees and how often they do it.'
+    : '';
 };
 
+/** @type {(f: Figures, cash: ReturnType<typeof workOutCash>) => string} */
 const cashNote = (f, cash) => {
   if (cash.tooManyPosts) {
     return 'You entered more posts than the time saved would cover, so no cash saving is counted.';
@@ -87,7 +122,10 @@ const cashNote = (f, cash) => {
   return `Pay for posts removed, less the agent’s costs. Then ${pounds(cash.laterYears)} a year.`;
 };
 
-/** What an empty money box says: once the hours are known, name what is still needed. */
+/**
+ * What an empty money box says: once the hours are known, name what is still needed.
+ * @type {(f: Figures, time: Time | null) => string}
+ */
 const moneyPrompt = (f, time) => {
   if (!time) return '–';
   const missing = NEEDED_FOR_MONEY.filter((id) => f[id] === undefined);
@@ -95,56 +133,69 @@ const moneyPrompt = (f, time) => {
   return 'Add the salary with on-costs to see this';
 };
 
-/** The first box should hold a result, so time goes first until there is a money figure. */
+/**
+ * The first box should hold a result, so time goes first until there is a money figure.
+ * @param {boolean} timeFirst
+ */
 const orderResults = (timeFirst) => {
-  const time = $('hours').parentElement;
+  const time = /** @type {HTMLElement} */ ($('hours').parentElement);
   if (timeFirst) $('results').prepend(time);
-  else $('cash-first').parentElement.after(time);
+  else $('cash-first').parentElement?.after(time);
 };
 
+/** @type {(f: Figures, time: Time | null, costs: Costs | null) => void} */
 const showMoney = (f, time, costs) => {
-  const has = Boolean(costs);
   const prompt = moneyPrompt(f, time);
-  const saving = has && workOutSaving(time, costs, f.salaryWithOnCosts);
-  const without = has && f.salary !== undefined && workOutSaving(time, costs, f.salary);
-  const cash = has && workOutCash(f, time, costs);
+  const saving = time && costs && workOutSaving(time, costs, f.salaryWithOnCosts);
+  const without = time && costs && f.salary !== undefined && workOutSaving(time, costs, f.salary);
+  const cash = time && costs && workOutCash(f, time, costs);
 
-  $('saving-first').textContent = has ? pounds(saving.firstYear) : prompt;
-  $('saving-later').textContent = has ? `Then ${pounds(saving.laterYears)} a year.` : '';
+  $('saving-first').textContent = saving ? pounds(saving.firstYear) : prompt;
+  $('saving-later').textContent = saving ? `Then ${pounds(saving.laterYears)} a year.` : '';
   $('saving-without').textContent = without
-    ? `Without on-costs: ${pounds(without.firstYear)}, then ${pounds(without.laterYears)} a year.` : '';
-  $('cash-first').textContent = has ? pounds(cash.firstYear) : prompt;
-  $('cash-note').textContent = has ? cashNote(f, cash) : 'Only money that leaves the budget.';
-  for (const id of ['saving-first', 'cash-first']) $(id).classList.toggle('calc-figure--prompt', !has && Boolean(time));
-  orderResults(Boolean(time) && !has);
+    ? `Without on-costs: ${pounds(without.firstYear)}, then ${pounds(without.laterYears)} a year.`
+    : '';
+  $('cash-first').textContent = cash ? pounds(cash.firstYear) : prompt;
+  $('cash-note').textContent = cash ? cashNote(f, cash) : 'Only money that leaves the budget.';
+  const needsMoney = time !== null && costs === null;
+  for (const id of ['saving-first', 'cash-first']) $(id).classList.toggle('calc-figure--prompt', needsMoney);
+  orderResults(needsMoney);
 };
 
+/** @type {(f: Figures, timeReady: boolean, moneyReady: boolean) => void} */
 const showRange = (f, timeReady, moneyReady) => {
-  for (const name of ['low', 'expected', 'high']) {
+  for (const name of /** @type {const} */ (['low', 'expected', 'high'])) {
     // Only the low and high results need the range.
     const ready = name === 'expected' || f.rangePercent !== undefined;
     const hasTime = timeReady && ready;
     const hasMoney = moneyReady && ready;
     const figures = scenario(f, name);
-    const time = hasTime && workOutTime(figures);
-    const costs = hasMoney && workOutCosts(figures);
-    const saving = hasMoney && workOutSaving(time, costs, f.salaryWithOnCosts);
-    $(`${name}-hours`).textContent = hasTime ? whole(time.hoursSaved) : '–';
-    $(`${name}-first`).textContent = hasMoney ? pounds(saving.firstYear) : '–';
-    $(`${name}-later`).textContent = hasMoney ? pounds(saving.laterYears) : '–';
-    $(`${name}-payback`).textContent = hasMoney ? payback(paybackMonths(costs.setUp, saving.laterYears)) : '–';
+    const time = hasTime ? workOutTime(figures) : null;
+    const costs = hasMoney ? workOutCosts(figures) : null;
+    const saving = time && costs && workOutSaving(time, costs, f.salaryWithOnCosts);
+    $(`${name}-hours`).textContent = time ? whole(time.hoursSaved) : '–';
+    $(`${name}-first`).textContent = saving ? pounds(saving.firstYear) : '–';
+    $(`${name}-later`).textContent = saving ? pounds(saving.laterYears) : '–';
+    $(`${name}-payback`).textContent = costs && saving ? payback(paybackMonths(costs.setUp, saving.laterYears)) : '–';
   }
   if (timeReady && f.rangePercent !== undefined) {
-    $('range-note').textContent = `Low and high change the minutes saved, and the agent’s share, by ${decimal(f.rangePercent)}% either way. The agent’s costs stay the same.`;
+    $('range-note').textContent =
+      `Low and high change the minutes saved, and the agent’s share, by ${decimal(f.rangePercent)}% either way. The agent’s costs stay the same.`;
   }
 };
 
+/** @type {(f: Figures, time: Time | null, costs: Costs | null) => void} */
 const showWorking = (f, time, costs) => {
-  const saving = costs && workOutSaving(time, costs, f.salaryWithOnCosts);
+  const saving = time && costs && workOutSaving(time, costs, f.salaryWithOnCosts);
+  /** @type {[name: string, how: string, answer: string | null][]} */
   const steps = [
     ['Times the task is done a year', 'employees × how often × weeks worked', time && whole(time.itemsPerYear)],
     ['Hours spent now', 'times a year × minutes now ÷ 60, plus redoing mistakes', time && whole(time.hoursNow)],
-    ['Hours spent with the agent', 'the agent’s share at the new time, the rest at the old time, plus redoing mistakes', time && whole(time.hoursAfter)],
+    [
+      'Hours spent with the agent',
+      'the agent’s share at the new time, the rest at the old time, plus redoing mistakes',
+      time && whole(time.hoursAfter),
+    ],
     ['Hours saved before caution', 'hours now − hours with the agent', time && whole(time.hoursBeforeCaution)],
     ['Hours saved', 'after the reduction for optimism', time && whole(time.hoursSaved)],
     ['Hours in one full-time post', 'full-time hours × weeks worked', time && whole(time.hoursInOnePost)],
@@ -155,24 +206,31 @@ const showWorking = (f, time, costs) => {
     ['Potential saving, first year', 'value of time − running cost − set-up cost', saving && pounds(saving.firstYear)],
     ['Potential saving, later years', 'value of time − running cost', saving && pounds(saving.laterYears)],
   ];
-  $('working').replaceChildren(...steps.map(([name, how, answer]) => {
-    const heading = make('th', name, [make('small', how)]);
-    heading.scope = 'row';
-    return make('tr', '', [heading, make('td', answer || '–')]);
-  }));
+  $('working').replaceChildren(
+    ...steps.map(([name, how, answer]) => {
+      const heading = make('th', name, [make('small', how)]);
+      heading.scope = 'row';
+      return make('tr', '', [heading, make('td', answer ?? '–')]);
+    }),
+  );
 };
 
+/** @type {ReturnType<typeof setTimeout> | undefined} */
 let announceTimer;
+/** @type {(text: string) => void} */
 const announce = (text) => {
   // Wait for a pause in typing, so a screen reader hears one answer.
   clearTimeout(announceTimer);
-  announceTimer = setTimeout(() => { $('announce').textContent = text; }, 900);
+  announceTimer = setTimeout(() => {
+    $('announce').textContent = text;
+  }, 900);
 };
 
 const update = () => {
-  const texts = Object.fromEntries(ids.map((id) => [id, $(id).value]));
+  const texts = Object.fromEntries(ids.map((id) => [id, input(id).value]));
   const { values, errors } = checkAll(texts);
-  const figures = { ...values, period: $('period').value };
+  const figures = /** @type {Figures} */ ({ ...values, period: input('period').value });
+  /** @type {(id: FieldId) => boolean} */
   const isMissing = (id) => values[id] === undefined;
 
   const hasTime = !NEEDED_FOR_TIME.some(isMissing);
@@ -197,11 +255,16 @@ const update = () => {
 
 // --- Projects ------------------------------------------------------------------
 
+/** @type {Record<string, Project>} */
 let projects = {};
 
-/** Put a project's figures in the boxes. Salaries are left for the visitor. */
+/**
+ * Put a project's newest figures in the boxes. Salaries are left for the visitor.
+ * @param {Project} project
+ * @returns {string} what to tell the visitor about the figures
+ */
 const useProjectFigures = (project) => {
-  const { baseline, forecast } = project.versions.at(-1);
+  const { baseline, forecast } = project.versions[project.versions.length - 1];
   const figures = {
     minutesNow: baseline.minutes_now,
     people: baseline.people,
@@ -213,8 +276,8 @@ const useProjectFigures = (project) => {
     runningCost: forecast.running_cost_per_year,
     setUpCost: forecast.set_up_cost,
   };
-  for (const [id, figure] of Object.entries(figures)) setField(id, figure.value);
-  $('period').value = baseline.period;
+  for (const [id, figure] of Object.entries(figures)) setField(/** @type {FieldId} */ (id), figure.value);
+  input('period').value = baseline.period;
 
   // Say plainly what kind of figures these are.
   const types = Object.values(figures).map((figure) => figure.type);
@@ -224,7 +287,7 @@ const useProjectFigures = (project) => {
 };
 
 const chooseProject = () => {
-  const project = projects[$('project').value];
+  const project = projects[input('project').value];
   $('project-note').textContent = project ? useProjectFigures(project) : '';
   update();
 };
@@ -256,7 +319,7 @@ $('period').addEventListener('change', update);
 $('project').addEventListener('change', chooseProject);
 $('reset').addEventListener('click', () => {
   resetFields();
-  $('project').value = '';
+  input('project').value = '';
   $('project-note').textContent = '';
   update();
 });

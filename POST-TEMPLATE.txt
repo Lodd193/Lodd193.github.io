@@ -2,9 +2,9 @@
 BLOG POST TEMPLATE - Rich's Tech Journal
 ================================================================================
 
-Instructions: Fill in all sections below. Save this file with your post date
-and title (e.g., "2026-01-17-learning-react-hooks.txt"), then use the
-conversion script to generate the HTML file.
+Instructions: Copy this file somewhere outside the repository, which is public,
+and fill in all the sections below. Once the words are final, put them in a copy
+of post-template.html. BLOG-WORKFLOW.md has the steps.
 
 ================================================================================
 

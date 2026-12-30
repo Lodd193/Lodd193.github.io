@@ -2,17 +2,50 @@
 
 Source for [richardlodder.com](https://richardlodder.com), Richard Lodder's portfolio and writing.
 
+## Try it on your computer
+
+The site is plain HTML, CSS and JavaScript, so there is nothing to build. From this folder, run `python -m http.server`, then open <http://localhost:8000>.
+
+## Check a change
+
+You need [Node.js](https://nodejs.org) 22 or newer. Set up once, then run both checks before you push:
+
+```bash
+npm ci
+npm run check
+npm test
+```
+
+`npm run check` looks at formatting (Prettier), likely mistakes (ESLint) and types (TypeScript, reading the comments above each function). `npm run format` fixes the formatting.
+
+The one Python script has its own checks, for Python 3.13:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate   # on Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+ruff format --check
+ruff check
+mypy
+pytest
+```
+
+GitHub runs all of these on every push (`.github/workflows/checks.yml`). Pushing to `main` publishes the site.
+
+## What is here
+
 - `index.html`, `projects.html`, `posts.html`, `about.html`: the main pages
 - `styles.css`, `script.js`, `fonts/`: the design: navy, light blue and white, with one main colour for each portfolio project page
-- `projects/`: one page for each of the five portfolio projects
-- `pert-monte-carlo.html`: the PERT and Monte Carlo pictures, linked from Home and the calculator guide
-- `ai-governance.html`: how AI governance is handled in the projects, linked from Home and About
+- `projects/`: a page for each portfolio project that has one
+- `pert-monte-carlo.html`: the PERT and Monte Carlo pictures, linked from Home and the calculator guide. `scripts/monte_carlo_example.py` works out the dots
+- `ai-governance.html`: how AI governance is handled in the projects
 - `calculator.html`, `calculator-guide.html`, `calculator/`: the benefits calculator and its guide (see `calculator/README.md`)
-- `explainers/`: the "AI in plain English" pages, linked from the Writing page
-- `posts/`: published posts
-- `drafts/`: scheduled posts, published daily by `.github/workflows/publish-scheduled-posts.yml`
+- `explainers/`: the "AI in plain English" pages
+- `posts/`: published posts (see `BLOG-WORKFLOW.md` to add one)
+- `drafts/`: approved posts waiting for their date. They are public as soon as they are pushed (see `SCHEDULED_POSTS.md`)
+- `visits.js`, `privacy.html`, `vendor/`: the visit counter, the page that explains it, and the copy of its script (see `vendor/README.md`)
 - `scripts/check-scheduled-posts.js`: moves due drafts into `posts/` and adds them to the Writing page
 - `scripts/update-seo.js`: writes `sitemap.xml` and each page's search and sharing tags (run daily, or by hand after adding a page)
 - `robots.txt`: tells search engines where the sitemap is
 
-Planning notes and templates in the repo root are excluded from the published site by `_config.yml`.
+Notes, templates, tests and settings are kept off the published site by `_config.yml`.

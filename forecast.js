@@ -4,12 +4,14 @@
 {
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('.forecast .dots circle').forEach((dot, i) => {
-    dot.style.setProperty('--at', `${i * 0.035}s`);
-  });
+  /** @type {NodeListOf<SVGCircleElement>} */ (document.querySelectorAll('.forecast .dots circle')).forEach(
+    (dot, i) => {
+      dot.style.setProperty('--at', `${i * 0.035}s`);
+    },
+  );
 
-  document.querySelectorAll('.forecast__pair > div').forEach((part) => {
-    const picture = part.querySelector('svg');
+  /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.forecast__pair > div')).forEach((part) => {
+    const picture = /** @type {SVGSVGElement} */ (part.querySelector('svg'));
 
     const play = () => {
       picture.classList.remove('is-waiting', 'is-playing');
@@ -20,6 +22,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'forecast__replay';
+    /** @param {string} words */
     const name = (words) => {
       button.textContent = words;
       button.setAttribute('aria-label', `${words}: ${part.dataset.name}`);
@@ -33,11 +36,14 @@
 
     if (!lessMotion) {
       picture.classList.add('is-playing', 'is-waiting');
-      const watcher = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        watcher.disconnect();
-        play();
-      }, { threshold: 0.8 });
+      const watcher = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          watcher.disconnect();
+          play();
+        },
+        { threshold: 0.8 },
+      );
       watcher.observe(picture);
     }
   });
