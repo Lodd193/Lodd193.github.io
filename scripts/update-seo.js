@@ -30,7 +30,7 @@ const SHARE_IMAGE = {
   url: `${SITE_URL}/images/share-card.jpg`,
   width: 1200,
   height: 630,
-  alt: 'Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation. I also build AI agents and automation.',
+  alt: 'Richard Lodder, MBA, MSc, PG Dip. I lead healthcare transformation and NHS services. I also build AI agents and automation.',
 };
 
 // Only facts that are already on the site belong here.
@@ -41,7 +41,7 @@ const PERSON = {
   honorificSuffix: 'MBA, MSc, PG Dip',
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/images/rich-relaxed.jpg`,
-  description: 'Leads healthcare transformation. Builds AI tools.',
+  description: 'Leads healthcare transformation and NHS services. Builds AI tools.',
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'University of Wolverhampton' },
     { '@type': 'CollegeOrUniversity', name: 'Manchester Metropolitan University' },
