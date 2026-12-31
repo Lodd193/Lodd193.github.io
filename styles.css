@@ -455,13 +455,12 @@ section + .container .footer, .next + .container .footer { margin-top: 0; }
   .nav__link { padding-inline: 0.5rem; }
   .home-hero__grid, .story__row { grid-template-columns: minmax(0, 1fr); }
   .home-hero img { max-width: 24rem; aspect-ratio: 5 / 6; margin-inline: auto; }
-  /* Home only: a smaller photo between the headline and the text, so it shows on the first screen */
-  .home-hero__grid--photo-first { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  /* Home and About: a smaller photo between the headline and the text, so it shows on the first screen */
+  .home-hero__grid--photo-first { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 2.5rem; }
   .home-hero__grid--photo-first .home-hero__text { display: contents; }
   .home-hero__grid--photo-first img { order: 1; margin: 1.5rem 0 0; aspect-ratio: 16 / 9; object-position: 50% 14%; border-radius: 12px; }
   .home-hero__grid--photo-first p { order: 2; }
   .home-hero__grid--photo-first h1 + p { margin-top: 1.5rem; }
-  .home-hero__grid--photo-first .home-hero__ways { margin-bottom: 2.5rem; }
   html { font-size: 16px; }
   .go, .footer a, .back-link { padding-block: 0.6rem; }
   /* The copyright line has its own row, and the first icon lines up with it */
