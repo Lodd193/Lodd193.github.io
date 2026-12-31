@@ -160,26 +160,3 @@ export function scenario(f, name) {
   }
   return f;
 }
-
-/**
- * Compare what was measured with what was forecast.
- * The saving on each item is measured, then multiplied by the items handled. A
- * busier period therefore saves more hours in total. The forecast is cut to the
- * length of the review, so three months is compared with three months.
- * Both times must include putting mistakes right, or the answer will be wrong.
- * @param {number} baselineMinutes
- * @param {number} forecastHoursPerYear
- * @param {{ start: string, end: string, items: number, minutes_per_item: number }} result
- */
-export function compareWithForecast(baselineMinutes, forecastHoursPerYear, result) {
-  const oneDay = 24 * 60 * 60 * 1000;
-  const days = (Date.parse(result.end) - Date.parse(result.start)) / oneDay + 1;
-  const hoursSaved = (result.items * (baselineMinutes - result.minutes_per_item)) / 60;
-  const forecastHours = forecastHoursPerYear * (days / 365);
-  return {
-    days,
-    hoursSaved,
-    forecastHours,
-    percentOfForecast: forecastHours > 0 ? (hoursSaved / forecastHours) * 100 : null,
-  };
-}

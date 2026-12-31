@@ -72,17 +72,13 @@ summary { min-height: 48px; padding-block: 0.8rem; font-weight: 700; cursor: poi
 
 /* The guide */
 .calc-guide { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
-#record { padding-bottom: var(--band); }
+.calc-guide + .calc-guide { padding-bottom: var(--band); }
 .calc-guide--two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); }
 .calc-guide--two ul, .calc-guide--two p { margin-top: 1rem; }
 .calc-guide > p, .calc-guide > ul { margin-top: 1rem; }
 .calc-guide ul { max-width: 66ch; padding-left: 1.2rem; }
 .calc-guide li + li { margin-top: 0.4rem; }
 .calc-guide p + details { margin-top: 1.5rem; }
-#record > * { margin-top: 1rem; }
-#record h3 { margin-top: 1.5rem; }
-#record h4 { margin-top: 1.75rem; font-size: 1rem; }
-.calc-stack td b { display: none; }
 
 /* On a phone the result is below the form, so a bar keeps the answer in view. */
 .calc-bar { display: none; }
@@ -94,10 +90,6 @@ summary { min-height: 48px; padding-block: 0.8rem; font-weight: 700; cursor: poi
   html:has(.calc-bar:not([hidden])) { scroll-padding-bottom: 5rem; }
 }
 @media (max-width: 560px) {
-  .calc-stack thead { display: none; }
-  .calc-stack tr { display: block; padding-block: 0.6rem; border-top: 1px solid var(--rule); }
-  .calc-stack td { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.75rem; padding: 0.2rem 0; border: 0; }
-  .calc-stack td b { display: block; }
   .calc-fields, .calc-fields--three { grid-template-columns: minmax(0, 1fr); }
   .calc-start { grid-template-columns: minmax(0, 1fr) auto; }
   .calc-start label { grid-column: 1 / -1; margin-bottom: -0.6rem; }

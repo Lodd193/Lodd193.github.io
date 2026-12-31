@@ -45,8 +45,7 @@
     <section class="sky">
       <div class="container page-head">
         <h1>Projects</h1>
-        <p>Each one started with something that wasn't working well enough. Here's what I'm building and what works so far.</p>
-        <p><a class="go" href="calculator.html">Try the benefits calculator</a></p>
+        <p>Each one started with something that wasn't working well enough. Here's what I'm building.</p>
       </div>
     </section>
 
@@ -56,7 +55,6 @@
             <div class="named"><h2>Shared-inbox agent</h2><p class="check__state">In progress</p></div>
             <p>Built around a common problem in a busy NHS complaints inbox: a parking complaint and a missed dose of medicine can arrive in the same email.</p>
             <p>AI reads each email and looks for every concern. Fixed rules then suggest which team should deal with each one. If someone may be at risk, an alert appears on the staff screen. The hospital trust and every message are made up.</p>
-            <p><strong>Where it's up to:</strong> staff can see the concerns and suggested teams, and accept an alert. They can't confirm or change a team yet. It has only been tried on a few test emails, so I haven't measured how accurate it is.</p>
             <p><a class="go" href="projects/shared-inbox-agent.html">See how the shared-inbox agent works</a></p>
           </div>
           <figure>
@@ -69,15 +67,14 @@
       <div class="container feature">
           <div>
             <div class="named"><h2>CouncilLens</h2><p class="check__state">In progress</p></div>
-            <p>Councils record their decisions in long sets of minutes. Ask CouncilLens a question and it finds the right passages, then writes a short answer that names the meeting. It uses retrieval-augmented generation (RAG), and the approach could be used for a range of councils.</p>
-            <p><strong>Where it's up to:</strong> it answers questions from one council's minutes, but it still gets meeting dates wrong. The new collector now saves the right dates, and the app will show them once its search is rebuilt.</p>
+            <p>CouncilLens collects published council minutes and makes them searchable. It is designed to write short answers from them, with sources, using retrieval-augmented generation (RAG).</p>
             <p class="facts">Python, Streamlit, Claude, Voyage AI embeddings and ChromaDB.</p>
             <p><a class="go" href="projects/councillens.html">About CouncilLens</a></p>
           </div>
           <figure class="council-answer">
             <p class="council-answer__ask">How much Towns Fund money did Cabinet approve?</p>
             <p class="council-answer__sum">£63.6m</p>
-            <figcaption>for 2022 to 2026<br><span>Sandwell Council Cabinet, 22 June 2022</span>, minute 125</figcaption>
+            <figcaption>for 2022 to 2026<br><span>Sandwell Council Cabinet, 22 June 2022</span>, minute 125<br>The kind of answer I'm aiming for.</figcaption>
           </figure>
       </div>
     </section>
@@ -92,7 +89,6 @@
               <li>Late work is escalated from the case owner to their manager</li>
               <li>Charts show when replies start to slip</li>
             </ul>
-            <p><strong>Where it's up to:</strong> a proof of concept, with some of these steps not finished yet.</p>
             <p class="facts">Python, TypeScript and language models. The code is private.</p>
             <p><a class="go" href="projects/complaintapp.html">About ComplaintApp</a></p>
           </div>
@@ -123,35 +119,6 @@
           </div>
           <img class="phone" src="images/gym-bestie-progress.jpg" width="780" height="847" loading="lazy" alt="Gym Bestie on a phone, showing a line chart of bench press volume over the last 60 days">
       </div>
-    </section>
-
-    <section class="section container">
-      <div class="section__head"><h2>Planned next</h2></div>
-      <article class="other" id="tender-scout">
-        <h3>Tender scout</h3>
-        <div>
-          <p>A learning project using the government's free contract notices. Each weekday it will compare new ones with a made-up company, filter out poor matches and explain why the others could fit.</p>
-        </div>
-      </article>
-      <article class="other" id="back-office-agent">
-        <h3>Back-office agent</h3>
-        <div>
-          <p>A learning project in letting AI carry out several steps safely, using made-up records. When a quote is accepted, it will update the record, book the job and draft an invoice for a person to approve.</p>
-        </div>
-      </article>
-      <article class="other" id="codebase-agent">
-        <h3>Codebase Intelligence Agent</h3>
-        <div>
-          <p>Will answer questions about how a codebase fits together, with file and line references, and check pull requests against its existing patterns. The plan and the command line are in place, but the features aren't built yet.</p>
-          <p><a class="go" href="https://github.com/Lodd193/codebase-intelligent-agent">Codebase agent plan on GitHub</a></p>
-        </div>
-      </article>
-      <article class="other" id="portfolio-website">
-        <h3>New version of this site</h3>
-        <div>
-          <p>The same site rebuilt in TypeScript, with demos you can try.</p>
-        </div>
-      </article>
     </section>
 
     <section class="section container" id="other-work">

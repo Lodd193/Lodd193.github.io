@@ -1,4 +1,4 @@
-// Writes numbers and dates for people, and makes page elements safely.
+// Writes numbers for people, and makes page elements safely.
 
 const MINUS = '−';
 
@@ -16,10 +16,6 @@ export const pence = (n) => `£${n.toLocaleString('en-GB', { minimumFractionDigi
 
 /** A number with up to two decimal places. @type {(n: number) => string} */
 export const decimal = (n) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 }).replace('-', MINUS);
-
-/** Turns 2027-02-01 into 1 February 2027. @type {(iso: string) => string} */
-export const date = (iso) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** Months until the set-up cost is covered. `null` means it never is. @type {(months: number | null) => string} */
 export const payback = (months) => {

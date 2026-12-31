@@ -5,13 +5,12 @@ Works out the staff time an AI agent could save, what that time is worth, and ho
 | File | What it does |
 |---|---|
 | `../calculator.html` | The calculator: every label and short help text |
-| `../calculator-guide.html` | The guide: how to use it well, and what has been measured |
+| `../calculator-guide.html` | The guide: how to use it well |
 | `guide.css` | The pictures inside the guide's drop-downs |
 | `fields.js` | The limits and starting figure for each box, and the error messages |
 | `formulas.js` | The sums. No web page code, so it can be tested on its own |
-| `format.js` | Writes numbers and dates for people |
+| `format.js` | Writes numbers for people |
 | `projects.js` | Loads the project files and checks each one is complete |
-| `guide.js` | Shows each project's forecast and results on the guide |
 | `page.js` | Reads the boxes, calls the sums and shows the answers |
 | `formulas.test.js` | Automatic tests. Run `npm test` from the root of the repo |
 | `projects/` | One file for each project, listed in `projects/index.json` |
@@ -30,11 +29,11 @@ Everything in these files is public. Each figure needs a `type`: `example` (made
 
 ## Freeze a baseline
 
-Set `status` to `frozen` and `frozen_on` to the date, such as `2027-02-01`. Never edit that version again. If the task changes, add a second entry to `versions`, with the `reason`. The guide shows every version.
+Set `status` to `frozen` and `frozen_on` to the date, such as `2027-02-01`. Never edit that version again. If the task changes, add a second entry to `versions`, with the `reason`. The calculator uses the newest version.
 
 ## Add measured results
 
-Add an entry to `results`:
+Results are recorded here but not shown on the site. Add an entry to `results`:
 
     {
       "start": "2027-03-01",

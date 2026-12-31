@@ -10,7 +10,6 @@ import {
   workOutCash,
   paybackMonths,
   scenario,
-  compareWithForecast,
 } from './formulas.js';
 import { findProblems, isDate, loadProjects } from './projects.js';
 import { FIELDS, FIELD_IDS, NEEDED_FOR_MONEY, NEEDED_FOR_TIME, checkAll, checkField, readNumber } from './fields.js';
@@ -149,37 +148,6 @@ test('payback: none needed, and never', () => {
   assert.equal(paybackMonths(0, 0), 0);
   assert.equal(paybackMonths(8000, 0), null);
   assert.equal(paybackMonths(8000, -10), null);
-});
-
-test('measured results are compared with the same share of the year', () => {
-  // The figures from the first spec, over a full year.
-  const year = compareWithForecast(15.12, 606, {
-    start: '2027-01-01',
-    end: '2027-12-31',
-    items: 12600,
-    minutes_per_item: 11.8,
-  });
-  near(year.hoursSaved, 697.2);
-  near(year.percentOfForecast, 115.05);
-
-  const quarter = compareWithForecast(15.12, 730, {
-    start: '2027-01-01',
-    end: '2027-03-14',
-    items: 2000,
-    minutes_per_item: 11.12,
-  });
-  assert.equal(quarter.days, 73);
-  near(quarter.forecastHours, 146);
-
-  // Nothing was forecast, so there is no share of it to show.
-  const nothing = compareWithForecast(15, 0, {
-    start: '2027-01-01',
-    end: '2027-12-31',
-    items: 10,
-    minutes_per_item: 9,
-  });
-  assert.equal(nothing.percentOfForecast, null);
-  near(nothing.hoursSaved, 1);
 });
 
 test('reading what people type', () => {
