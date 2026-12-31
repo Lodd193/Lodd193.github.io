@@ -141,7 +141,7 @@ button.cta-button[hidden] { display: none; }
 .thirds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .halves p, .thirds p { margin-top: 0.9rem; }
 .nhs-intro { margin-block: 0.9rem 2.25rem; }
-.mandarin { margin-top: 0.9rem; font-size: 2rem; line-height: 1.3; }
+.halves .mandarin { margin-top: 0.3rem; font-size: 1.2em; }
 .more { margin-top: 1.4rem; }
 /* A link on a line of its own: tall enough to press */
 .go, .footer a, .back-link { display: inline-block; padding-block: 0.2rem; }
