@@ -140,7 +140,6 @@ button.cta-button[hidden] { display: none; }
 .halves p, .thirds p { margin-top: 0.9rem; }
 .nhs-intro { margin-block: 0.9rem 2.25rem; }
 .halves .mandarin { margin-top: 0.3rem; font-size: 1.2em; }
-.more { margin-top: 1.4rem; }
 /* A link on a line of its own: tall enough to press */
 .go, .footer a, .back-link { display: inline-block; padding-block: 0.2rem; }
 
@@ -171,10 +170,6 @@ button.cta-button[hidden] { display: none; }
 .does { margin-top: 0.6rem; padding-left: 1.2rem; }
 .does li + li { margin-top: 0.2rem; }
 .feature .facts { font-size: var(--small); }
-/* Home: one slim row of project names */
-.project-row { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem 2.75rem; margin-top: 1.4rem; }
-.project-row a { font-size: var(--large); font-weight: 700; }
-.project-row span { display: block; }
 .council-answer { container-type: inline-size; }
 .council-answer .council-answer__ask { margin: 0; width: fit-content; padding: 0.7rem 1rem 0.6rem; background: var(--blue); color: #fff; border-radius: 18px 18px 18px 4px; line-height: 1.4; }
 .council-answer .council-answer__sum { margin-top: 1.4rem; font-family: var(--serif); font-weight: 500; font-size: clamp(4rem, 26cqw, 8rem); line-height: 1; letter-spacing: -0.03em; }
