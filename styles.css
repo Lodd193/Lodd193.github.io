@@ -410,7 +410,6 @@ section + .container .footer, .next + .container .footer { margin-top: 0; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 .share[hidden] { display: none; }
 .share.container { padding-bottom: var(--band); }
-.pale + .share { padding-top: var(--band); }
 .share:not(.container) { margin-top: 2.5rem; }
 .share button { min-height: 44px; font: inherit; font-weight: 700; border: 0; cursor: pointer; }
 /* Only with a mouse: on a phone the button would stay dark after a tap */
