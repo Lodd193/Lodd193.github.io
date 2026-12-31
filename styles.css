@@ -95,6 +95,8 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; backgro
 .sky :focus-visible, .site-header :focus-visible { outline-color: currentColor; }
 .page-head { padding-block: clamp(1rem, 2vw, 1.5rem) clamp(1.75rem, 3vw, 2.25rem); }
 .page-head p { margin-top: 1rem; font-size: var(--large); }
+.series { max-width: 45rem; margin-top: 0.6rem; padding-left: 1.25rem; font-size: var(--large); }
+.series li + li { margin-top: 0.4rem; }
 .section { padding-block: var(--band); }
 .section + .section { padding-top: 0; }
 
