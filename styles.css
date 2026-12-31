@@ -201,7 +201,7 @@ button.cta-button[hidden] { display: none; }
 .quals__more p { margin-top: 0.4rem; }
 .skills__how { margin-block: 0.75rem 1.75rem; }
 .skills { border-top: 2px solid var(--ink); }
-.skills + p { padding-top: 1.75rem; border-top: 2px solid var(--ink); max-width: none; }
+.skills:last-child { border-bottom: 2px solid var(--ink); }
 /* The heading that opens a list. The triangle turns when it is open, and the short line goes, because the full list says it. */
 .skills summary { display: grid; grid-template-columns: calc((100% - 5.5rem) * 3 / 11) minmax(0, 1fr); align-items: center; gap: 0.3rem 2.75rem; padding-block: 1.3rem 1.2rem; cursor: pointer; list-style: none; }
 .skills summary::-webkit-details-marker { display: none; }
