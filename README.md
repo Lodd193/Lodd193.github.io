@@ -44,7 +44,7 @@ The policy can't do two things here: stop other sites from showing these pages i
 - `posts.html` and `posts/`: archived posts. They keep their addresses, but no other page links to them
 - `styles.css`, `script.js`, `fonts/`: the design: navy, light blue and white, with one main colour for each portfolio project page
 - `projects/`: a page for each portfolio project that has one
-- `pert-monte-carlo.html`: the PERT and Monte Carlo pictures, linked from Home and the calculator guide. `scripts/monte_carlo_example.py` works out the dots
+- `pert-monte-carlo.html`: the PERT and Monte Carlo pictures, linked from About and the calculator guide. `scripts/monte_carlo_example.py` works out the dots
 - `ai-governance.html`: how AI governance is handled in the projects
 - `calculator.html`, `calculator-guide.html`, `calculator/`: the benefits calculator and its guide (see `calculator/README.md`)
 - `explainers/`: the "AI in plain English" pages
