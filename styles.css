@@ -416,6 +416,11 @@ section + .container .footer, .next + .container .footer { margin-top: 0; }
 @media (hover: hover) { .share button:hover { background: var(--ink); color: #fff; } }
 .share p { margin: 0; overflow-wrap: anywhere; }
 
+/* Home's text is much longer than its photo, so beside it the photo starts at the top and stays in view */
+@media (min-width: 961px) {
+  .home-hero__grid--long img { position: sticky; top: 2rem; align-self: start; margin-bottom: clamp(1rem, 5vw, 4rem); border-radius: 12px; }
+}
+
 @media (max-width: 960px) {
   .skill, .check { grid-template-columns: minmax(0, 1fr); }
   .skill__more { grid-column: auto; }
@@ -426,7 +431,7 @@ section + .container .footer, .next + .container .footer { margin-top: 0; }
   /* Home and About: a smaller photo between the headline and the text, so it shows on the first screen */
   .home-hero__grid--photo-first { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 2.5rem; }
   .home-hero__grid--photo-first .home-hero__text { display: contents; }
-  .home-hero__grid--photo-first img { order: 1; max-width: 36rem; margin: 1.5rem 0 0; aspect-ratio: 16 / 9; object-position: 50% 14%; border-radius: 12px; }
+  .home-hero__grid--photo-first img { order: 1; max-width: 36rem; max-height: 80vh; margin: 1.5rem 0 0; aspect-ratio: 4 / 3; object-position: 50% 15%; border-radius: 12px; }
   .home-hero__grid--photo-first p { order: 2; }
   .home-hero__grid--photo-first h1 + p { margin-top: 1.5rem; }
   .project__body { grid-template-columns: minmax(0, 1fr); }
@@ -466,6 +471,11 @@ section + .container .footer, .next + .container .footer { margin-top: 0; }
   .project__body .stops li { padding: 0 0 1.3rem 3.1rem; }
   .stops li::before { left: calc(0.95rem - 5px); right: auto; top: 0.5rem; bottom: -0.5rem; width: 10px; height: auto; }
   .stops li:last-child::before { display: none; }
+}
+
+/* On a phone held upright there is room for a square photo */
+@media (max-width: 480px) {
+  .home-hero__grid--photo-first img { aspect-ratio: 1; object-position: 50% 25%; }
 }
 
 /* The narrowest phones: keeps the five menu links on one line */
