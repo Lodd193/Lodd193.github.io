@@ -206,6 +206,31 @@
       </ol>
     </section>
 
+    <section class="pale band">
+      <div class="container">
+        <h2>Security: put the rules in code</h2>
+        <p class="nhs-intro">A written instruction (a prompt) asks an AI to behave. Code, or a locked setting, can stop it from taking an action at all. So permission checks belong there.</p>
+        <div class="halves">
+          <div>
+            <h3>Know who sets the limits</h3>
+            <p>With an off-the-shelf agent, you choose from the supplier's settings. With a custom build, you write the limits yourself.</p>
+          </div>
+          <div>
+            <h3>Separate reading from acting</h3>
+            <p>The part that reads outside text should have no tools. It passes on a few fixed fields, which are checked. A different part acts, after a person approves.</p>
+          </div>
+          <div>
+            <h3>Check what comes out</h3>
+            <p>Check the AI's answer before it's shown, saved or passed to another system. My shared-inbox agent removes any quote that isn't in the email.</p>
+          </div>
+          <div>
+            <h3>Use several layers</h3>
+            <p>Code can't stop an AI misreading something or being fooled, and no one check catches everything. Test the layers with attack examples before launch (adversarial testing). The <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">OWASP Top 10 for LLM Applications 2026</a> lists the main risks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <a class="next p2" href="projects/shared-inbox-agent.html">
       <span class="container">
         <span class="next__label">See it in practice</span>
