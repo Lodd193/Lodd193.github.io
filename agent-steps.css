@@ -1,0 +1,35 @@
+/* ai-governance.html: the five limits, the picture of four steps inside the second one, and the security section.
+   On a wide screen the steps climb from left to right. On a phone they stack, each wider than the last. */
+
+.limits-intro { margin-top: 0.9rem; }
+.limits { list-style: none; counter-reset: limit; }
+.limits > .check { counter-increment: limit; }
+.limits h3::before { content: counter(limit) '. '; color: var(--blue); }
+.limits__words p { margin-top: 0.6rem; }
+.limits p + p { margin-top: 0.9rem; }
+
+.agent-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: 0.3rem; list-style: none; counter-reset: step; }
+.agent-steps li { counter-increment: step; min-height: var(--height); padding: 0.8rem 0.9rem; background: var(--step); color: var(--on-step); font-size: var(--small); line-height: 1.4; }
+.agent-steps b { display: block; font-size: 1rem; line-height: 1.25; margin-bottom: 0.3rem; }
+.agent-steps b::before { content: counter(step) '. '; }
+.agent-steps li:nth-child(1) { --height: 8rem; --width: 70%; --step: var(--sky-soft); --on-step: var(--ink); }
+.agent-steps li:nth-child(2) { --height: 10.5rem; --width: 80%; --step: var(--sky); --on-step: var(--ink); }
+.agent-steps li:nth-child(3) { --height: 13rem; --width: 90%; --step: var(--blue); --on-step: #fff; }
+.agent-steps li:nth-child(4) { --height: 15.5rem; --width: 100%; --step: var(--ink); --on-step: #fff; }
+.limits .agent-steps__always { max-width: none; margin-top: 0; padding: 0.7rem 0.9rem 0.55rem; border: 2px solid var(--ink); font-weight: 700; }
+
+.security .checks { border-bottom: 0; }
+.security p { margin-top: 0.9rem; }
+/* Each sub-heading sits above its text, which runs in two columns on a wide screen so the lines stay short */
+.security .check { display: block; }
+.security .check > div { columns: 2 24rem; column-gap: clamp(2rem, 5vw, 4rem); margin-top: 0.6rem; orphans: 2; widows: 2; }
+.security .check > div > p:first-child { margin-top: 0; }
+.security ul { max-width: 66ch; margin-top: 0.9rem; padding-left: 1.25rem; }
+.security li + li, .security li p { margin-top: 0.6rem; }
+
+@media (max-width: 960px) { .agent-steps { margin-top: 0.8rem; } }
+
+@media (max-width: 680px) {
+  .agent-steps { grid-template-columns: minmax(0, 1fr); }
+  .agent-steps li { width: var(--width); min-height: 0; }
+}
