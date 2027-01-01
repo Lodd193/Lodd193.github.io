@@ -19,6 +19,9 @@
 .limits .agent-steps__always { max-width: none; margin-top: 0; padding: 0.7rem 0.9rem 0.55rem; border: 2px solid var(--ink); font-weight: 700; }
 
 .security p { margin-top: 0.9rem; }
+/* Each sub-heading sits above its text, which runs in two columns on a wide screen so the lines stay short */
+.security .check { display: block; }
+.security .check > div { columns: 2 24rem; column-gap: clamp(2rem, 5vw, 4rem); margin-top: 0.6rem; orphans: 2; widows: 2; }
 .security .check p:first-child { margin-top: 0; }
 .security ul { max-width: 66ch; margin-top: 0.9rem; padding-left: 1.25rem; }
 .security li + li { margin-top: 0.6rem; }
