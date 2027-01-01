@@ -1,4 +1,4 @@
-/* The five limits on ai-governance.html, and the picture of four steps inside the second one.
+/* ai-governance.html: the five limits, the picture of four steps inside the second one, and the security section.
    On a wide screen the steps climb from left to right. On a phone they stack, each wider than the last. */
 
 .limits-intro { margin-top: 0.9rem; }
@@ -17,6 +17,11 @@
 .agent-steps li:nth-child(3) { --height: 13rem; --width: 90%; --step: var(--blue); --on-step: #fff; }
 .agent-steps li:nth-child(4) { --height: 15.5rem; --width: 100%; --step: var(--ink); --on-step: #fff; }
 .limits .agent-steps__always { max-width: none; margin-top: 0; padding: 0.7rem 0.9rem 0.55rem; border: 2px solid var(--ink); font-weight: 700; }
+
+.security p { margin-top: 0.9rem; }
+.security .check p:first-child { margin-top: 0; }
+.security ul { max-width: 66ch; margin-top: 0.9rem; padding-left: 1.25rem; }
+.security li + li { margin-top: 0.6rem; }
 
 @media (max-width: 960px) { .agent-steps { margin-top: 0.8rem; } }
 
